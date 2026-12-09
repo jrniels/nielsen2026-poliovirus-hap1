@@ -9,16 +9,18 @@ OUT="output"; LOG="$OUT/logs"; WORK="$OUT/_work"
 mkdir -p "$LOG" "$WORK"
 FW="figure work"
 fails=0
+last_ok=0
 
 run() {  # run <label> <log name> <command...>
   local label="$1" name="$2"; shift 2
   if "$@" > "$LOG/$name.log" 2>&1; then
-    echo "ok    $label"
+    echo "ok    $label"; last_ok=1
   else
-    echo "FAIL  $label (log: $LOG/$name.log)"; fails=$((fails + 1))
+    echo "FAIL  $label (log: $LOG/$name.log)"; fails=$((fails + 1)); last_ok=0
   fi
 }
-take() {  # take <label> <built file> <output name>
+take() {  # take <label> <built file> <output name>; copies only after a successful run
+  [ "$last_ok" = 1 ] || return 0
   if [ -f "$2" ]; then cp "$2" "$OUT/$3"; echo "      -> $OUT/$3"
   else echo "FAIL  $1: $2 not found"; fails=$((fails + 1)); fi
 }

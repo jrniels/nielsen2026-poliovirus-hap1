@@ -17,17 +17,13 @@ Figures are set in Arial. On macOS the system fonts are found automatically. Els
 
 ## Data
 
-`data/` holds the derived inputs the figure builds read (about 67 MB). Paths are relative to the repository root; set `NIELSEN_DATA` to use another folder.
+The figure builds read derived data files (figure workbooks, CSV and JSON tables, and a few base PDFs). **These files are not in this repository.** Their location: to be added. Once you have them, set `NIELSEN_DATA` to their folder. Paths are relative to the repository root by default (`data/`). A build that cannot find a file stops and names it.
 
-- `figures/<figure>/`: figure workbooks (plotted values and source data).
-- `inputs/`: CSV, TSV and JSON tables that the builds read.
-- `analysis/`: outputs of the analysis scripts that the builds read.
-- `sources/`: placed PDFs used as bases for Figures 1 to 3, and the stored base for Figure 8.
-- `tables/`: the Table S2 workbook used by Figure 5.
-
-**Raw counts are not included.** The workbooks keep their sheets, but the gene-level raw-count sheets are blank: Figure 3 `raw`, Figure 4 `raw - UMI counts per cell`, Figure 11 `raw counts (42,852 genes)`, Figure S3 `raw - per-sample sums`, and Figures S6 and S7 `raw - counts`. Download the counts from GEO GSE358446 and GSE358447.
-
-Not included: the Cell Ranger outputs and `.h5ad` objects that `analysis/` starts from (they expect a `raw/` folder); the BioRender drawings (`ms 1a.svg`, `ms 1c.svg`, `ms 3a.svg`); placed PDFs.
+Not included:
+- Raw counts. Download them from GEO GSE358446 (bulk RNA-seq) and GSE358447 (single-cell RNA-seq).
+- The Cell Ranger outputs and `.h5ad` objects that `analysis/` starts from (they expect a `raw/` folder).
+- The BioRender drawings (`ms 1a.svg`, `ms 1c.svg`, `ms 3a.svg`).
+- Placed PDFs.
 
 ## Rebuild a figure
 
@@ -60,7 +56,7 @@ Script names carry the numbering of their first version. Figure 9 is written by 
 ## Caveats
 
 - **Figure 5.** The build ends with one heading edit ("Immediate early" to "Immediate-early"), so its text differs from the placed page by that heading only. 1.3% of pixels differ at 600 dpi; the cause is not traced.
-- **Figure 8.** The script edits a stored base PDF, `data/sources/Figure 8 (build_fig7 output, 12-03).pdf`. The script that made that base is not in this repository. The text differs by the heading only.
+- **Figure 8.** The script edits a stored base PDF, `Figure 8 (build_fig7 output, 12-03).pdf`, which is in the data folder. The script that made that base is not in this repository. The text differs by the heading only.
 - **Figure S1.** The script moves the rotated axis labels by a fitted offset. Of 179 text spans matched to the placed page, the median offset is 0.09 pt. Four spans are more than 0.6 pt off, the largest 1.3 pt ("barcodes"). The cause of the residual is not known.
 - **Figures 2, 3 and 7.** The placed PDFs (2 to 6 December) predate the 8 December red-team edits. The rebuilds include those edits, so they differ from the placed files.
 
