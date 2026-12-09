@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 9, final (collaborator via author 12-02). 2026-12-02.
+"""Figure 9, final (co-author via ). 2026-12-02.
 
 A-D from the A-H page (inputs/fig9 two versions 20261201/build_fig9_AH.py), E-F from the placed A-F page
 (inputs/fig9 rebuild 20261119/build_fig9.py); A-F's C, D (PV-UnaG, PV-miRFP) and A-H's G, H are dropped.
@@ -9,7 +9,7 @@ A-D from the A-H page (inputs/fig9 two versions 20261201/build_fig9_AH.py), E-F 
   E 60-min induction, PV-WT, three experiments: points, mean and 95% t interval, one-sample t against zero;
         a star over each p below 0.05 (as placed).
   F paired PVR KO - WT difference at 60 min, paired t (as placed).
-author 12-02: every point a circle (no per-experiment shapes, no experiment names in the keys); A, B keep their mean lines.
+: every point a circle (no per-experiment shapes, no experiment names in the keys); A, B keep their mean lines.
 One y label for A, B and E (A-H's wording). WT black, filled; PVR KO orange, open.
 Values (nothing typed in):
   RT-qPCR (A, B, E, F) figures/Figure 09/RT-qPCR/Figure 9 - RT-qPCR curated.xlsx, 'as plotted'
@@ -139,7 +139,7 @@ for j, (g, c) in enumerate(XE):
 ax.axhline(0, color="0.55", lw=0.6, ls=(0, (3, 2)), zorder=0)
 ax.set_xlim(-0.55, 3.55); ax.set_ylim(-0.6, 8.6); ax.set_yticks(range(0, 8))
 ax.set_xticks(range(4)); ax.set_xticklabels([it(g) + "\n" + NAME[c] for g, c in XE]); ax.tick_params(axis="x", length=0)
-ax.set_ylabel(YQ, labelpad=3); ax.set_title("RT-qPCR, 60 min", loc="left", pad=4)   # author 12-02 20:25: as A, B (inoculum in the legend)
+ax.set_ylabel(YQ, labelpad=3); ax.set_title("RT-qPCR, 60 min", loc="left", pad=4)   # 20:25: as A, B (inoculum in the legend)
 ax = AX(4.55, TOPE, 1.38, HE); letter(fig, H, "F", 3.85, H - TOPE + 0.24)
 for j, g in enumerate(GENES):
     d = np.array(M[(g, "KO", 60)]) - np.array(M[(g, "WT", 60)])

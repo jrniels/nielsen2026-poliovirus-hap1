@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Figure 4 at 8 pt (author 11-20 15:35). 2026-11-20. Rebuilt from the curated workbook (the same values as
+"""Figure 4 at 8 pt (15:35). 2026-11-20. Rebuilt from the curated workbook (the same values as
 the placed page). A: tree, fixed-effect coefficients and log10 BH-adjusted p for the 142 genes; 54 genes named (exposure
-BH < 0.01; author 11-20 16:08, option 3) in row-order groups, one bracket each, since 142 names cannot be 8 pt. B: coefficient against p.
+BH < 0.01; 16:08, option 3) in row-order groups, one bracket each, since 142 names cannot be 8 pt. B: coefficient against p.
 C: log2 FC vs mock for FOS, EGR1, IER2. D: cluster means (SD) and cluster profiles (mean, 25th-75th percentile).
 One effect order throughout (PV-stock exposure, viral RNA/cell, time); the placed A put time first.
 VALUES figures/Figure 04/Figure 4 data.xlsx.
@@ -115,7 +115,7 @@ for k in (1, 2, 3, 4):
     axT.plot([0.27, 0.27], [y0, y1], color="black", lw=0.6)
     axT.text(0.2, (y0 + y1) / 2, str(k), ha="right", va="center", fontsize=8)
 fig.text(0.06 / 7.0, (HT + 0.08) / H, "cluster", fontsize=8, va="bottom")
-# names (r3, author 11-20: no comma lists): one per line, each with its own leader, placed as close to its row as an 8-pt
+# names (r3, : no comma lists): one per line, each with its own leader, placed as close to its row as an 8-pt
 # line pitch allows (isotonic fit; order kept, so leaders never cross)
 LX0 = XPH + 3 * CW + 0.02
 n = len(NAMED); PITCH = 0.125

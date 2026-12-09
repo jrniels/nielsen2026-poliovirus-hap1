@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-""" exact refit, step a: PV-dominated droplets among the cells Sanity was run on (every Cell Ranger cell; collaborator's
+""" exact refit, step a: PV-dominated droplets among the cells Sanity was run on (every Cell Ranger cell; co-author's
 pipeline applies no QC). Same two rules as pv_droplet_leverage_20261007/01_extract.py: share rule PV >= 10% of the
 cell's UMIs; count rule > 100 PV UMIs. Also marks the 18/30 flagged there (expt3.h5ad, after QC).
   python3 05a_flag_droplets.py | tee 05a_flag_droplets.out.txt
@@ -18,15 +18,15 @@ for s in ["30_0_A", "30_0_B", "60_0_A", "60_0_B", "60_30_GuHCl_A", "60_30_GuHCl_
 D = pd.concat(rows, ignore_index=True)
 D["share_rule"], D["count_rule"] = D.PV_share >= 0.10, D.PV_counts > 100
 key = D.sample_id + "|" + D.barcode
-D["in_r192_share18"] = key.isin(old.key[old.share_rule.astype(bool)])
-D["in_r192_count30"] = key.isin(old.key[old.count_rule.astype(bool)])
-assert D.in_r192_share18.sum() == 18 and D.in_r192_count30.sum() == 30
+D["in_share18"] = key.isin(old.key[old.share_rule.astype(bool)])
+D["in_count30"] = key.isin(old.key[old.count_rule.astype(bool)])
+assert D.in_share18.sum() == 18 and D.in_count30.sum() == 30
 inf = ~D["sample"].str.startswith("mock")
 print("cells Sanity ran on: %d (infected %d)" % (len(D), inf.sum()))
 for r in ("share_rule", "count_rule"):
     print("  %s: %d cells (%d infected, %d mock); of them in the 10-07 set: %d"
           % (r, D[r].sum(), (D[r] & inf).sum(), (D[r] & ~inf).sum(),
-             (D[r] & D["in_r192_" + ("share18" if r == "share_rule" else "count30")]).sum()))
-D[D.share_rule | D.count_rule | D.in_r192_share18 | D.in_r192_count30].to_csv("droplets_all_cells.csv", index=False)
-D[["sample", "barcode", "share_rule", "count_rule", "in_r192_share18", "in_r192_count30"]].to_csv("cell_flags.csv.gz", index=False)
+             (D[r] & D["in_" + ("share18" if r == "share_rule" else "count30")]).sum()))
+D[D.share_rule | D.count_rule | D.in_share18 | D.in_count30].to_csv("droplets_all_cells.csv", index=False)
+D[["sample", "barcode", "share_rule", "count_rule", "in_share18", "in_count30"]].to_csv("cell_flags.csv.gz", index=False)
 print("wrote droplets_all_cells.csv, cell_flags.csv.gz")

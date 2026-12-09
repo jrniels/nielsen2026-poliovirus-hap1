@@ -4,7 +4,7 @@ build_fig6.py (today's Fig 7) reads, for panel A, inputs/expt1_6h_stock1_hydanto
 inputs/expt1_mock_hydantoin_IEG_lognorm.csv: the FOS, JUN, EGR1 and IER2 rows of the 10-25 normalized tables
 (../expt1_per_cell_tables_20261025/expt1_full_normalized_{PV-UnaG_MOI1_hydantoin,mock_hydantoin}.csv.gz), lines copied as written.
 This copies the same lines from the 10% tables into check10/ and from the _mt20 tables into mt20/.
-Check: check10/'s two files equal C7's inputs byte for byte.
+Check: check10/'s two files equal the reference run's inputs byte for byte.
   /opt/homebrew/bin/python3 -I 04_fig7a_ieg_mt20.py | tee 04_fig7a_ieg_mt20.out.txt
 """
 import gzip, hashlib, os
@@ -32,5 +32,5 @@ for out, src in (("expt1_6h_stock1_hydantoin_IEG_lognorm.csv", "expt1_full_norma
         cells = head.count(b",")
         print("%-8s %-45s %d genes %s, %d cells, md5 %s" % (run, out, len(order), b" ".join(order).decode(), cells, md5(p)[:12]))
         if run == "check10":
-            assert body == ref, "check10 differs from C7's input"
-            print("         equals C7's inputs/%s byte for byte" % out)
+            assert body == ref, "check10 differs from the reference run's input"
+            print("         equals the reference run's inputs/%s byte for byte" % out)

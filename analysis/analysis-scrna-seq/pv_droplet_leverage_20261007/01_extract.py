@@ -2,7 +2,7 @@
 """
 , step 1: per-cell inputs for a leverage check on Fig 3's viral RNA/cell slope.
 
-Written 2026-10-07 (Chicago) by Claude.
+Written 2026-10-07 .
 
 THE QUESTION (open-items). C35 clears the PV-dominated droplets on the ground that they are ~0.1% of cells.
 But they carry the highest per-cell viral RNA, so they sit at the end of the regressor in

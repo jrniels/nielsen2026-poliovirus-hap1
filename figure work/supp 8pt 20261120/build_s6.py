@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Figure S6 since the 11-20 evening renumbering: old S7 without its A (the expanded heat map of a heat map
+"""Figure S6 after the 11-20 change: old S7 without its A (the expanded heat map of a heat map
 that no longer exists); old B-G are A-F; no run 1 / run 2 marking. The heat-map values are still checked, not drawn.
-Figure S7 (was S6 until the 11-20 renumbering, G-232) at 8 pt, with the new number on its banner.
+Figure S7 (was S6 before the 11-20 change) at 8 pt, with the new number on its banner.
  2026-11-20. Same panels and values as the placed page
 (fig04_options.py --ruvs 'full' with the heat map, composed by compose_fig10_s6_cvd_20261028.py). Changes:
   - internal construct names replaced (kit rule;): BiCis / PV-RLuc / pMO -> transfection control / replicon /
@@ -155,7 +155,7 @@ STYLE = {"infection + serum (aliquot a)": (C["serum"], "o", 0.9, "-"), "infectio
          "supernatant, infected WT cells": (C["supe"], "o", 0.9, "-"),
          "supernatant, transfection control in WT cells": (C["prod"], "D", 0.6, "-"),      # the workbook's series names, which
          "supernatant, replicon in WT cells": (C["prod"], "v", 0.6, "-"),                   # took the descriptive construct names
-         "supernatant, infectious virus in WT cells": (C["prod"], "s", 0.6, "-"),            # after 11-20 (C7 12-02)
+         "supernatant, infectious virus in WT cells": (C["prod"], "s", 0.6, "-"),            # after 11-20 (12-02)
          "infection, no serum (PVR KO cells)": (C["inf"], "o", 0.9, "-"),
          "infection, no serum (WT cells, for reference)": (C["inf"], "o", 0.9, (0, (4, 2)))}
 _ps = set(BG[BG.panels.isin(["B, C", "D, E", "F, G"])].series.dropna()) - {"PVR KO cells, min", "PVR KO cells, max"}   # band rows

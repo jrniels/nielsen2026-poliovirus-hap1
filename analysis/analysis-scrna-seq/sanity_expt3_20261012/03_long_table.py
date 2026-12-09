@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Sanity rerun, step 3: the long table for the genes Fig 3 fits, as collaborator's notebook builds it (cells 8-11):
+"""Sanity rerun, step 3: the long table for the genes Fig 3 fits, as co-author's notebook builds it (cells 8-11):
 log transcription quotients per cell, PV_genome's own value as a per-cell column, total_time by sample.
 Adds each cell's barcode (h5 order = Sanity column order) so droplets can be matched to expt3.h5ad.
-Genes: the 143 (r257_fig3_contrast_p_20261012/r257_p_143.csv). Duplicate gene names: the first occurrence keeps the
+Genes: the 143 (fig3_contrast_p_20261012/p_143.csv). Duplicate gene names: the first occurrence keeps the
 plain name, as make_unique does. Then gzips each sample's Sanity output.
   python3 03_long_table.py | tee 03_long_table.out.txt
 """
@@ -10,7 +10,7 @@ import os, gzip, shutil, glob
 import numpy as np, pandas as pd, scanpy as sc
 
 SRC = "raw/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/"
-G143 = pd.read_csv("../r257_fig3_contrast_p_20261012/r257_p_143.csv").gene.tolist(); assert len(G143) == 143
+G143 = pd.read_csv("../fig3_contrast_p_20261012/p_143.csv").gene.tolist(); assert len(G143) == 143
 TT = {"30_0": 30, "60_0": 60, "60_30_guhcl": 90, "60_30_medium": 90, "60_60_medium": 120, "mock": 120}
 parts, pv_rows = [], []
 for d in sorted(glob.glob("sanity_out/*/")):

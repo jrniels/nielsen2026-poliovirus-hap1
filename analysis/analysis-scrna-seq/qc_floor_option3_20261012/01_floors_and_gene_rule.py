@@ -19,7 +19,7 @@ for s in S:
                               "PV_share": pv / tot}))
 Q = pd.concat(rows, ignore_index=True)
 Q["condition"] = Q.sample_id.str[:-2].str.replace("_", "/", n=1).str.replace("_", " ").str.lower()
-exec(open("../r254_r262_auc_rule_20261012/auc_rule.py").read().split("ALL = rule(")[0])  # a, cond, X, rule, genes
+exec(open("../auc_rule_20261012/auc_rule.py").read().split("ALL = rule(")[0])  # a, cond, X, rule, genes
 key = a.obs["sample_id"].astype(str) + "|" + a.obs_names
 Q["paper_qc"] = (Q.sample_id + "|" + Q.barcode).isin(set(key))
 Q["share19"] = Q.PV_share >= 0.10; assert Q.share19.sum() == 19

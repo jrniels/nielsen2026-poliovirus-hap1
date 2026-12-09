@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 5 at 8 pt (author 11-20 15:35: every figure to 8 pt before tonight's cut). 2026-11-20.
+"""Figure 5 at 8 pt (15:35: every figure to 8 pt before tonight's cut). 2026-11-20.
 Same content and values as the placed page (inputs/fig5 panels/fig5_panels.py, which this copies for the data; that
 script reproduces the placed PDFs word for word, run first as the positive control). Changes: every text >= 8 pt; page
 7.0 in wide (was 7.38 after a tight crop); box and header subtitles wrapped to two lines; C's x labels angled; log2 without
@@ -16,7 +16,7 @@ from matplotlib.patches import Circle, FancyBboxPatch
 from scipy import optimize, stats
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-ver, craig_csv, auc_tsv, s2_xlsx = sys.argv[1:5]
+ver, source_csv, auc_tsv, s2_xlsx = sys.argv[1:5]
 CLS = ["1", "2A", "2B", "3"]
 CCOL = {"1": "#2c6fa0", "2A": "#d0742b", "2B": "#7b52a3", "3": "#3b8a55"}
 DESC = {"1": "no detected time\ndifference", "2A": "rises at both\nsteps", "2B": "other changing\nprofiles", "3": "first significant\nat 60+30"}
@@ -25,7 +25,7 @@ IEG = ["FOS", "JUN", "EGR1", "IER2"]; IMARK = {"FOS": "o", "JUN": "s", "EGR1": "
 
 genes = {}
 if ver == "official":
-    for r in csv.DictReader(open(craig_csv)):
+    for r in csv.DictReader(open(source_csv)):
         f = lambda k: float(r[k])
         lf = [0.0] + [f(f"{k}_vs_mock_log2FoldChange") for k in ("60", "60plus30", "60plus60")]
         lo = [0.0] + [f(f"{k}_vs_mock_log2FC_CI95_low") for k in ("60", "60plus30", "60plus60")]
@@ -143,6 +143,6 @@ for hx, hy in heads:
 axA.text(3.5, 0.12, "gray: every gene in the class · black: class median · color: representative gene, 95% CI",
          ha="center", va="bottom", fontsize=8, color="0.35")
 letter(fig, H, "C", 0.06, PY0 + PH + 0.08 + 0.48 + 0.22)
-stem = "Figure 5" + (" - DESeq2 classes" if ver == "official" else "")     # author 11-20: the AUC version is Figure 5
+stem = "Figure 5" + (" - DESeq2 classes" if ver == "official" else "")     # : the AUC version is Figure 5
 save(fig, os.path.join(HERE, stem))
 print(ver, {c: len(by[c]) for c in CLS}, "reps", REP, "venn", nA, nAB, nB, "IEG classes", {g: genes[g][0] for g in IEG})

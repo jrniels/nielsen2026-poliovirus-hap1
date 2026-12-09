@@ -12,7 +12,7 @@ page so nothing is scaled after drawing. Layout changes only where 8 pt text nee
         (cells as points, replicate a as circles and b as triangles, white violins, 10% line); in S1's conventions it takes
         the a/b letters under each column instead of a replicate key, S1's axis label and "10% QC cutoff". Panels A, B, D, E
         are shorter to make room (page stays 9.0 in).
-author 12-04 (in discussion): every panel's y axis at one x. A and E start at B-D's 0.88 in (were 0.62), right edges unchanged;
+Change: every panel's y axis at one x. A and E start at B-D's 0.88 in (were 0.62), right edges unchanged;
         the axis labels too: each label's axis-side edge set to the leftmost one's (align_ylabels skips add_axes axes).
 PANELS (as placed)
   A Scrublet doublet score per cell, per sample (17,517 cells that passed the mtRNA and total-count filter, i.e. what Scrublet
@@ -22,7 +22,7 @@ PANELS (as placed)
   E Cells per sample assigned by sample tag and kept after QC; every cell-associated barcode by tag call.
   ( letters: C is new, the 17,476 analysed cells; the earlier experiment is D; the counts are E.)
 SOURCES inputs/scRNA-seq QC/data/supp_scqc_cells.csv, supp_scqc_tags.csv (supp_scrnaseq_qc.py --extract);
-         dissertation/claude-bulk-rna-seq/r264_software_versions_20261012/scrublet_thresholds.out.txt;
+         dissertation/bulk-rna-seq/software_versions_20261012/scrublet_thresholds.out.txt;
          dissertation/analysis/analysis-scrna-seq/mt_expt1_vs_expt3_20261021/mt_per_cell_expt1_expt3.csv.gz, mt_summary.csv.
 CHECKS every plotted number equals figures/Figure S1/Figure S1 data.xlsx ('A plotted', 'B plotted',
          'C, D plotted', 'E plotted'; counts exactly, medians and percentages to 1e-6) and the pooled medians and % above 10%
@@ -137,10 +137,10 @@ F2 = pd.read_excel(ms("figures", "Figure 02", "Figure 2 data.xlsx"), sheet_name=
 F2.columns = ["bc", "sample", "cond", "mt", "pv"]
 _m = post.merge(F2, left_on=["barcode", "show"], right_on=["bc", "sample"], how="outer", indicator=True)
 assert len(post) == 17476 and (_m._merge == "both").all() and (abs(_m.pct_counts_mt - _m.mt) < 1e-5).all() and (post.pct_counts_mt <= CUT).all()
-print("C (RG94): 17,476 analysed cells' %% mtRNA equal Fig 2's workbook cell by cell (max difference %.1e)"
+print("C (S1_REF): 17,476 analysed cells' %% mtRNA equal Fig 2's workbook cell by cell (max difference %.1e)"
       % abs(_m.pct_counts_mt - _m.mt).max())
 
-# ---------------- page (r2, author 11-20 17:24: A's key; B's title and height; C and D interleaved as one panel; E's bar
+# ---------------- page (r2, 17:24: A's key; B's title and height; C and D interleaved as one panel; E's bar
 # label. The pooled median and % above 10% now sit in a labelled strip above each plot, one column per group.)
 H = 9.0                                    # ASM box
 HA, HB, HN, HC, HE = 0.85, 1.07, 0.75, 1.07, 0.75   # panel heights, in (N is the new C; was A 1.15, B 1.4, C 1.3, E 1.05).
@@ -148,7 +148,7 @@ HA, HB, HN, HC, HE = 0.85, 1.07, 0.75, 1.07, 0.75   # panel heights, in (N is th
 fig, ax_in = page(H)
 banner(fig, H, "Figure S1 · scRNA-seq quality control")
 X0, AW = 0.62, 6.28
-YX = 0.88                                    # author 12-04: every panel's y axis here (B-D need it for the strip's row head)
+YX = 0.88                                    # : every panel's y axis here (B-D need it for the strip's row head)
 SAMPLES = [(c, r) for c in COND for r in ("a", "b")]
 XS = {(c, r): i + (-0.21 if r == "a" else 0.21) for i, c in enumerate(COND) for r in ("a", "b")}
 

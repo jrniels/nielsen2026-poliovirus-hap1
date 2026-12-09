@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TEN = os.path.join(HERE, "../sanity_expt3_floor500_20261013/")
 LIST20 = os.path.join(HERE, "../qc_floor_option3_20261012_mt20/auc_rule_genes_floor500_mt20.csv")
 MD5 = {TEN + "sanity_long_142.csv.gz": "15caab2b046c1f3565affa615de5ed83", TEN + "pv_scale.csv": "1663cdc7dcd2c47363b7926bc816a062",
-       os.path.join(HERE, "../r257_fig3_contrast_p_20261012/r257_p_143.csv"): "f8ec803c75575da7a2551a657efd431e"}
+       os.path.join(HERE, "../fig3_contrast_p_20261012/p_143.csv"): "f8ec803c75575da7a2551a657efd431e"}
 TT = {"30_0": 30, "60_0": 60, "60_30_guhcl": 90, "60_30_medium": 90, "60_60_medium": 120, "mock": 120}
 
 
@@ -53,7 +53,7 @@ def build(sanity_dir, Q, keepcol, G):
 
 # check on the 10% run
 Q10 = pd.read_csv(TEN + "cells_floor500.csv.gz")
-G10 = [g for g in pd.read_csv(os.path.join(HERE, "../r257_fig3_contrast_p_20261012/r257_p_143.csv")).gene if g != "LAMA3"]
+G10 = [g for g in pd.read_csv(os.path.join(HERE, "../fig3_contrast_p_20261012/p_143.csv")).gene if g != "LAMA3"]
 assert len(G10) == 142
 LT10, P10, S10 = build(TEN + "sanity_out/", Q10, "keep", G10)
 ref = pd.read_csv(TEN + "sanity_long_142.csv.gz")

@@ -3,7 +3,7 @@
 Expt 3 scRNA-seq: a conventional count pseudobulk, and the AUC filter recomputed for every gene, so the two hit
 lists can be compared (02_edger.R, 03_compare.py).
 
-Written 2026-09-28 (Chicago) by Claude at author's request, while drafting the reply to the 
+Written 2026-09-28  at for the reply to the 
 reviewer's first response ("why AUC rather than a pseudo-bulk mean?"). Question: does the AUC hit list find what
 a pseudobulk analysis of the same cells finds, and more?
 

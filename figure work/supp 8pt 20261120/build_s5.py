@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure S5 since the 11-20 evening renumbering.. Two parts, each from the build that drew it before:
+"""Figure S5 after the 11-20 change.. Two parts, each from the build that drew it before:
   A, B PC1 x PC2 of the 80 bulk libraries before (A) and after (B) the RUVs k = 1 correction, coloured by sequencing run,
         marker = genotype (old S6 A and F-i)
   C one lysate sequenced twice: the typical gene's difference between the two readouts, before and after correction

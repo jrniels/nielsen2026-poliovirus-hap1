@@ -1,4 +1,4 @@
-"""The corrected full matrix for collaborator.
+"""The corrected full matrix for co-author.
 
 Genes: the 13,568 host genes with at least one read in every one of the 80 libraries. That set holds all 12 figure genes.
 Genes with a zero anywhere are left out: their log2(CPM + 1) sits at the floor, and subtracting score x loading there gives
@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 MS = "raw/manuscript 2026"
-D = os.path.join(MS, "to co-author/20261027 shared folder/for co-author 20261027 (shared folder)",
+D = os.path.join(MS, "shared-inputs",
                  "bulk RNA-seq, Plasmidsaurus (raw counts, all 4 orders)", "combined - the manuscript's 80 samples")
 M = "final bulk rnaseq expt combined counts matrix"
 PANEL = ["FOS", "FOSB", "JUN", "JUNB", "EGR1", "EGR2", "EGR3", "IER2", "KLF2", "KLF6", "ATF3", "CCN1"]

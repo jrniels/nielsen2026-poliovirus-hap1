@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Downstream check for excluding the 19 share-rule cells: does the AUC gene rule move? expt3.h5ad holds 18 of the
-19 (one failed QC). Same rule and code as r254_r262_auc_rule_20261012/auc_rule.py."""
+19 (one failed QC). Same rule and code as auc_rule_20261012/auc_rule.py."""
 import sys, numpy as np, pandas as pd, anndata as ad
 sys.argv = ["x"]
-exec(open("../r254_r262_auc_rule_20261012/auc_rule.py").read().split("ALL = rule(")[0])   # loads data, defines rule
+exec(open("../auc_rule_20261012/auc_rule.py").read().split("ALL = rule(")[0])   # loads data, defines rule
 P = pd.read_csv("droplets_19_profile.csv")
 key = set(P.sample_id + "|" + P.barcode)
 drop = (a.obs["sample_id"].astype(str) + "|" + a.obs_names).isin(key).values

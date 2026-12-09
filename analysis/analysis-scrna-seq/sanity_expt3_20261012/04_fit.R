@@ -1,4 +1,4 @@
-# Sanity rerun, step 4: the Rmd's three models per gene for the 143 (jrn_04_regression_on_expt3_Sanity_250505.Rmd
+# Sanity rerun, step 4: the Rmd's three models per gene for the 143 (regression_on_expt3_Sanity_250505.Rmd
 # l. 284-360), with both tests for every plotted coefficient:
 # afex::mixed (type III, Satterthwaite) -> the P_val_* the drawn figure used
 # lmerTest t-test on the coefficient itself -> what asks for

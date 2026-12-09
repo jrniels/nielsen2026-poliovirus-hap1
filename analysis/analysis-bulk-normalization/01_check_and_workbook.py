@@ -1,4 +1,4 @@
-""": how the bulk RNA-seq figure's values come from the counts collaborator already has, checked, and a workbook that shows it.
+""": how the bulk RNA-seq figure's values come from the counts co-author already has, checked, and a workbook that shows it.
 
 Figure 5 (bulk RNA-seq FOS and EGR1 time courses) and Figure S6 (expanded bulk) are drawn by
 data/inputs/bulk RNA-seq/data/fig04_options.py --set final, which plots log2(CPM + 1) from the provider's CPM matrix and
@@ -8,7 +8,7 @@ asserts it equals data/fig04_bulk_values.csv (written by fig04_bulk.py). This sc
   3. runs fig5_values_from_counts.py on the package copy and asserts it reproduces fig04_bulk_values.csv;
   4. sizes the three things that could bend the curves: the +1, viral reads in the denominator (run 1 only), and
      library-size scaling against DESeq2's median-of-ratios size factors;
-  5. writes the workbook for collaborator (live Excel formulas with cached values) and reads it back.
+  5. writes the workbook for co-author (live Excel formulas with cached values) and reads it back.
 Libraries: the manuscript's 80, batch JXW36Q (22; "sequencing run 1") and QL68PM 1-58 ("run 2"). No random steps.
   python3 01_check_and_workbook.py | tee 01_check_and_workbook.out.txt
 """
@@ -22,9 +22,9 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MS = "raw/manuscript 2026"
-PROV = os.path.join(MS, "to co-author/20261027 shared folder/for co-author 20261027 (shared folder)",
+PROV = os.path.join(MS, "shared-inputs",
                     "bulk RNA-seq, Plasmidsaurus (raw counts, all 4 orders)")
-CRAIG = os.path.join(PROV, "combined - the manuscript's 80 samples")
+SOURCE = os.path.join(PROV, "combined - the manuscript's 80 samples")
 PKG = "raw/review-package/data"
 FIG = os.path.join(MS, "data/inputs/bulk RNA-seq/data")
 M = "final bulk rnaseq expt combined counts matrix"
@@ -37,13 +37,13 @@ def md5(p):
 
 
 # ---- 1. the package's files are the figure's files
-for a, b in ((os.path.join(CRAIG, M + ".csv"), os.path.join(PKG, "counts", M + ".csv")),
-             (os.path.join(CRAIG, M + " - library sizes.csv"), os.path.join(PKG, "design", M + " - library sizes.csv"))):
+for a, b in ((os.path.join(SOURCE, M + ".csv"), os.path.join(PKG, "counts", M + ".csv")),
+             (os.path.join(SOURCE, M + " - library sizes.csv"), os.path.join(PKG, "design", M + " - library sizes.csv"))):
     assert md5(a) == md5(b), (a, b)
     print("same file as the figure reads: %s  md5 %s" % (os.path.basename(a), md5(a)))
 
-counts = pd.read_csv(os.path.join(CRAIG, M + ".csv"), low_memory=False)
-lib = pd.read_csv(os.path.join(CRAIG, M + " - library sizes.csv")).set_index("sample")
+counts = pd.read_csv(os.path.join(SOURCE, M + ".csv"), low_memory=False)
+lib = pd.read_csv(os.path.join(SOURCE, M + " - library sizes.csv")).set_index("sample")
 cpm = pd.read_csv(os.path.join(PKG, "counts", "final bulk rnaseq expt combined expression matrix.csv"), low_memory=False)
 cpm.columns = [c.replace("﻿", "") for c in cpm.columns]
 meta = pd.read_csv(os.path.join(PKG, "design", "sample_metadata.csv")).set_index("sample_id")
@@ -64,7 +64,7 @@ assert d.max().max() < 0.01 and (d / P.where(P > 1)).max().max() < 1e-6
 print("=> CPM = count / library_size_all_genes x 1e6, all %d genes x 80 libraries" % len(C))
 
 # ---- 3. the standalone script reproduces the figure's values
-subprocess.run([sys.executable, os.path.join(HERE, "fig5_values_from_counts.py"), CRAIG], cwd=HERE, check=True)
+subprocess.run([sys.executable, os.path.join(HERE, "fig5_values_from_counts.py"), SOURCE], cwd=HERE, check=True)
 mine = pd.read_csv(os.path.join(HERE, "fig5_values_from_counts.csv"))
 fig = pd.read_csv(os.path.join(FIG, "fig04_bulk_values.csv"))
 j = fig.merge(mine, on=["library", "gene"], how="outer", indicator=True)
@@ -189,7 +189,7 @@ readme = [
     "    run elsewhere unchanged; fig04_options.py --set final draws Figures 5 and S6).",
 ]
 
-with open(os.path.join(HERE, "README for co-author.txt"), "w") as fh:
+with open(os.path.join(HERE, "README for source tables.txt"), "w") as fh:
     fh.write("\n".join(readme) + "\n")
 wb = xlsxwriter.Workbook(os.path.join(HERE, OUT))
 B = wb.add_format({"bold": True, "text_wrap": True, "valign": "top"})

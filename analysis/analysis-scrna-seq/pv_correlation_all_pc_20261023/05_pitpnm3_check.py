@@ -1,4 +1,4 @@
-"""author 10-23: is PITPNM3 (depth-held rho +0.10 with viral RNA in mock, the only mock hit) a false positive?
+""": is PITPNM3 (depth-held rho +0.10 with viral RNA in mock, the only mock hit) a false positive?
 (1) 2 x 2 of PITPNM3 detected vs PV detected in mock, Fisher's exact test. (2) Calibration: PV_genome permuted among cells within each mock
 sample (1,000 times, seed 20261023), depth-held partial Spearman for all genes each time (as 03): how often does any gene reach BH < 0.05,
 and how do sparse genes behave; PITPNM3's permutation p. Output: 05_pitpnm3_check.out.txt."""

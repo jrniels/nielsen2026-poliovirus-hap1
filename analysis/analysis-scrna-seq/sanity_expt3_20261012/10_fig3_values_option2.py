@@ -22,5 +22,5 @@ print("BH < 0.05 across the 143, own tests — option 2 (all cells, for the meth
 for n, c, pc in cols:
     out["coef_" + n], out["p_" + n], out["BH143_" + n] = R[c], R[pc], bh(R[pc])
     print("  %-15s %3d  (%d)" % (n, (out["BH143_" + n] < 0.05).sum(), (bh(A[pc]) < 0.05).sum()))
-out.to_csv("fig3_jrn143_values_option2.csv")
-print("wrote fig3_jrn143_values_option2.csv")
+out.to_csv("fig3_values_option2.csv")
+print("wrote fig3_values_option2.csv")

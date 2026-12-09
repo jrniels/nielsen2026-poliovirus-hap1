@@ -2,7 +2,7 @@
 # share-rule droplets (18), and without the >100-UMI droplets (30). Proxy inputs: log-normalized values from
 # expt3.h5ad (see 01_extract.py); the published fits use Sanity values.
 #
-# Written 2026-10-07 (Chicago) by Claude. lme4 + lmerTest (Satterthwaite df); the Rmd used
+# Written 2026-10-07 . lme4 + lmerTest (Satterthwaite df); the Rmd used
 # afex::mixed, whose default p-value method differs, so compare these fits with each other, not with Fig 3.
 # Rscript 02_refit.R | tee 02_refit.out.txt
 suppressPackageStartupMessages({library(lme4); library(lmerTest)})

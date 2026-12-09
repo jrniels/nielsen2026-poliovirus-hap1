@@ -1,5 +1,5 @@
 #!/bin/bash
-# collaborator's per-gene variance (via author, 10-23): Sanity v1.1.2 with extended output (-e) on the six samples of mock, 60 min and 60+60 min.
+# co-author's per-gene variance (via author, 10-23): Sanity v1.1.2 with extended output (-e) on the six samples of mock, 60 min and 60+60 min.
 # Same binary, input files (../sanity_expt3_floor500_20261013/counts/, the 17,476 floor-500 cells) and settings as Fig 3's run, plus -e,
 # which adds per-gene mu (mean log transcription quotient), variance (cell-to-cell variance of it, Poisson noise removed) and error bars.
 # Check: the per-cell output must be byte-identical to Fig 3's (02_check_identity.sh). Usage: bash 01_run_sanity_e.sh

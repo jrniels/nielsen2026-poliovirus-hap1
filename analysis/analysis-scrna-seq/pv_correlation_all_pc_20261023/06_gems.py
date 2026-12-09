@@ -1,4 +1,4 @@
-"""author 10-23, "any other gems?": (1) depth-held hits that recur across infected conditions (BH < 0.05 in >= 2 of 5), with signs;
+""", "any other gems?": (1) depth-held hits that recur across infected conditions (BH < 0.05 in >= 2 of 5), with signs;
 (2) the 142 among the hits; (3) largest variance changes against mock outside the 142 (reliable genes, both conditions). Output: 06_gems.out.txt."""
 import numpy as np, pandas as pd
 D = pd.read_csv("pv_partial_spearman_depth.csv"); P = pd.read_csv("pv_spearman_all_protein_coding.csv")
@@ -10,7 +10,7 @@ for i in D.index[n >= 2].sort_values(key=lambda x: -n[x]):
     print("  %-9s %-6s in %d: %s | %% cells 60 min %.0f" % (D.gene[i], ch.get(D.gene[i], "?"), n[i],
           ", ".join("%s %+.3f" % (k, D.loc[i, k + " partial_rho"]) for k in INF if sig.loc[i, k]), P.loc[i, "60 min pct_cells_expressing"]))
 h = D.in_142 & sig.any(axis=1)
-F3 = pd.read_csv("../r292_time_centering_20261015/fig3_jrn142_floor500_t90_values.csv", index_col=0)
+F3 = pd.read_csv("../time_centering_20261015/fig3_floor500_t90_values.csv", index_col=0)
 print("the 142 among hits:", ", ".join("%s (%s; Fig 3 viral RNA coef %+.3f, BH %.2g)" % (D.gene[i], ", ".join("%s %+.3f" % (k, D.loc[i, k + " partial_rho"]) for k in INF if sig.loc[i, k]), F3.loc[D.gene[i], "coef_Viral RNA/cell"], F3.loc[D.gene[i], "BH142_Viral RNA/cell"]) for i in D.index[h]))
 print("depth-held hits, %% cells expressing (all infected conditions): median %.0f%%, < 1%%: %d of %d" %
       (np.median([P.loc[i, k + " pct_cells_expressing"] for k in INF for i in D.index[sig[k]]]),

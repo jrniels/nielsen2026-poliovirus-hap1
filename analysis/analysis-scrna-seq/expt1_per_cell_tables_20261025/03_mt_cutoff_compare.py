@@ -1,4 +1,4 @@
-"""author 10-26 (for collaborator): what the 20% mitochondrial cutoff adds over the 10% one. Per condition: cells kept at each cutoff, cells gained, and
+"""what the 20% mitochondrial cutoff adds over the 10% one. Per condition: cells kept at each cutoff, cells gained, and
 median viral RNA (PV_genome per 10,000) among the kept cells at each cutoff. Same files and filter as 01. Output: 03_mt_cutoff_compare.out.txt,
 mt_cutoff_comparison.csv."""
 import os, numpy as np, pandas as pd, scanpy as sc, scipy.sparse as sp

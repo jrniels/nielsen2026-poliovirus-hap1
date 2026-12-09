@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """: star changes in the cells Figs 8 and 9 show, 10% -> 20%. 2026-12-06.
-Fig 8 (build_fig7.py) B rows: collaborator's lipid rule (increased at catalog q < 0.05 in 60, 60+60 or 6 h), from 04_fig7_screen.py
+Fig 8 (build_fig7.py) B rows: co-author's lipid rule (increased at catalog q < 0.05 in 60, 60+60 or 6 h), from 04_fig7_screen.py
 run in check10/ and mt20/. Fig 9 (build_fig8.py): the 94 genes of sheet 'F8 response genes', catalog family, 60 / 60+60 / 6 h.
 A star = status_new 'tested' and q_new < 0.05, as the builders draw it. Writes figure_cells_mt20.csv.
   python3 -I 03_figure_cells_mt20.py | tee 03_figure_cells_mt20.out.txt
@@ -28,7 +28,7 @@ def tests(run):
             assert (r["gene"], r["comparison"]) not in t
             t[(r["gene"], r["comparison"])] = r["status_new"] == "tested" and float(r["q_new"]) < 0.05
     return t
-def lipid_rows(run):   # the rows 04_fig7_screen.py's new rule returns: collaborator's 24 that still qualify, then its new qualifiers
+def lipid_rows(run):   # the rows 04_fig7_screen.py's new rule returns: co-author's 24 that still qualify, then its new qualifiers
     out = open(P(run, "04_fig7_screen.out.txt")).read()
     lost = eval(out.split("originals lost: ")[1].split(" ==")[0])
     new = [r["gene"] for r in csv.DictReader(open(P(run, "fig7_new_qualifiers.csv")))]

@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Figure 6 at 8 pt (author 11-20 15:35). F dropped and C-E stacked on the right. 2026-11-20. A copy of fig6-8 remake/fig6/fig6_remake.py (which
+"""Figure 6 at 8 pt (15:35). F dropped and C-E stacked on the right. 2026-11-20. A copy of fig6-8 remake/fig6/fig6_remake.py (which
 reproduces the placed Figure 6 word for word; its draft-vector comparisons are dropped, the draft is no longer on disk) with
 every text >= 8 pt: page 7.0 x 9.4 in; C-F x labels angled; B's functions wrapped narrower and its key stacked; log2
 without a subscript. C-E on AUC per 1,000 cells, see below.
 
-Figure 6 remake (panels A-F), from the curated source data, per author's notes on collaborator's draft.
+Figure 6 remake (panels A-F), from the curated source data, per author's notes on co-author's draft.
   A per-cell scaled density curves (Gaussian KDE of log-normalized values, zeros included, Scott bandwidth,
      512 points, each curve divided by its own peak; method of fig5_panels.py panel D),
      Mock / 60 (Expt 3) and Mock (Expt 1) / 6 h stock 1 (Expt 1; mock_hyd_b, 81 cells, excluded)
   B one network replacing B(i) + B(ii): regulators -> targets, each target with its function
-  C-F per-sample RNA profiles, collaborator's design, house condition colours; each experiment centred on its own mock
+  C-F per-sample RNA profiles, co-author's design, house condition colours; each experiment centred on its own mock
      (6 h compared with the matched Expt 1 mock, author's decision 2026-11-10)
 C-E values: per-sample log2(AUC per 1,000 cells + 1) minus the mean of the experiment's own mock samples (Fig 3's
 AUC; column log2fc_vs_mean_of_own_mock_samples; expt 1 at mtRNA <= 10%). Asterisks: limma moderated t, q < 0.05
@@ -42,15 +42,15 @@ def _bg(fig, on):  # kit: vector/PDF carry no background rectangle (hide patches
 
 
 SRC = ms("inputs", "fig6-8 remake", "Figure 6-8 source data.xlsx")
-EXPT3 = ms("analysis", "analysis-scrna-seq", "rg12_per_cell_tables_20261023", "expt3_142genes_per_cell_normalized.xlsx")
+EXPT3 = ms("analysis", "analysis-scrna-seq", "per_cell_tables_20261023", "expt3_142genes_per_cell_normalized.xlsx")
 EXPT1 = ms("inputs", "fig6-8 remake", "expt1_6h_stock1_hydantoin_IEG_lognorm.csv")
 EXPT1M = ms("inputs", "fig6-8 remake", "expt1_mock_hydantoin_IEG_lognorm.csv")
 PSV = ms("inputs", "fig6-8 remake", "per_sample_values.csv")
 TESTS = ms("inputs", "fig6-8 remake", "tests_old_vs_new.csv")
-AUC = ms("analysis", "analysis-scrna-seq", "rc47_fig6_auc_20261120", "rc47_fig6_auc_per1000.csv")          #
-MODT = ms("analysis", "analysis-scrna-seq", "rc49_fig6_moderated_t_20261120", "rc49_fig6_moderated_t.csv")  #
-DM = ms("analysis", "analysis-scrna-seq", "rg61_fig_x_20261201")                                            #
-DM_AUC, DM_TEST = os.path.join(DM, "rg65_auc_per1000_depth_matched_p5.csv"), os.path.join(DM, "rg65_fig6ce_6h_depth_matched_tests.csv")
+AUC = ms("analysis", "analysis-scrna-seq", "fig6_auc_20261120", "fig6_auc_per1000.csv")          #
+MODT = ms("analysis", "analysis-scrna-seq", "fig6_moderated_t_20261120", "fig6_moderated_t.csv")  #
+DM = ms("analysis", "analysis-scrna-seq", "fig_x_20261201")                                            #
+DM_AUC, DM_TEST = os.path.join(DM, "auc_per1000_depth_matched_p5.csv"), os.path.join(DM, "fig6ce_6h_depth_matched_tests.csv")
 OUT = HERE
 
 plt.rcParams.update(style.RC)
@@ -68,7 +68,7 @@ def _tint(hx, t):
     return "#" + "".join(f"{round(v + t * (255 - v)):02x}" for v in rgb)
 COND = dict(style.COND, **{M1: _tint(style.COND["6 h"], 0.6)})
 ORDER = ["Mock", "60", "60+60", M1, "6 h"]               # C-F x axis; divider between 60+60 and Mock (Expt 1)
-XLAB = {M1: "6 h\nmock", "60": "60 min"}   # author 11-20: "60 min" beside "6 h"; "60+60" stays bare # display label; M1 stays the data key (internal batch names never drawn)
+XLAB = {M1: "6 h\nmock", "60": "60 min"}   # : "60 min" beside "6 h"; "60+60" stays bare # display label; M1 stays the data key (internal batch names never drawn)
 
 # ------------------------------------------------------------------ source workbook
 wb = openpyxl.load_workbook(SRC, data_only=True)
@@ -328,14 +328,14 @@ with open(AUC) as fh:
 ref.update(DMREF)                                                            # expt 1: depth-matched
 mism = sum(y != ref[(g, c, rep)] for g, c, rep, y in drawn["points"])
 n_exp = sum(1 for (g, c, _) in ref if g in CF_GENES and c in ORDER)
-print("(3) points drawn:", len(drawn["points"]), " RC47 rows for displayed genes/conditions:", n_exp,
+print("(3) points drawn:", len(drawn["points"]), " FIG6_REF rows for displayed genes/conditions:", n_exp,
       " mismatches:", mism, " samples per condition:", {c: len(samples[("PTGS2", c)]) for c in ORDER})
 assert mism == 0 and len(drawn["points"]) == n_exp
 dbar = max(abs(m - modt[(g, c)]) / max(abs(modt[(g, c)]), 1e-9) for g, c, m in drawn["bars"] if (g, c) in modt)
 mock0 = max(abs(m) for g, c, m in drawn["bars"] if c in ("Mock", M1))
-print("    bars vs RC49 / RG65 logFC: max relative diff %.1e; mock bars max |mean| %.1e" % (dbar, mock0)); assert dbar < 2e-3 and mock0 < 1e-3
+print("    bars vs FIG6_MODT_REF / DEPTH_REF logFC: max relative diff %.1e; mock bars max |mean| %.1e" % (dbar, mock0)); assert dbar < 2e-3 and mock0 < 1e-3
 want = sorted(k for k, q in qnew.items() if q < 0.05); got = sorted(drawn["stars"])
-print("    stars drawn %d == RC49 / RG65 q < 0.05: %s; largest q %.1e" % (len(got), got == want, max(qnew.values()))); assert got == want
+print("    stars drawn %d == FIG6_MODT_REF / DEPTH_REF q < 0.05: %s; largest q %.1e" % (len(got), got == want, max(qnew.values()))); assert got == want
 print("    bars (mean of plotted samples):", {(g, c): round(m, 3) for g, c, m in drawn["bars"] if c in (M1, "6 h")})
 # (4) cell counts in A
 print("(4) cells per condition in A:", {c: sorted(v) for c, v in ncell.items()},

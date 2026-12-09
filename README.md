@@ -17,7 +17,7 @@ Figures are set in Arial. On macOS the system fonts are found automatically. Els
 
 ## Data
 
-The figure builds read derived data files (figure workbooks, CSV and JSON tables, and a few base PDFs). **These files are not in this repository.** Their location: to be added. Once you have them, set `NIELSEN_DATA` to their folder. Paths are relative to the repository root by default (`data/`). A build that cannot find a file stops and names it.
+The figure builds read derived data files (figure workbooks, CSV and JSON tables, and a few base PDFs). **These files are not in this repository.** Their location: to be added. Once you have them, set `NIELSEN_DATA` to their folder. Paths are relative to the repository root by default (`data/`). A build that cannot find a file stops and names it. The data folder uses the same folder and file names as `analysis/` and the figure scripts, so the builds find the files without edits.
 
 Not included:
 - Raw counts. Download them from GEO GSE358446 (bulk RNA-seq) and GSE358447 (single-cell RNA-seq).

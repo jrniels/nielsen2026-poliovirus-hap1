@@ -3,7 +3,7 @@
 ../sanity_expt3_20261012/03_long_table.py, with barcodes mapped from each column's original h5 index; PV scale on the kept cells."""
 import os, gzip, shutil, glob
 import numpy as np, pandas as pd
-G = [g for g in pd.read_csv("../r257_fig3_contrast_p_20261012/r257_p_143.csv").gene if g != "LAMA3"]; assert len(G) == 142
+G = [g for g in pd.read_csv("../fig3_contrast_p_20261012/p_143.csv").gene if g != "LAMA3"]; assert len(G) == 142
 Q = pd.read_csv("cells_floor500.csv.gz")
 TT = {"30_0": 30, "60_0": 60, "60_30_guhcl": 90, "60_30_medium": 90, "60_60_medium": 120, "mock": 120}
 parts, pv_rows = [], []

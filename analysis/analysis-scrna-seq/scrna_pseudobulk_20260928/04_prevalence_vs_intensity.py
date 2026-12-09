@@ -4,7 +4,7 @@ What a bulk measurement cannot see: for each of the 142, how much of the inducti
 (prevalence) and how much is more expression per expressing cell (intensity). Draft panel for the "why not bulk"
 argument; not placed.
 
-Written 2026-09-28 (Chicago) by Claude at author's request. author's point: Fig 3C shows the
+Written 2026-09-28  point: Fig 3C shows the
 how-many-cells effect less clearly than it could, and FOS (few cells in mock) and IER2 (many cells in mock)
 differ in exactly this way.
 

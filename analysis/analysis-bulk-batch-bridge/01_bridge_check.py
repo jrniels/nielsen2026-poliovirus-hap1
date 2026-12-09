@@ -19,11 +19,11 @@ import numpy as np
 import pandas as pd
 
 MS = "raw/manuscript 2026"
-D = os.path.join(MS, "to co-author/20261027 shared folder/for co-author 20261027 (shared folder)",
+D = os.path.join(MS, "shared-inputs",
                  "bulk RNA-seq, Plasmidsaurus (raw counts, all 4 orders)", "combined - the manuscript's 80 samples")
 FIG = os.path.join(MS, "data/inputs/bulk RNA-seq/data/fig04_bulk_values.csv")
 R10 = "raw/dissertation/analysis-redteam/r35_z11_axis_scores.csv"
-META = "raw/claude-bulk-rna-seq/sample_metadata.csv"
+META = "raw/bulk-rna-seq/sample_metadata.csv"
 M = "final bulk rnaseq expt combined counts matrix"
 PANEL = ["FOS", "FOSB", "JUN", "JUNB", "EGR1", "EGR2", "EGR3", "IER2", "KLF2", "KLF6", "ATF3", "CCN1"]
 MINCOUNT = 20                                               # expressed = at least this many reads in all 80 libraries

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 3 at 8 pt (author 11-20 15:35). 2026-11-20. Rebuilt as one page from the curated workbook (the same
+"""Figure 3 at 8 pt (15:35). 2026-11-20. Rebuilt as one page from the curated workbook (the same
 values as the placed page): B log2 fold change vs mock per gene, C peak fold change against expression, D % of cells
 expressing FOS and JUN, E and F scaled densities (letters D and E swapped 11-20 r3, author; workbook sheets keep D/F). A is cut from the placed page and inserted at 100%,
 unchanged: its smallest labels are 4.1 pt and need enlarging in BioRender (told to author). Log axes read in plain numbers;
@@ -44,7 +44,7 @@ fig, ax_in = page(H)
 banner(fig, H, "Figure 3 · Gene expression changes following early PV exposure")
 top = lambda d, h: H - d - h               # axes bottom from a distance below the page top
 letter(fig, H, "A", 0.06, H - 0.42)
-# (committee member via author 12-04): A's blue (mock) and tan outlines were cut off. Two causes: our clip (0.24, 0.50, 3.45, 2.80)
+# (committee member via ): A's blue (mock) and tan outlines were cut off. Two causes: our clip (0.24, 0.50, 3.45, 2.80)
 # trimmed the tan shape's right and both shapes' bottoms, and the BioRender export's own artboard (the Form XObject's /BBox,
 # 0.20-3.55 x 0.55-2.91 in) trims the blue shape, whose path runs 0.15-2.07 x 0.37-3.05 in. widened_source widens that /BBox (in
 # a temporary copy; the source file is untouched) and the clip now takes in both whole shapes. The art itself is unchanged, and
@@ -86,7 +86,7 @@ for g in ("EGR1", "FOS", "JUN", "IER2"):
 axC.axhline(1, color="0.3", lw=0.6, ls=(0, (3, 2)))
 axC.set_xlim(0, 12.5); axC.set_xlabel("mean log2 AUC per 1,000 cells")          # the range bars are described in the legend
 axC.set_ylabel("peak log2 fold change vs mock,\nAUC per 1,000 cells")
-# ---- D (was E; author 11-20: letters follow reading order)
+# ---- D (was E; : letters follow reading order)
 letter(fig, H, "D", 3.6, H - 3.25)
 axE = ax_in(4.45, top(3.45, 1.5), 2.45, 1.5)
 for i, c in enumerate(COND):
@@ -100,7 +100,7 @@ axE.set_xticks(range(6)); axE.set_xticklabels(COND, rotation=40, ha="right", rot
 axE.legend(handles=[Patch(fc="white", ec="black", lw=0.6, label="FOS"), Patch(fc="#c8c8c8", label="JUN")], loc="upper left",
            frameon=False, borderaxespad=0, handlelength=1.2, prop={"style": "italic", "size": 8})
 # ---- D (row 1) and F (rows 2-3): scaled densities, one key above
-LWT = {c: w + 0.5 for c, w in LW.items()}       # author 11-20: thicker lines (each condition 0.5 pt heavier)
+LWT = {c: w + 0.5 for c, w in LW.items()}       # : thicker lines (each condition 0.5 pt heavier)
 PW, PG, PH = 1.4, 0.22, 0.65
 ROWS = [5.62, 6.6, 7.58]
 GENES = [["FOS", "JUN", "EGR1", "IER2"], ["FOSB", "FOSL1", "FOSL2", "JUNB"], ["ATF2", "ATF3", "ATF4", "JUND"]]

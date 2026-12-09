@@ -11,7 +11,7 @@ F = pd.read_csv("fig3_by_floor.csv"); x = F[F.scenario == "paper_qc_g500"].set_i
 g142 = [g for g in x.index if g != "LAMA3"]; assert len(g142) == 142
 print("\n(b) Fig 3, paper QC + >= 500 genes, BH across the 142 (own tests):",
       {e: int((multipletests(x.loc[g142, "p_" + e], method="fdr_bh")[1] < 0.05).sum()) for e in ("Infection", "PV", "Time", "GuHCl_removal", "Time_x_GuHCl")})
-exec(open("../r254_r262_auc_rule_20261012/auc_rule.py").read().split("ALL = rule(")[0])
+exec(open("../auc_rule_20261012/auc_rule.py").read().split("ALL = rule(")[0])
 key = (a.obs["sample_id"].astype(str) + "|" + a.obs_names).values
 Qi = Q.set_index(Q.sample_id + "|" + Q.barcode).loc[key]
 keep = Qi.f_g500.values

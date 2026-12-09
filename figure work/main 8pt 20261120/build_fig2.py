@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 2 at 8 pt (author 11-20 15:35). 2026-11-20. Rebuilt as one page from the curated workbook (the same
+"""Figure 2 at 8 pt (15:35). 2026-11-20. Rebuilt as one page from the curated workbook (the same
 values as the placed page): r3: B PV RNA per cell as scaled densities beside A; C the cell-count flow running left
 to right, removals under its arrows, cells per condition as six tiles beneath; D % mitochondrial RNA per cell by replicate,
 one full-width row. Letters follow reading order (was: B flow, C mtRNA, D densities). A is cut from the placed page and inserted at 100% scale, unchanged: its labels are 6.6 pt
@@ -132,7 +132,7 @@ for k, c in enumerate(COND):
 TILES_BOTTOM = TY + CH_
 
 # ---- old D, % mtRNA per cell by replicate, is now Fig S1 C (build_s1.py)
-print("RG94 layout: table %.2f-%.2f in from the top; B's axes %.2f-%.2f; C's tiles end %.2f; page %.2f in" % (TT, TB, 0.8, B_BOT, TILES_BOTTOM, H))
+print("S1_REF layout: table %.2f-%.2f in from the top; B's axes %.2f-%.2f; C's tiles end %.2f; page %.2f in" % (TT, TB, 0.8, B_BOT, TILES_BOTTOM, H))
 assert H <= 9.0 and H - TILES_BOTTOM >= 0.1
 
 stem = os.path.join(HERE, "Figure 2")

@@ -1,5 +1,5 @@
 """Batch-corrected (RUVs, k = 1) values for the bulk figures: Figure 10 (FOS and EGR1 time courses; Figure 5 before the
-10-27 renumbering) and Figure S6 (the 12-gene heatmap and the time courses with 0 min).
+earlier renumbering) and Figure S6 (the 12-gene heatmap and the time courses with 0 min).
 
 For each library and gene, from the counts and the fit in 01_bridge_check.py:
   log2(CPM + 1) as the figures now: CPM = count / all reads the provider counted x 10^6
@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 MS = "raw/manuscript 2026"
-D = os.path.join(MS, "to co-author/20261027 shared folder/for co-author 20261027 (shared folder)",
+D = os.path.join(MS, "shared-inputs",
                  "bulk RNA-seq, Plasmidsaurus (raw counts, all 4 orders)", "combined - the manuscript's 80 samples")
 FIG = os.path.join(MS, "data/inputs/bulk RNA-seq/data/fig04_bulk_values.csv")
 M = "final bulk rnaseq expt combined counts matrix"

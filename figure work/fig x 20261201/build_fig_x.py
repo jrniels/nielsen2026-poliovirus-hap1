@@ -1,31 +1,31 @@
 #!/usr/bin/env python3
-"""Fig X and Fig SX, version 1 (6 h pseudobulk) and version 2 (all AUC) (brief claude/fig-x-table-x-brief-2026-12-01.md).
- 2026-12-01. collaborator's mock-ups (from collaborator and collaborator/Table_X_and_Fig_X 20261201/) in house style at >= 8 pt.
+"""Fig X and Fig SX, version 1 (6 h pseudobulk) and version 2 (all AUC) .
+ 2026-12-01. co-author's mock-ups (from co-author and co-author/Table_X_and_Fig_X 20261201/) in house style at >= 8 pt.
 
 Fig X A panel genes x cells, binned UMIs per 10,000 host UMIs; cells ordered within each replicate by panel genes
-           detected (most at left); genes by Table X's function groups. Two blocks, as collaborator's.
+           detected (most at left); genes by Table X's function groups. Two blocks, as co-author's.
         B panel score per cell by collection (median bar): near zero, and the full range.
         C 6 h cells against captured PV RNA: i score (every cell); ii fraction of the panel detected, on 's down-sampled
            values (each cell thinned to 840 host UMIs) per. Layout A-C chosen by author (12-01).
 Fig SX A score against PV RNA, every collection; B fraction detected against PV RNA, down-sampled. Spearman rho
         printed (B: on the down-sampled values).
-Added to collaborator's design: the 6 h mock cells (993 + 1,451), from 's per-cell table.: v2 only, plain names (Figure X, Figure SX). C and Fig SX at full depth, every cell, coloured by
+Added to co-author's design: the 6 h mock cells (993 + 1,451), from 's per-cell table.: v2 only, plain names (Figure X, Figure SX). C and Fig SX at full depth, every cell, coloured by
 host UMIs (log scale), with rho and partial rho.
 (Superseded: 's down-sampled fraction panels.)
 // (12-02): PV axis labels every decade, to the next decade above the largest value plotted, with a 0 tick only
 where a plotted cell has zero PV RNA; Fig SX drops the 6 h mock (five collections); rho from 's rg73 table.
 v2 is depth-matched at 6 h: 67 genes. The first, unmatched v2 is superseded.
-Values (nothing typed in): analysis/analysis-scrna-seq/rg61_fig_x_20261201/ --
-  rg61_membership_v{1,2}_*.csv (panel = member genes), rg61_per_cell_fig_x.csv.gz (UMIs, host UMIs, PV UMIs, score),
-  rg61_rho_vs_pv.csv (rho). Gene groups: craig_table_x.csv; v2's two new genes placed as in Fig 8's groups
+Values (nothing typed in): analysis/analysis-scrna-seq/fig_x_20261201/ --
+  membership_v{1,2}_*.csv (panel = member genes), per_cell_fig_x.csv.gz (UMIs, host UMIs, PV UMIs, score),
+  rho_vs_pv.csv (rho). Gene groups: source_table_x.csv; v2's two new genes placed as in Fig 8's groups
   (APAF1, BCL2L11, MLKL cell death; TNFAIP3 inflammation) -- 's assignment, flagged for author.
 Checks: per-cell score recomputed from the UMIs for every cell equals 's to its 6 significant figures; rho recomputed equals the CSV.
 A is drawn one column per cell. Fraction panels carry display-only vertical jitter within +-1/(2 x panel size)
 (C ii; Fig SX B too, for the same stripes).
-author 12-04 (in discussion): B shows graphically that the left plot is a zoom of the right one, instead of the two plot titles: the
+Change: B shows graphically that the left plot is a zoom of the right one, instead of the two plot titles: the
 zoomed range (score 0-0.06) is a grey band on the right plot, the left plot has the same grey ground, and two grey lines join
 them. The right plot's y axis moves to its right side so those lines cross no tick labels; the gap between the plots narrows.
-author 12-05 (in discussion): B a little taller, to match C: B's plots now reach from C i's top down to where B's tick labels end
+Change: B a little taller, to match C: B's plots now reach from C i's top down to where B's tick labels end
 level with C ii's (1.70 in tall; was 1.3).
 Gates (supp8.save). Writes beside this script; nothing in figures/.
 """
@@ -38,12 +38,12 @@ from supp8 import page, banner, letter, save, it, plt, ms
 from matplotlib.colors import ListedColormap, LinearSegmentedColormap, LogNorm, to_rgb
 from matplotlib.patches import Rectangle, ConnectionPatch
 
-RG = ms("analysis", "analysis-scrna-seq", "rg61_fig_x_20261201")
-P = pd.read_csv(os.path.join(RG, "rg61_per_cell_fig_x.csv.gz"))
-RHO = pd.read_csv(ms("analysis", "analysis-scrna-seq", "rg73_fig_x_full_depth_20261202", "rg73_rho_full_depth.csv"))   #
+RG = ms("analysis", "analysis-scrna-seq", "fig_x_20261201")
+P = pd.read_csv(os.path.join(RG, "per_cell_fig_x.csv.gz"))
+RHO = pd.read_csv(ms("analysis", "analysis-scrna-seq", "fig_x_full_depth_20261202", "rho_full_depth.csv"))   #
 RHO = RHO.rename(columns={"partial_rho_host_umis_held": "partial_rho_host_controlled"})
-TX = pd.read_csv(os.path.join(RG, "craig_table_x.csv"))
-MEM = {v: pd.read_csv(os.path.join(RG, f)) for v, f in (("v1", "rg61_membership_v1_6h_pseudobulk.csv"), ("v2", "rg61_membership_v2_all_auc.csv"))}
+TX = pd.read_csv(os.path.join(RG, "source_table_x.csv"))
+MEM = {v: pd.read_csv(os.path.join(RG, f)) for v, f in (("v1", "membership_v1_6h_pseudobulk.csv"), ("v2", "membership_v2_all_auc.csv"))}
 NAME = {"v1": "v1 - 6 h pseudobulk", "v2": "v2 - all AUC"}
 #: v2 only; C and Fig SX on full-depth values, every cell, points coloured by host UMIs
 # (one sequential hue, log scale), rho and partial rho (host UMIs held constant) printed.
@@ -76,12 +76,12 @@ GROUPS = ["Immediate early response", "Sterol synthesis and feedback", "Other li
           "Redox defense and heat shock", "DNA damage and cell cycle arrest", "Cell death and susceptibility", "Autophagy",
           "Ion transport"]
 GRP = dict(zip(TX.gene, TX.group)); GRP.update({"BCL2L11": "Cell death and susceptibility", "APAF1": "Cell death and susceptibility", "MLKL": "Cell death and susceptibility",
-            "TNFAIP3": "Interferon and inflammation"})        # not in collaborator's table: Fig 8's groups
+            "TNFAIP3": "Interferon and inflammation"})        # not in co-author's table: Fig 8's groups
 IEG = ["FOS", "JUN", "EGR1", "IER2"]
 
 def panel(v):
     m = MEM[v][MEM[v].member]
-    shown = dict(zip(m.gene, m.symbol_in_craig_tables.fillna(m.gene)))       # data symbol -> printed (TMEM30A -> CDC50A)
+    shown = dict(zip(m.gene, m.symbol_in_source_tables.fillna(m.gene)))       # data symbol -> printed (TMEM30A -> CDC50A)
     key = lambda g: (GROUPS.index(GRP[shown[g]]), IEG.index(g) if g in IEG else 99, shown[g])
     genes = sorted(shown, key=key)
     return genes, shown
@@ -146,7 +146,7 @@ def fig_x(v, layout):
         ax = ax_in(XL[b], H - TOP - hA, WH, hA)
         sub = B[g0:g1]
         if sub.shape[0] < half: sub = np.vstack([sub, np.full((half - sub.shape[0], ncell), -1)])
-        # one column per cell (collaborator 12-02): interpolation "none" keeps the native genes x cells array in the PDF.
+        # one column per cell (co-): interpolation "none" keeps the native genes x cells array in the PDF.
         # (Before: "antialiased" resampled it to 1,644 px wide, averaging ~11 cells per pixel and blending bins into tints
         # that are not on the key.)
         im = ax.imshow(np.ma.masked_less(sub, 0), aspect="auto", cmap=CMAP, vmin=-0.5, vmax=5.5, interpolation="none",
@@ -179,7 +179,7 @@ def fig_x(v, layout):
     yB = yk - 0.85 - 1.3                                     # bottom of row 2's axes (3-line C titles)
     sc = P["score_" + v].values; col = pd.Categorical(P.collection, ORDER, ordered=True).codes
     lim0 = 0.06; frac0 = 100 * np.mean(sc <= lim0)
-    specs = [(None, (0, lim0)), (None, (0, np.ceil(sc.max() * 105) / 100))]     # author 12-04: no titles; the zoom is drawn
+    specs = [(None, (0, lim0)), (None, (0, np.ceil(sc.max() * 105) / 100))]     # : no titles; the zoom is drawn
     print("B: zoomed range holds %.1f%% of cells" % frac0)
     ws, xs = 1.25, [0.62, 2.12]                               # gap 0.25 in (was 0.48): the right plot's ticks are on its right
     B_TOP, B_DROP = 1.38, 0.315                               # B's plots: top at C i's top (CT); bottom 0.315 in below yB
@@ -188,7 +188,7 @@ def fig_x(v, layout):
     rng = np.random.default_rng(20261201)
     jit = rng.uniform(-0.32, 0.32, len(sc))
     for j, (ttl, yl) in enumerate(specs):
-        ax = ax_in(xs[j], yB - B_DROP, ws, B_TOP + B_DROP)      # author 12-05: as tall as C (was yB, 1.3)
+        ax = ax_in(xs[j], yB - B_DROP, ws, B_TOP + B_DROP)      # : as tall as C (was yB, 1.3)
         if j == 0: letter(fig, H, "B", 0.08, yB + 1.3 + 0.62)
         for k, c in enumerate(ORDER):
             mk = col == k
@@ -207,7 +207,7 @@ def fig_x(v, layout):
     a0.add_patch(Rectangle((0, 0), 1, 1, transform=a0.transAxes, fc=ZF, ec=ZE, lw=0.6, zorder=0, clip_on=False))
     for ya, yb in ((1, lim0), (0, 0)):
         fig.add_artist(ConnectionPatch((1, ya), (x0_, yb), coordsA=a0.transAxes, coordsB=a1.transData, color=ZE, lw=0.6))
-    # C (collaborator 12-02: "rectangular on the x-axis"): C i over C ii at the right of B, each wider than tall, one PV axis
+    # C (co-: "rectangular on the x-axis"): C i over C ii at the right of B, each wider than tall, one PV axis
     # (labelled under C ii); rho and partial rho inside each panel where they cover fewest cells.
     s6 = P[P.collection == "6 h"]; o = np.argsort(s6.host_umis.values)[::-1]          # deepest first
     XC, WC, HC, GAP, CT = 4.32, 2.43, 0.92, 0.12, 1.38      # CT: top of C i above yB (B's old bottom)
@@ -230,7 +230,7 @@ def fig_x(v, layout):
         (xl0, xl1), (yl0, yl1) = ax.get_xlim(), ax.get_ylim()
         xf, yf = (xx - xl0) / (xl1 - xl0), (yy - yl0) / (yl1 - yl0)
         best = None                                      # two-line or three-line label, wherever it covers fewest cells
-        for txt in (rho_txt(v, "6 h", meas, sep="; "), rho_txt(v, "6 h", meas)):   # author 12-03: no panel-name line
+        for txt in (rho_txt(v, "6 h", meas, sep="; "), rho_txt(v, "6 h", meas)):   # : no panel-name line
             for ya in (0.97, 0.8):
                 for xa, ha in ((0.03, "left"), (0.97, "right")):
                     t = ax.text(xa, ya, txt, transform=ax.transAxes, ha=ha, va="top", fontsize=8, linespacing=1.05)
@@ -243,7 +243,7 @@ def fig_x(v, layout):
     print("C labels: cells under each (score, fraction):", spots)
     assert all(k <= 3 for _, k in spots), spots             # any covered cell is drawn over the text, never hidden
     umi_bar(fig, H, 5.2, yB + CT + 0.22, 1.55)
-    fig.canvas.draw()                                         # author 12-05: B's and C ii's tick labels end level
+    fig.canvas.draw()                                         # : B's and C ii's tick labels end level
     lowB = min(t.get_window_extent(rr).y0 for t in axZ[0].get_xticklabels()) / fig.dpi
     lowC = min(t.get_window_extent(rr).y0 for t in ax.get_xticklabels() if t.get_text()) / fig.dpi
     print("B tick labels end %.3f in, C ii's %.3f in" % (lowB, lowC)); assert abs(lowB - lowC) < 0.03

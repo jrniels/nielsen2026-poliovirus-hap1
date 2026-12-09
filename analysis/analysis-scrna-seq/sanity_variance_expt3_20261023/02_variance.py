@@ -1,4 +1,4 @@
-"""collaborator (via author, 10-23): per-gene variance for every protein-coding gene in mock, 60 min and 60+60 min, scRNA-seq expt 3, from Sanity's
+"""co-author (via author, 10-23): per-gene variance for every protein-coding gene in mock, 60 min and 60+60 min, scRNA-seq expt 3, from Sanity's
 extended output (01). Per sample: mu (mean ln transcription quotient over cells), variance (posterior mean of the cell-to-cell variance of
 ln transcription quotient, sampling noise removed) and its 95% credible interval from likelihood.txt (each row is the normalised posterior
 over Sanity's 116 variance bins, 0.01-20; its mean reproduces variance.txt, asserted). Informative = 95% interval spans < 1 decade

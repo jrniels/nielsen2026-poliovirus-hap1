@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-""": what the 20% run changes in the Figs 7-9 tests. 2026-12-06. Reads check10/ (= C7's files, byte for byte) and
+""": what the 20% run changes in the Figs 7-9 tests. 2026-12-06. Reads check10/ (= the reference run's files, byte for byte) and
 mt20/ tests_old_vs_new.csv; the figures use the *_new columns (6 h against the matched Expt 1 mock). Writes star_changes_mt20.csv.
   /opt/homebrew/bin/python3 -I 02_compare_mt20.py | tee 02_compare_mt20.out.txt
 """

@@ -2,7 +2,7 @@
 """Option 3, step 4: for 60_30_medium_b, Sanity values of the kept cells when the excluded cells are removed BEFORE Sanity
 (presanity/<floor>/) vs AFTER (the all-cells run), for the 143 genes and PV_genome."""
 import numpy as np, pandas as pd
-G = pd.read_csv("../r257_fig3_contrast_p_20261012/r257_p_143.csv").gene.tolist() + ["PV_genome"]
+G = pd.read_csv("../fig3_contrast_p_20261012/p_143.csv").gene.tolist() + ["PV_genome"]
 full = pd.read_csv("../sanity_expt3_20261012/sanity_out/60_30_medium_b/log_transcription_quotients.txt.gz", sep="\t", index_col=0)
 full = full[~full.index.duplicated()].loc[G]
 import os

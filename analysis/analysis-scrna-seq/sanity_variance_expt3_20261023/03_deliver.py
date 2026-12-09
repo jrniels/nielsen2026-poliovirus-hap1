@@ -1,4 +1,4 @@
-"""collaborator's variance deliverable from 02: workbook + two figures (mock | 60 min | 60+60 min).
+"""co-author's variance deliverable from 02: workbook + two figures (mock | 60 min | 60+60 min).
 Outputs: expt3_gene_variance_all_protein_coding.xlsx, variance_vs_mean.{png,pdf}, variance_vs_mock.{png,pdf}."""
 import numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt

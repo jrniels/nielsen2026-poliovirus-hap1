@@ -1,6 +1,6 @@
 #, Sanity at < 20% mt, step 4: Fig 4's models. 2026-12-06.
 #../sanity_expt3_floor500_20261013/04_fit.R verbatim in the model code (the Rmd's three models per gene, afex and lmerTest
-# tests, treatment releveled to mock), plus, in the same loop,../r292_time_centering_20261015/refit_t90.R's time model
+# tests, treatment releveled to mock), plus, in the same loop,../time_centering_20261015/refit_t90.R's time model
 # centred at 90 min.
 # Rscript 04_fit_mt20.R <long table> <pv scale> <out fits> <out t90>
 # check: Rscript 04_fit_mt20.R../sanity_expt3_floor500_20261013/sanity_long_142.csv.gz \

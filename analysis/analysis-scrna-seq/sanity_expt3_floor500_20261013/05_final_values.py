@@ -17,6 +17,6 @@ for n, c, p in cols:
     out["coef_" + n], out["p_" + n], out["BH142_" + n] = R[c], R[p], bh(R[p])
     print("  %-15s %3d | %3d | %.4f | %.4f" % (n, (out["BH142_" + n] < 0.05).sum(), (bh(A[AP[n]]) < 0.05).sum(),
           np.corrcoef(R[c], A[AC[n]])[0, 1], spearmanr(R[p], A[AP[n]])[0]))
-out.to_csv("fig3_jrn142_floor500_values.csv"); print("wrote fig3_jrn142_floor500_values.csv")
+out.to_csv("fig3_floor500_values.csv"); print("wrote fig3_floor500_values.csv")
 for g in ("FOS", "EGR1", "IER2", "ADAM32"):
     print("  %-6s" % g + " ".join("%s %.3g" % (n[:4], out.loc[g, "BH142_" + n]) for n, *_ in cols))

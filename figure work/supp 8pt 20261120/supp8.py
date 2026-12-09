@@ -18,7 +18,7 @@ def ms_either(*p, names):
     assert len(hits) == 1, ("expected exactly one of", p, names, hits); return hits[0]
 
 W = 7.0
-HMAX = 9.0                      # ASM full-page box 7 x 9 in; author 11-20: every page <= 9 in
+HMAX = 9.0                      # ASM full-page box 7 x 9 in; : every page <= 9 in
 FS_TICK, FS_LAB, FS_TITLE, FS_BANNER, FS_LET = 8, 8.5, 9, 10, 12
 plt.rcParams.update({
     "font.family": "Arial", "font.size": 8, "axes.labelsize": FS_LAB, "axes.titlesize": FS_TITLE,
@@ -71,7 +71,7 @@ def save(fig, stem):
         leg = ax.get_legend()
         if leg is not None: drawn += list(leg.get_texts()) + [leg.get_title()]
         for axis, (lo, hi) in ((ax.xaxis, sorted(ax.get_xlim())), (ax.yaxis, sorted(ax.get_ylim()))):
-            if not axis.get_visible() or not ax.axison: continue   # axis("off") draws no tick labels (C7 12-02: S5's key axes)
+            if not axis.get_visible() or not ax.axison: continue   # axis("off") draws no tick labels (12-02: S5's key axes)
             for tk in axis.get_major_ticks():                 # only ticks inside the view are drawn
                 if lo - 1e-9 <= tk.get_loc() <= hi + 1e-9: drawn += [tk.label1, tk.label2]
     for lg in fig.legends: drawn += list(lg.get_texts())
@@ -82,7 +82,7 @@ def save(fig, stem):
         assert bb.x0 >= -0.5 and bb.y0 >= -0.5 and bb.x1 <= fig.bbox.x1 + 0.5 and bb.y1 <= fig.bbox.y1 + 0.5, \
             ("text outside the page", t.get_text()[:40], [round(v / fig.dpi, 2) for v in bb.extents])
         if round(t.get_rotation()) % 90 == 0: flat.append((t.get_text()[:30], bb))
-    # no two texts may overlap (C7, 11-20: Fig 8 shipped with two titles drawn over each other, Fig 7 with two [6]
+    # no two texts may overlap (11-20: Fig 8 shipped with two titles drawn over each other, Fig 7 with two [6]
     # labels; neither gate above can see that). Rotated texts are skipped: their boxes overlap without the ink touching.
     sh = 1.0                                              # px shrink per side, so touching boxes pass
     hits = [(p[0], q[0], round(p[1].x0 / fig.dpi, 2), round((fig.bbox.y1 - p[1].y1) / fig.dpi, 2))
@@ -95,7 +95,7 @@ def save(fig, stem):
     svg = open(stem + ".svg", encoding="utf-8").read()
     sizes = [float(s) for s in re.findall(r"font-size[:=]\s*\"?([0-9.]+)px", svg)]
     sizes += [float(s) for s in re.findall(r"font:\s*(?:italic |bold |normal )*([0-9.]+)px", svg)]
-    assert sizes and min(sizes) >= 8 - 1e-6, ("RG54: font below 8 pt", sorted(set(sizes))[:5])
+    assert sizes and min(sizes) >= 8 - 1e-6, ("FIG10_REF: font below 8 pt", sorted(set(sizes))[:5])
     txt = re.sub(r'data:image/[^"]+', "", svg)              # rasterized scatters are base64: not text
     bad = [w for w in ("BiCis", "Bicis", "RLuc", "pRLuc", "pMO", "Expt ", "expt ", "catalog") if w in txt]
     assert not bad, ("internal names on the page", bad)
@@ -132,7 +132,7 @@ def pow10_yaxis(fig, ax, exps, pad_pt=3.5):
 def insert_panel(stem, src_pdf, clip_in, at_in, H, src_page_w=None):
     """Place a vector panel cut from another PDF (clip, inches) at 100% scale with its top-left at at_in (inches), into
     stem.pdf; then re-render stem.png from the result (300 dpi) and re-check the page edge. Used for artwork we cannot
-    redraw (BioRender, a collaborator's figure). Its text is not ours, so the vector gate above does not cover it."""
+    redraw (BioRender, a co-author's figure). Its text is not ours, so the vector gate above does not cover it."""
     import pymupdf as fz
     from PIL import Image
     I = 72.0

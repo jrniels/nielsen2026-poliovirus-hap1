@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""collaborator (via author, 10-25): "the RNAseq data for 6h MOI of 1 with UnaG and WT virus" (scRNA-seq expt 1). Per-cell tables in the layout of
+""""the RNAseq data for 6h MOI of 1 with UnaG and WT virus" (scRNA-seq expt 1). Per-cell tables in the layout of
 the expt 3 tables he has (genes as rows, one column per cell labelled "<sample> <barcode>", one file per condition, replicates A-C together).
 Conditions: PV-UnaG MOI 1 and PV-WT MOI 1, each with GuHCl and with hydantoin (every expt 1 sample carries one inhibitor), plus the two
 mocks for reference. Files: the 24 expt 1 h5s with correct MOI labels (../mt_expt1_vs_expt3_20261021/stage_mt.py). Cells: the dissertation's

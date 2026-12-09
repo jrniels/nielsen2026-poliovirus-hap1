@@ -2,9 +2,9 @@
 """Adopted 2026-10-13: the >= 500-genes floor, dataset-wide. On expt3.h5ad's 17,517 post-QC cells, keep those with
 >= 500 genes detected (17,476). Writes (1) expt3_cells_floor500.csv — one row per expt3.h5ad cell with keep True/False, in
 expt3.h5ad's order, for any script that reads expt3.h5ad; (2) the AUC gene rule on the kept cells, one row per gene in
-any set, as../r254_r262_auc_rule_20261012/auc_rule_genes.csv."""
+any set, as../auc_rule_20261012/auc_rule_genes.csv."""
 import numpy as np, pandas as pd
-exec(open("../r254_r262_auc_rule_20261012/auc_rule.py").read().split("ALL = rule(")[0])
+exec(open("../auc_rule_20261012/auc_rule.py").read().split("ALL = rule(")[0])
 Q = pd.read_csv("cells_qc.csv.gz")
 key = (a.obs["sample_id"].astype(str) + "|" + a.obs_names).values
 keep = Q.set_index(Q.sample_id + "|" + Q.barcode).loc[key, "f_g500"].values

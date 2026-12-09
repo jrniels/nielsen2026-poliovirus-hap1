@@ -5,8 +5,8 @@
 # Rscript 02_ruvs_crosscheck.R | tee 02_ruvs_crosscheck.out.txt
 # R 4.4.0, RUVSeq 1.38.0. Deterministic (an SVD).
 suppressPackageStartupMessages(library(RUVSeq))
-D <- file.path(path.expand("raw/manuscript 2026/to co-author/20261027 shared folder"),
-               "for co-author 20261027 (shared folder)", "bulk RNA-seq, Plasmidsaurus (raw counts, all 4 orders)",
+D <- file.path(path.expand("raw/manuscript 2026/shared-inputs"),
+               "shared-inputs", "bulk RNA-seq, Plasmidsaurus (raw counts, all 4 orders)",
                "combined - the manuscript's 80 samples")
 M <- "final bulk rnaseq expt combined counts matrix"
 counts <- read.csv(file.path(D, paste0(M, ".csv")), check.names = FALSE)

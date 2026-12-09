@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Fig 7 qualifier screen. Usage: python3 04_fig7_screen.py <Metabolic Gene_Set_Membership.csv>
  under the re-referenced 6 h test.
-collaborator's rule: a gene from the 155-gene lipid candidate pool is shown if increased (mean log2 difference > 0) at catalog
+co-author's rule: a gene from the 155-gene lipid candidate pool is shown if increased (mean log2 difference > 0) at catalog
 q < 0.05 in any displayed comparison (60, 60+60, 6 h). The pool CSV is not on disk, so the screen runs on a superset:
-every catalog gene in collaborator's lipid modules L01-L11 and T07-T12, the five lipid regulators of, and the
-phosphoinositide block of the catalog (PIK3CA onward). Old rule run first as a check: it must return collaborator's 24."""
+every catalog gene in co-author's lipid modules L01-L11 and T07-T12, the five lipid regulators of, and the
+phosphoinositide block of the catalog (PIK3CA onward). Old rule run first as a check: it must return co-author's 24."""
 import importlib.util, csv, collections, re, sys, numpy as np, pandas as pd, openpyxl, warnings
 warnings.filterwarnings("ignore")
 import os

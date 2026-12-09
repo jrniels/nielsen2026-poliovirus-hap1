@@ -1,4 +1,4 @@
-"""Adopted by author 10-23 ("let's go depth-held"): 01's Spearman with sequencing depth held fixed. Partial Spearman of gene vs PV_genome given log total UMIs
+"""Adopted by ("let's go depth-held"): 01's Spearman with sequencing depth held fixed. Partial Spearman of gene vs PV_genome given log total UMIs
 per cell (the sum of the cell's UMI counts, the same number that scales each cell to per 10,000): ranks of gene, PV and depth; gene and PV
 ranks each residualised on depth rank; Pearson of the residuals; p on n-3 df; BH per condition as in 01. Also per sample (rep a, rep b),
 ranks taken within the sample. Output: pv_partial_spearman_depth.csv."""

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Figure S4 since the 11-20 evening renumbering; built from the old S5
+"""Figure S4 after the 11-20 change; built from the old S5
 build. r4: A's y label uses "supe"; A, C and D carry Fig 10 A's preparation numbers in a row under the axis;
 D drops the run 1 / run 2 marking.
-Figure S5 (was S4 until the 11-20 renumbering, G-232) at 8 pt, with the new number on its banner.
+Figure S5 (was S4 before the 11-20 change) at 8 pt, with the new number on its banner.
  2026-11-20. Same panels and values as the placed page
 (supp_supernatant_viral_rna.py, 20261020 render). Changes:
-  - internal construct names replaced (kit rule; author 11-09): BiCis -> transfection control, PV-RLuc -> replicon,
+  - internal construct names replaced (kit rule; ): BiCis -> transfection control, PV-RLuc -> replicon,
     pMO -> infectious virus; "mock stock" -> "mock virus stock"
   - 10^n tick labels with the exponent at 8 pt (was a 5.9 pt superscript); B's key says "4 million cells" (was 4 x 10^6)
   A PV genome copies per mL in the eight supernatants (3 wells each; open = not detected, Ct >= 35, drawn at Ct 35's value)

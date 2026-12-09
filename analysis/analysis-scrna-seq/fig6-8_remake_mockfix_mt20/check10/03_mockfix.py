@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Re-reference the 6 h comparisons to the matched Expt1 mock + hydantoin (mock_hyd_a, mock_hyd_c; mock_hyd_b, 81 cells,
-excluded) - author 2026-11-10. Same Welch test, same testability rules, same two families; only the 6 h-vs-mock contrasts change:
+excluded) - . Same Welch test, same testability rules, same two families; only the 6 h-vs-mock contrasts change:
   target (Fig 6): 60/mock, 60+60/mock, 6h_s1/E1mock (was 6h_s1/mock)
   catalog (Figs 7-8): 60/mock, 60+30/mock, 60+60/mock, 6h_s1/E1mock, 6h_s2/E1mock, 6h_s2/6h_s1
-"mock" = Expt3 mock. Outputs tidy CSVs for the figure scripts and a change report against collaborator's (rebuilt) results."""
+"mock" = Expt3 mock. Outputs tidy CSVs for the figure scripts and a change report against co-author's (rebuilt) results."""
 import importlib.util, csv, json, numpy as np, openpyxl, collections, warnings
 warnings.filterwarnings("ignore")
 import os

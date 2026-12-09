@@ -1,4 +1,4 @@
-"""One-page explainer of the batch correction, for collaborator: the plot is drawn from library_scores.csv (01_bridge_check.py),
+"""One-page explainer of the batch correction, the plot is drawn from library_scores.csv (01_bridge_check.py),
 inserted into explainer/template.html, and printed to a US Letter PDF by headless Chrome.
 
   python3 05_explainer.py

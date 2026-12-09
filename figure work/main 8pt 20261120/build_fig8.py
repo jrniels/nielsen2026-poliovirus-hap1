@@ -1,4 +1,4 @@
-"""Figure 8 at 8 pt (author 11-20 15:35). 2026-11-20. A copy of fig6-8 remake/fig7_8/fig8_remake.py (which
+"""Figure 8 at 8 pt (15:35). 2026-11-20. A copy of fig6-8 remake/fig7_8/fig8_remake.py (which
 reproduces the placed Figure 8 word for word) with every text >= 8 pt: cells 0.29 in with a gap at the divider, column
 heads in regular weight, gene column measured, each subgroup's function text wrapped to the block width (its header
 band grows to fit). Same 94 genes, groups, values and stars.
@@ -48,7 +48,7 @@ STAR_DY = 0.028 * FONT_SCALE                 # asterisk glyph sits high in its b
 CELL_EDGE = dict(ec="#cfcfcf", lw=0.35)  # light grid: the colour-map centre is pure white
 TXT = "#1a1a1a"
 # displayed columns: (header, condition in per_sample_values.csv, catalog comparison; None = a mock column)
-COLUMNS = [("Mock", "Mock", None), ("60\nmin", "60", "60"),   # author 11-20: "60 min" beside "6 h"
+COLUMNS = [("Mock", "Mock", None), ("60\nmin", "60", "60"),   # : "60 min" beside "6 h"
            ("60+60", "60+60", "60+60"),
            ("6 h\nmock", "Mock (Expt 1)", None), ("6 h", "6 h", "6 h")]
 GAP = 0.05                               # 8 pt: a gap at the divider keeps '60+60' clear of '6 h mock'
@@ -154,7 +154,7 @@ def draw_colorbar_key(fig, ax, W, H, x, y, lim):
 
 
 # ---- Figure 8 specifics ----------------------------------------------------------------------------------
-# major-group colours as in the collaborator's draft (local; not in style.py)
+# major-group colours as in the co-author's draft (local; not in style.py)
 GROUP_COL = {"Antiviral and inflammation": "#447b9d", "Stress": "#8770a3", "Cell death and autophagy": "#b96965"}
 # one-line function text per response group, verbatim from the draft's panel A (wrapped lines joined);
 # spelled-out Greek letters are converted to symbols at drawing time (greek)

@@ -1,4 +1,4 @@
-"""Does the RUVs k = 1 correction remove the run separation in Figure S5's PCA (S5 A, B; author 10-29)?
+"""Does the RUVs k = 1 correction remove the run separation in Figure S5's PCA (S5 A, B; )?
 
 Two views, the second independent of the first:
   1 S5's own PCA space: 's s5_F_values_20261028.csv (S5 A, B scores before and after the correction, re-estimated in S5's
@@ -18,10 +18,10 @@ import numpy as np
 import pandas as pd
 
 MS = "raw/manuscript 2026"
-D = os.path.join(MS, "to co-author/20261027 shared folder/for co-author 20261027 (shared folder)",
+D = os.path.join(MS, "shared-inputs",
                  "bulk RNA-seq, Plasmidsaurus (raw counts, all 4 orders)", "combined - the manuscript's 80 samples")
 S5F = os.path.join(MS, "data/inputs/bulk RNA-seq QC/data/s5_F_values_20261028.csv")
-META = "raw/claude-bulk-rna-seq/sample_metadata.csv"
+META = "raw/bulk-rna-seq/sample_metadata.csv"
 M = "final bulk rnaseq expt combined counts matrix"
 
 lib = pd.read_csv(os.path.join(D, M + " - library sizes.csv")).set_index("sample")

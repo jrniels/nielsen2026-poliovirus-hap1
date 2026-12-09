@@ -1,8 +1,8 @@
 # exact refit: expression ~ PV_genome + (1 | sample) on infected cells, per gene, for the 143, on Sanity values
 # (the published model, Rmd l. 291/308) -- all infected cells; without the share-rule droplets (19 = 's 18 + 1 that
 # QC had removed); without the >100-UMI droplets (31 = 30 + 1). lmerTest t-test on the slope, which equals afex's
-# P_val_PVgen for this one-predictor model (r257_fig3_contrast_p_20261012/02_afex_vs_lme4_coding.out.txt).
-# Rscript 05b_r192_refit.R 2>&1 | tee 05b_r192_refit.out.txt
+# P_val_PVgen for this one-predictor model (fig3_contrast_p_20261012/02_afex_vs_lme4_coding.out.txt).
+# Rscript 05b_refit.R 2>&1 | tee 05b_refit.out.txt
 suppressPackageStartupMessages({library(lme4); library(lmerTest)})
 d <- read.csv(gzfile("sanity_long_143.csv.gz")); d <- d[d$treatment != "mock", ]
 fl <- read.csv(gzfile("cell_flags.csv.gz")); key <- paste(fl$sample, fl$barcode)
@@ -24,7 +24,7 @@ for (s in c("all", "drop_share19", "drop_count31")) {
   }
 }
 r <- do.call(rbind, res); r$p_BH <- ave(r$p, r$set, FUN = function(x) p.adjust(x, "BH"))
-write.csv(r, "r192_refit_slopes.csv", row.names = FALSE)
+write.csv(r, "refit_slopes.csv", row.names = FALSE)
 w <- reshape(r[, c("set", "gene", "slope", "se", "p_BH")], idvar = "gene", timevar = "set", direction = "wide")
 for (s in c("drop_share19", "drop_count31")) {
   shift <- abs(w[[paste0("slope.", s)]] - w$slope.all) / w$se.all

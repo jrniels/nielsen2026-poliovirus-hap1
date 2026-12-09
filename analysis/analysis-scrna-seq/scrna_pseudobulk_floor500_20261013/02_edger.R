@@ -1,6 +1,6 @@
 # Expt 3 pseudobulk differential expression, each condition against mock — edgeR quasi-likelihood.
 #
-# Written 2026-09-28 (Chicago) by Claude; see 01_pseudobulk_and_auc.py for the question.
+# Written 2026-09-28 ; see 01_pseudobulk_and_auc.py for the question.
 # Input: pseudobulk_counts.csv (raw UMI counts summed per sample, 12 samples = 6 conditions x replicates A/B).
 # Standard pseudobulk workflow (Crowell et al. 2020; Squair et al. 2021): filterByExpr, TMM, glmQLFit(robust),
 # glmQLFTest per contrast, BH within each contrast.

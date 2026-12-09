@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 10 rebuilt for collaborator's review (brief claude/figs-9-10-rebuild-2026-11-19.md). 2026-11-19.
+"""Figure 10 rebuilt for co-author's review . 2026-11-19.
 
 author, 11-19: one page -- A, clustered B and a PCA; the old C-D (median responses) move to a supplement
 (build_fig10_cd_supplement.py). Text >= 8 pt at print size. Construct names are ours (transfection control /
@@ -22,7 +22,7 @@ right, everything enlarged rather than new content added.
      because among the supernatants the column tree mostly follows noise (preparation_distance_check.py: any two
      supernatant lysates differ by a median 1.7x the noise-only distance; stock vs supernatant 2.9x). Recipient strip.
      r6: the gene tree moved to the left, beside the gene names.
-     collaborator's 11-19 version is not clustered: its rows are alphabetical (build_ieg_figures.py: genes=sorted(R.index))
+     co-author's 11-19 version is not clustered: its rows are alphabetical (build_ieg_figures.py: genes=sorted(R.index))
      and its columns in preparation order.
   C PCA of the same 40 x 18 matrix: lysates as points, genes centred, not scaled (one unit, log2)
 Values: figures/Figure 10/full expression matrix/..., sheet 'corrected log2(CPM+1)'. Response =
@@ -47,7 +47,7 @@ from adjustText import adjust_text
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MS = (os.environ.get("NIELSEN_DATA") or os.path.join(os.path.dirname(os.path.dirname(HERE)), "data"))
-_MD = os.path.join(MS, "figures", "Figure 11", "full expression matrix")   #: renumbered name or the old one
+_MD = os.path.join(MS, "figures", "Figure 11", "full expression matrix")   #: current name or the old one
 _MH = [os.path.join(_MD, n) for n in ("Figure 11 - full expression matrix, raw and corrected.xlsx",
                                       "Figure 10 - full expression matrix, raw and corrected.xlsx") if os.path.exists(os.path.join(_MD, n))]
 assert len(_MH) == 1, _MH
@@ -68,9 +68,9 @@ LIM = 3.0
 REF, STOCK, SUPE = "PV + serum (ref.)", "stock treatment", "supernatant transfer"
 # preparation number -> (group, name, made in); our construct names
 #: new names; 11 is not in author's list and keeps its label
-PREP = {1: (REF, "PV-WT, MOI = 1 (+ serum)", "HeLa"),       # 1 and 2 swapped (collaborator via author 11-30): + serum is 1
+PREP = {1: (REF, "PV-WT, MOI = 1 (+ serum)", "HeLa"),       # 1 and 2 swapped (co-author via ): + serum is 1
         2: (STOCK, "PV-WT, MOI = 1", "HeLa"),
-        11: (STOCK, "HeLa mock virus stock", "HeLa"),           # author 12-02 20:25 (was "mock virus stock (untreated-cell lysate)")
+        11: (STOCK, "HeLa mock virus stock", "HeLa"),           # 20:25 (was "mock virus stock (untreated-cell lysate)")
         3: (SUPE, "PV-WT, MOI = 10", "WT"), 4: (SUPE, "PV-WT, MOI = 10", "PVR KO"),
         5: (SUPE, "transfected GFP/RFP control", "WT"), 6: (SUPE, "transfected GFP/RFP control", "PVR KO"),
         7: (SUPE, "transfected PV replicon", "WT"), 8: (SUPE, "transfected PV replicon", "PVR KO"),
@@ -353,7 +353,7 @@ with open(STEM + " - values.csv", "w") as fh:
 svg = open(STEM + ".svg", encoding="utf-8").read()
 sizes = [float(s) for s in re.findall(r"font-size[:=]\s*\"?([0-9.]+)px", svg)]
 sizes += [float(s) for s in re.findall(r"font:\s*(?:italic |bold |normal )*([0-9.]+)px", svg)]
-assert sizes and min(sizes) >= 8 - 1e-6, ("RG54: font below 8 pt", sorted(set(sizes))[:5])
+assert sizes and min(sizes) >= 8 - 1e-6, ("FIG10_REF: font below 8 pt", sorted(set(sizes))[:5])
 bad = [w for w in ("BiCis", "RLuc", "pMO", "Bicis") if w in svg]
 assert not bad, ("internal construct name in the figure", bad)
 from PIL import Image

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Sanity rerun, step 2: Sanity v1.1.2 (macOS binary, git blob c51a4849…, sha256 fd41fea8…) on each sample, default
-# settings as collaborator ran it (-f, -d only), 8 threads (output is byte-identical across thread counts; tested 2026-10-12).
+# settings as co-author ran it (-f, -d only), 8 threads (output is byte-identical across thread counts; tested 2026-10-12).
 # Skips samples already done. Usage: bash 02_run_sanity.sh
 S=../tools/sanity_v1.1.2/Sanity_macOS
 for f in counts/*.txt; do

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-""": the AUC gene rule (author 10-12) on expt 3's cells at < 20% mt. 2026-12-06.
+""": the AUC gene rule on expt 3's cells at < 20% mt. 2026-12-06.
 
 Rule, unchanged: over every protein-coding gene, raw AUC >= 100 in any of the six conditions (mock included), and a
 twofold change on AUC per 1,000 cells against mock in any infected condition; up = log2FC >= 1 somewhere, down <= -1,
 both = up and down in different conditions. AUC as supp 01 computes it (each gene's lognorm sorted per condition,
-trapezoid). rule below is../r254_r262_auc_rule_20261012/auc_rule.py's, copied verbatim.
+trapezoid). rule below is../auc_rule_20261012/auc_rule.py's, copied verbatim.
 Check: the same code on expt3.h5ad's 17,476 floor500 cells reproduces auc_rule_genes_floor500.csv (genes, directions
 and every value). Then on expt3_mt20.h5ad (17,718 cells). Writes auc_rule_genes_floor500_mt20.csv (same columns) and
 gene_list_change_mt20.csv.
@@ -23,7 +23,7 @@ NM = ORDER[1:]
 MD5 = {MS + "expt3.h5ad": "605787bc44a23b830239043d9f8b4598",
        TEN + "expt3_cells_floor500.csv": "2681807742a898b1408ce301639745d6",
        TEN + "auc_rule_genes_floor500.csv": "0565f040c4046edc718d8d694a986a16",
-       os.path.join(HERE, "../r254_r262_auc_rule_20261012/auc_rule.py"): "f6ec41a2500d3434bafb2ba27c001ed2"}
+       os.path.join(HERE, "../auc_rule_20261012/auc_rule.py"): "f6ec41a2500d3434bafb2ba27c001ed2"}
 
 
 def md5(p):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sanity rerun, step 6: (a) does the rerun reproduce Fig 3's drawn values (jrn142 tables; author's 08-05 run, not on
+"""Sanity rerun, step 6: (a) does the rerun reproduce Fig 3's drawn values (tables from the earlier run; not on
 disk)? (b): BH per effect across the 143 on each plotted coefficient's own test.
   python3 06_compare_and_bh.py | tee 06_compare_and_bh.out.txt
 """
@@ -8,9 +8,9 @@ from scipy.stats import spearmanr
 from statsmodels.stats.multitest import multipletests
 F3 = "./data/inputs/mixed effects/data/"
 R = pd.read_csv("fits_143.csv").set_index("gene")
-C = pd.read_csv(F3 + "jrn142 heatmap - fixed effects.csv").set_index("gene")
-P = pd.read_csv(F3 + "jrn142 heatmap - pvalues.csv").set_index("gene")
-B = pd.read_csv("../r257_fig3_contrast_p_20261012/r257_p_143.csv").set_index("gene")
+C = pd.read_csv(F3 + "heatmap - fixed effects.csv").set_index("gene")
+P = pd.read_csv(F3 + "heatmap - pvalues.csv").set_index("gene")
+B = pd.read_csv("../fig3_contrast_p_20261012/p_143.csv").set_index("gene")
 g = C.index
 MAP = [("mock", "coef_Infection", "p_afex_treat"), ("PV expression", "coef_PV", "p_afex_PV"),
        ("time", "coef_Time", "p_afex_time"), ("change media", "coef_GuHCl_removal", "p_afex_change_media"),

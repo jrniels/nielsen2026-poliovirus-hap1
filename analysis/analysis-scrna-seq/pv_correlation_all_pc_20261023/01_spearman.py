@@ -1,5 +1,5 @@
-"""collaborator (via author, 10-23): per-cell correlation of every protein-coding gene with viral RNA (PV_genome), scRNA-seq expt 3, the 17,476
-floor-500 cells. Values: lognorm layer of expt3.h5ad (log1p of counts per 10,000; Sanity is kept to Fig 3's models, author 10-23). Viral RNA is
+"""co-author (via author, 10-23): per-cell correlation of every protein-coding gene with viral RNA (PV_genome), scRNA-seq expt 3, the 17,476
+floor-500 cells. Values: lognorm layer of expt3.h5ad (log1p of counts per 10,000; Sanity is kept to Fig 3's models, ). Viral RNA is
 <= 0.2% of any cell's UMIs (99th percentile 0.14-0.17% in infected conditions), so it does not distort the per-10,000 normalisation.
 Per condition (mock = control: PV detected in 13% of mock cells, ambient) and per sample: Spearman rho of gene vs PV_genome (average ranks
 for ties, p from the t-distribution on n-2 df as scipy.stats.spearmanr), BH across the genes with a defined rho in that condition.
@@ -10,7 +10,7 @@ from statsmodels.stats.multitest import multipletests
 MS = "./"
 PCREF = "raw/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
 G142 = "../qc_floor_option3_20261012/auc_rule_genes_floor500.csv"
-F3 = "../r292_time_centering_20261015/fig3_jrn142_floor500_t90_values.csv"
+F3 = "../time_centering_20261015/fig3_floor500_t90_values.csv"
 ORDER = ["mock", "30/0", "60/0", "60/30 guhcl", "60/30 medium", "60/60 medium"]
 SHOW = {"mock": "mock", "30/0": "30 min", "60/0": "60 min", "60/30 guhcl": "90 min", "60/30 medium": "60+30 min", "60/60 medium": "60+60 min"}
 

@@ -3,7 +3,7 @@
 build_fig4.py (data/inputs/main 8pt 20261120/) draws A-B from data/figures/Figure 04/Figure 4 data.xlsx:
 complete linkage (scipy) on three coefficients per gene (PV-stock exposure, viral RNA/cell, time; the model centred at 90 min),
 cut into 4 clusters. This applies the same to the t90 value files.
-Check: on the 10% file ('s fig3_jrn142_floor500_t90_values.csv) the coefficients, leaf order and clusters equal the
+Check: on the 10% file ('s fig3_floor500_t90_values.csv) the coefficients, leaf order and clusters equal the
 workbook's 'A, B plotted' sheet. Then 20%: cluster sizes, a cross-table against the 10% clusters, and the genes that move.
 At 20% the clusters keep fcluster's numbering (they do not map one to one onto the 10% clusters). Writes fig4_clusters_mt20.csv.
   python3 -I 06_fig4_clusters_mt20.py | tee 06_fig4_clusters_mt20.out.txt
@@ -13,8 +13,8 @@ from scipy.cluster.hierarchy import linkage, dendrogram, fcluster
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WB = "data/figures/Figure 04/Figure 4 data.xlsx"
-V10 = os.path.join(HERE, "..", "r292_time_centering_20261015", "fig3_jrn142_floor500_t90_values.csv")
-V20 = os.path.join(HERE, "fig3_jrn142_floor500_t90_values_mt20.csv")
+V10 = os.path.join(HERE, "..", "time_centering_20261015", "fig3_floor500_t90_values.csv")
+V20 = os.path.join(HERE, "fig3_floor500_t90_values_mt20.csv")
 MD5 = {WB: "3dea16aae7942fd01a2c400ee6772ab7", V10: "fe94aeeec8984e0e97590517368ed2d3", V20: "499c2d5bbbce5e41ac2248171c96c3c6"}
 for p, h in MD5.items():
     assert hashlib.md5(open(p, "rb").read()).hexdigest() == h, "input changed on disk: " + p

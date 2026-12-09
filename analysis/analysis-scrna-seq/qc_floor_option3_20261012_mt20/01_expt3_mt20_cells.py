@@ -111,7 +111,7 @@ print("check 2: the %d expt3.h5ad cells kept here: counts identical, lognorm max
 
 # check 3: 's count
 assert b.n_obs == 17718, b.n_obs
-print("check 3: %d cells at < 20%% mt (RC89 expects 17,718); %d of them are the 10%% floor500 cells, %d added"
+print("check 3: %d cells at < 20%% mt (expected 17,718); %d of them are the 10%% floor500 cells, %d added"
       % (b.n_obs, obs.in_10pct_floor500.sum(), (~obs.in_10pct_floor500).sum()))
 assert obs.in_10pct_floor500.sum() == 17476
 

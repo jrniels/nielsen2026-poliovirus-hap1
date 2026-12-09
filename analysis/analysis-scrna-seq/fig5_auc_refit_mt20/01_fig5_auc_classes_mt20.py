@@ -4,7 +4,7 @@
 The 20% counterpart of 's `manuscript 2026/data/inputs/fig5 auc refit/fig5_auc_refit.py` (11-10), whose method is run
 here verbatim: its text from `FLOOR = 10` to the end is executed unchanged (pool: mean AUC per 1,000 cells >= 10 over the
 eight samples; log2(AUC per 1,000 + 1) per replicate; moderated t with the abundance-binned prior, and the constant prior as
-its sensitivity; six contrasts, one global BH; collaborator's class rules, q < 0.05).
+its sensitivity; six contrasts, one global BH; co-author's class rules, q < 0.05).
 Only the input differs: instead of reading the per-sample sums, minima and maxima from `Figure S3 data.xlsx` (its headers
 changed with the 12-06 US spelling), each gene's raw AUC per sample is computed from the cells as the refit defines it,
 sum - (min + max) / 2 of lognorm over the sample's analysed cells (= the sorted trapezoid), for the workbook's genes: the
@@ -22,13 +22,13 @@ from scipy import special, stats, optimize
 HERE = os.path.dirname(os.path.abspath(__file__))
 MS = "./"
 F5 = "data/inputs/fig5 auc refit/"
-CRAIG = MS + "Nielsen_Figure10_Analysis/sources/Table_S3_Temporally_Resolved_Genes.csv"
+SOURCE = MS + "Nielsen_Figure10_Analysis/sources/Table_S3_Temporally_Resolved_Genes.csv"
 S3X = "data/figures/Figure S3/Figure S3 data.xlsx"
 PCREF = "raw/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
 SC = os.path.join(HERE, "..")
 MD5 = {MS + "expt3.h5ad": "605787bc44a23b830239043d9f8b4598", F5 + "fig5_auc_refit.py": "e4cbca1ee88a20125555a663ff19806b",
        F5 + "fig5_auc_classes.tsv": "28153791be398a1b33d177ab09a1fefd",
-       F5 + "fig5_auc_classes_constant_prior.tsv": "55b0f0b64916b2dc28793be0b3cf8faf", CRAIG: "c9a42fac64575df784680f04c4903128",
+       F5 + "fig5_auc_classes_constant_prior.tsv": "55b0f0b64916b2dc28793be0b3cf8faf", SOURCE: "c9a42fac64575df784680f04c4903128",
        SC + "/qc_floor_option3_20261012/expt3_cells_floor500.csv": "2681807742a898b1408ce301639745d6",
        S3X: "96d9ee7b67df4a9dc6e8980c22fdda5e"}
 
@@ -81,7 +81,7 @@ def sample_auc(path, mask=None):
 def refit(cells, rawauc, out, trend):
     os.environ["TREND"] = "1" if trend else "0"
     ns = {"np": np, "math": math, "csv": csv, "os": os, "special": special, "stats": stats, "optimize": optimize,
-          "cells": cells, "rawauc": rawauc, "S": S, "K": K, "C": C, "craig_csv": CRAIG, "out": out}
+          "cells": cells, "rawauc": rawauc, "S": S, "K": K, "C": C, "source_csv": SOURCE, "out": out}
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         exec(compile(TAIL, "fig5_auc_refit.py[FLOOR = 10:]", "exec"), ns)
@@ -91,8 +91,8 @@ def refit(cells, rawauc, out, trend):
 def compare(mine, ref):
     A = pd.read_csv(mine, sep="\t", comment="#"); B = pd.read_csv(ref, sep="\t", comment="#")
     assert list(A.gene) == list(B.gene), "pool differs"
-    assert (A.auc_class.fillna("") == B.auc_class.fillna("")).all() and (A.craig_class.fillna("") == B.craig_class.fillna("")).all()
-    num = [c for c in A.columns if c not in ("gene", "auc_class", "craig_class")]
+    assert (A.auc_class.fillna("") == B.auc_class.fillna("")).all() and (A.source_class.fillna("") == B.source_class.fillna("")).all()
+    num = [c for c in A.columns if c not in ("gene", "auc_class", "source_class")]
     nd = int((np.abs(A[num].values - B[num].values) > 1e-12).sum())
     rel = np.nanmax(np.abs(A[num].values - B[num].values) / np.maximum(np.abs(B[num].values), 1e-3))
     h1, h2 = open(mine).readline(), open(ref).readline()
