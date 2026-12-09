@@ -5,7 +5,7 @@ condition. Counting noise for one gene in one cell is Poisson: with mean m molec
 Output: 01_counts_per_cell.out.txt, gene_counts_per_cell.csv."""
 import anndata as ad, numpy as np, pandas as pd
 MS = "./"
-PCREF = "~/Desktop/cameron lab/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
+PCREF = "raw/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
 a = ad.read_h5ad(MS + "expt3.h5ad"); a = a[(a.obs.n_genes_by_counts >= 500).values]; assert a.n_obs == 17476
 pc = set(pd.read_csv(PCREF, nrows=0, low_memory=False).columns.str.strip()); V = np.array(a.var_names); gi = np.where(np.isin(V, list(pc)))[0]
 X = a.layers["counts"][:, gi].tocsc(); mean = np.asarray(X.mean(0)).ravel(); det = np.asarray((X > 0).mean(0)).ravel()

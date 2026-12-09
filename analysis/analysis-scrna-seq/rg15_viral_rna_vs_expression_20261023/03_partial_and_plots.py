@@ -47,6 +47,6 @@ for g in ("FOS", "EGR1"):
         ax2.hist(yv[z], bins=bins, color=GREY, label="0 UMI"); ax2.hist(yv[~z], bins=bins, color=BLUE, alpha=0.85, label="≥ 1 UMI")
         ax2.set_xlabel("%s, log$_2$ fold change vs mock mean" % g); ax2.set_ylabel("cells" if j == 0 else "")
     axes[0, 2].legend(frameon=False, fontsize=7, markerscale=3, loc="upper right")
-    fig.suptitle("%s against viral RNA per cell, Sanity values (draft for Craig; grey = cells with no %s UMI, placed by cell size)" % (g, g), fontsize=8)
+    fig.suptitle("%s against viral RNA per cell, Sanity values (draft for co-author; grey = cells with no %s UMI, placed by cell size)" % (g, g), fontsize=8)
     fig.tight_layout(); fig.savefig("rg15_%s.png" % g, dpi=200); fig.savefig("rg15_%s.pdf" % g); plt.close(fig)
     print("wrote rg15_%s.{png,pdf}" % g)

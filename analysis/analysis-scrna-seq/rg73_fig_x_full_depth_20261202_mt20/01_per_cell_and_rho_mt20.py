@@ -9,7 +9,7 @@ as took it, on the per-cell CSV as written (scores to 6 significant figures).
   check10/ expt3.h5ad counts on the floor500 cells; expt 1 10% raw tables; the 10% v2 panel (67): must reproduce 's
             per-cell file (every column) and its v2 rows of rg73_rho_full_depth.csv and _by_replicate.csv
   mt20/ expt3_mt20.h5ad; expt 1 _mt20 raw tables; the 20% v2 panel (../rg61_fig_x_20261201_mt20/mt20/, 66 genes)
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I -W ignore 01_per_cell_and_rho_mt20.py | tee 01_per_cell_and_rho_mt20.out.txt
+  python3 -I -W ignore 01_per_cell_and_rho_mt20.py | tee 01_per_cell_and_rho_mt20.out.txt
 """
 import hashlib, os, numpy as np, pandas as pd, anndata as ad, scipy.sparse as sp
 from scipy import stats

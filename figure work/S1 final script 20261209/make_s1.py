@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Figure S1 as placed (current/Figure S1, 12-08).
+"""Figure S1 as placed (figures/Figure S1, 12-08).
 
 Step 1, base: build_s1_base.py (copy of main/supp 8pt 20261120/build_s1.py, with the save path fixed to this folder). It
-reads current/Figure S1/data curated for craig/Figure S1 data.xlsx, current/Figure 02/data curated for craig/Figure 2
+reads figures/Figure S1/Figure S1 data.xlsx, figures/Figure 02/Figure 2
 data.xlsx and the analysis files; those inputs are live, so a change to them changes the base. Output kept in base/.
 Step 2, edits made on 12-08 (the placed page):
   a. strip label "> 10% mtRNA" -> "≥ 10% mtRNA" (same origin, Arial 8 pt).
@@ -13,7 +13,7 @@ Run: python3 make_s1.py Writes: Figure S1.pdf beside this script (base kept in b
 """
 import os, shutil, subprocess, sys, pymupdf
 HERE = os.path.dirname(os.path.abspath(__file__))
-FONT = "/System/Library/Fonts/Supplemental/Arial.ttf"
+FONT = os.environ.get("NIELSEN_FONT", "/System/Library/Fonts/Supplemental/Arial.ttf")
 ROT_DX = -0.579
 ROT_TEXTS = {"Scrublet doublet score", "% mitochondrial RNA", "per cell", "cells"}
 

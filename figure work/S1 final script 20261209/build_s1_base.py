@@ -12,7 +12,7 @@ page so nothing is scaled after drawing. Layout changes only where 8 pt text nee
         (cells as points, replicate a as circles and b as triangles, white violins, 10% line); in S1's conventions it takes
         the a/b letters under each column instead of a replicate key, S1's axis label and "10% QC cutoff". Panels A, B, D, E
         are shorter to make room (page stays 9.0 in).
-author 12-04 (in chat): every panel's y axis at one x. A and E start at B-D's 0.88 in (were 0.62), right edges unchanged;
+author 12-04 (in discussion): every panel's y axis at one x. A and E start at B-D's 0.88 in (were 0.62), right edges unchanged;
         the axis labels too: each label's axis-side edge set to the leftmost one's (align_ylabels skips add_axes axes).
 PANELS (as placed)
   A Scrublet doublet score per cell, per sample (17,517 cells that passed the mtRNA and total-count filter, i.e. what Scrublet
@@ -21,10 +21,10 @@ PANELS (as placed)
   C, D The earlier experiment (6 h), GuHCl and hydantoin arms, same encoding, unfiltered.
   E Cells per sample assigned by sample tag and kept after QC; every cell-associated barcode by tag call.
   ( letters: C is new, the 17,476 analysed cells; the earlier experiment is D; the counts are E.)
-SOURCES figure work/scRNA-seq QC/data/supp_scqc_cells.csv, supp_scqc_tags.csv (supp_scrnaseq_qc.py --extract);
+SOURCES inputs/scRNA-seq QC/data/supp_scqc_cells.csv, supp_scqc_tags.csv (supp_scrnaseq_qc.py --extract);
          dissertation/claude-bulk-rna-seq/r264_software_versions_20261012/scrublet_thresholds.out.txt;
          dissertation/analysis/analysis-scrna-seq/mt_expt1_vs_expt3_20261021/mt_per_cell_expt1_expt3.csv.gz, mt_summary.csv.
-CHECKS every plotted number equals current/Figure S1/data curated for craig/Figure S1 data.xlsx ('A plotted', 'B plotted',
+CHECKS every plotted number equals figures/Figure S1/Figure S1 data.xlsx ('A plotted', 'B plotted',
          'C, D plotted', 'E plotted'; counts exactly, medians and percentages to 1e-6) and the pooled medians and % above 10%
          equal mt_summary.csv; each sample's dash separates its Scrublet calls exactly.
 OUT Figure S1.{pdf,svg,png} beside this script.
@@ -34,17 +34,17 @@ import numpy as np, pandas as pd
 from matplotlib.lines import Line2D
 import sys as _sys, os as _os
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "supp 8pt 20261120"))
-from supp8 import ms, diss, page, banner, letter, save, HERE, FS_TITLE, plt
+from supp8 import ms, page, banner, letter, save, HERE, FS_TITLE, plt
 import os
 
-QC = ("figure work", "scRNA-seq QC", "data")
+QC = ("inputs", "scRNA-seq QC", "data")
 cells = pd.read_csv(ms(*QC, "supp_scqc_cells.csv"))
 tags = pd.read_csv(ms(*QC, "supp_scqc_tags.csv"))
-thrtxt = open(diss("claude-bulk-rna-seq", "r264_software_versions_20261012", "scrublet_thresholds.out.txt"), encoding="utf-8").read()
+thrtxt = open(ms("inputs", "scrublet", "scrublet_thresholds.out.txt"), encoding="utf-8").read()
 MT = ("analysis", "analysis-scrna-seq", "mt_expt1_vs_expt3_20261021")
-mt = pd.read_csv(diss(*MT, "mt_per_cell_expt1_expt3.csv.gz"))
-S = pd.read_csv(diss(*MT, "mt_summary.csv")); S.columns = ["experiment", "inhibitor", "condition"] + list(S.columns[3:])
-WB = pd.ExcelFile(ms("current", "Figure S1", "data curated for craig", "Figure S1 data.xlsx"))
+mt = pd.read_csv(ms(*MT, "mt_per_cell_expt1_expt3.csv.gz"))
+S = pd.read_csv(ms(*MT, "mt_summary.csv")); S.columns = ["experiment", "inhibitor", "condition"] + list(S.columns[3:])
+WB = pd.ExcelFile(ms("figures", "Figure S1", "Figure S1 data.xlsx"))
 
 COND = ["mock", "30/0", "60/0", "60/30 guhcl", "60/30 medium", "60/60 medium"]
 NAME = {"mock": "Mock", "30/0": "30 min", "60/0": "60 min", "60/30 guhcl": "90 min", "60/30 medium": "60 + 30 min",
@@ -133,7 +133,7 @@ print("E: 12 assigned and 12 kept counts and the 3 barcode shares equal the work
 # sheet into S1's workbook
 post = cells[cells.n_genes_by_counts >= 500].copy()
 post["show"] = [NAME[s_[:-2]] + " " + s_[-1] for s_ in post["sample"]]
-F2 = pd.read_excel(ms("current", "Figure 02", "data curated for craig", "Figure 2 data.xlsx"), sheet_name="C, D per cell")
+F2 = pd.read_excel(ms("figures", "Figure 02", "Figure 2 data.xlsx"), sheet_name="C, D per cell")
 F2.columns = ["bc", "sample", "cond", "mt", "pv"]
 _m = post.merge(F2, left_on=["barcode", "show"], right_on=["bc", "sample"], how="outer", indicator=True)
 assert len(post) == 17476 and (_m._merge == "both").all() and (abs(_m.pct_counts_mt - _m.mt) < 1e-5).all() and (post.pct_counts_mt <= CUT).all()

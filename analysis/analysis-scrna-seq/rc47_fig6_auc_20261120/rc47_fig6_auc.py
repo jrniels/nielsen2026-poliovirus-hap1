@@ -6,7 +6,7 @@ the script stops if it does not match. Per 1,000 cells, so RS136's cell-count te
 log2(n_inf/n_mock)) cannot arise. Samples are the ones 's per_sample_values.csv lists for these genes.
 Expt 3: manuscript expt3.h5ad, lognorm layer, >= 500-genes floor. Expt 1: expt1_per_cell_tables_20261025 normalized tables
 (log1p CP10k), hydantoin arm; 10% mtRNA cutoff (the notebook's primary) and 20% (its variant), labelled per row.
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 rc47_fig6_auc.py | tee rc47_fig6_auc.out.txt -> rc47_fig6_auc_per1000.csv
+  python3 rc47_fig6_auc.py | tee rc47_fig6_auc.out.txt -> rc47_fig6_auc_per1000.csv
 """
 import gzip
 import numpy as np
@@ -27,9 +27,9 @@ def per1000(M):
     return trapezoid(np.sort(M, axis=0), np.arange(n), axis=0) / n * 1000, n
 
 
-S = pd.read_csv(MS + "figure work/fig6-8 remake/inputs/per_sample_values.csv")
+S = pd.read_csv("data/inputs/fig6-8 remake/inputs/per_sample_values.csv")
 S = S[S.gene.isin(GENES)][["experiment", "condition", "sample"]].drop_duplicates().reset_index(drop=True)
-print("Fig 6 samples for these genes (from Chat C's per_sample_values.csv):", len(S))
+print("Fig 6 samples for these genes (from the earlier run's per_sample_values.csv):", len(S))
 
 # expt 3 ----------------------------------------------------------------------------------------------------------------
 a = ad.read_h5ad(MS + "expt3.h5ad")

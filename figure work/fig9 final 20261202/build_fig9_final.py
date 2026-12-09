@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Figure 9, final (collaborator via author 12-02). 2026-12-02.
 
-A-D from the A-H page (figure work/fig9 two versions 20261201/build_fig9_AH.py), E-F from the placed A-F page
-(figure work/fig9 rebuild 20261119/build_fig9.py); A-F's C, D (PV-UnaG, PV-miRFP) and A-H's G, H are dropped.
+A-D from the A-H page (inputs/fig9 two versions 20261201/build_fig9_AH.py), E-F from the placed A-F page
+(inputs/fig9 rebuild 20261119/build_fig9.py); A-F's C, D (PV-UnaG, PV-miRFP) and A-H's G, H are dropped.
   A, B FOS, EGR1 -- RT-qPCR, PV-WT, three experiments: a point per experiment, line = mean; Mock a point at 0.
         Titled "RT-qPCR" ("PV-WT" alone is not descriptive; the inoculum goes in the legend).
   C, D FOS, EGR1 -- bulk RNA-seq (batch-corrected), titles as on the A-H page.
@@ -12,9 +12,9 @@ A-D from the A-H page (figure work/fig9 two versions 20261201/build_fig9_AH.py),
 author 12-02: every point a circle (no per-experiment shapes, no experiment names in the keys); A, B keep their mean lines.
 One y label for A, B and E (A-H's wording). WT black, filled; PVR KO orange, open.
 Values (nothing typed in):
-  RT-qPCR (A, B, E, F) current/Figure 09/data curated for craig/RT-qPCR/Figure 9 - RT-qPCR curated.xlsx, 'as plotted'
+  RT-qPCR (A, B, E, F) figures/Figure 09/RT-qPCR/Figure 9 - RT-qPCR curated.xlsx, 'as plotted'
                         (each cell line's pooled mock Ct - infected mean Ct, full precision)
-  bulk RNA-seq (C, D) figure work/fig9 concordance 30-60-90 20261030.csv (2 dp, as on the A-H page)
+  bulk RNA-seq (C, D) inputs/fig9 concordance 30-60-90 20261030.csv (2 dp, as on the A-H page)
 Checks, before drawing: every value at 2 dp equals 'Figure 9 - plotted data.xlsx' sheet 'plotted values' (RT-qPCR and
 bulk rows); the PV-WT means equal its sheet 'A, B means' within 0.005; the six p values equal the RT-qPCR workbook's
 'statistics' sheet to 1e-9; the CSV's PV-WT RT-qPCR rows equal the workbook within 0.005 (one source per data type).
@@ -29,9 +29,9 @@ sys.path.insert(0, os.path.join(FW, "supp 8pt 20261120"))
 from supp8 import page, banner, letter, save, it, plt, ms, ms_either
 from matplotlib.lines import Line2D
 
-F9 = ms("current", "Figure 10", "data curated for craig")   #: Figure 9 -> 10
-RTQ = ms_either("current", "Figure 10", "data curated for craig", "RT-qPCR", names=("Figure 10 - RT-qPCR curated.xlsx", "Figure 9 - RT-qPCR curated.xlsx"))   #
-PLT = ms_either("current", "Figure 10", "data curated for craig", "plotted values", names=("Figure 10 - plotted data.xlsx", "Figure 9 - plotted data.xlsx"))
+F9 = ms("figures", "Figure 10")   #: Figure 9 -> 10
+RTQ = ms_either("figures", "Figure 10", "RT-qPCR", names=("Figure 10 - RT-qPCR curated.xlsx", "Figure 9 - RT-qPCR curated.xlsx"))   #
+PLT = ms_either("figures", "Figure 10", "plotted values", names=("Figure 10 - plotted data.xlsx", "Figure 9 - plotted data.xlsx"))
 GENES, TIMES = ["FOS", "EGR1"], [30, 60, 90]
 EXP = ["expt. 1", "expt. 2", "expt. 3"]
 COL = {"WT": "#000000", "KO": "#D55E00"}; LS = {"WT": "-", "KO": "--"}; NAME = {"WT": "WT", "KO": "PVR KO"}
@@ -46,7 +46,7 @@ def val(e, vir, g, c, t):
     r = rt[(rt.experiment == e) & (rt.virus == vir) & (rt.gene == g) & (rt.cells == c) & (rt.t == t)]
     assert len(r) == 1, (e, vir, g, c, t, len(r)); return float(r.v.iloc[0])
 M = {(g, c, t): [val(e, "PV-WT", g, c, t) for e in EXP] for g in GENES for c in ("WT", "KO") for t in TIMES}
-BK = pd.read_csv(ms("figure work", "fig9 concordance 30-60-90 20261030.csv")); assert len(BK) == 24
+BK = pd.read_csv(ms("inputs", "fig9 concordance 30-60-90 20261030.csv")); assert len(BK) == 24
 TR = {"Trial 2 (H/I), P2": "expt. 1", "Trial 3 (J/K), P2": "expt. 2", "Trial 4 (L), P2": "expt. 3"}
 n = 0
 for _, x in BK[BK.expt.isin(TR) & (BK.virus == "PV-WT")].iterrows():

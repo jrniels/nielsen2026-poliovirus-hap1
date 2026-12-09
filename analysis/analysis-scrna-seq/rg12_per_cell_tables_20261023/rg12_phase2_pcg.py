@@ -7,7 +7,7 @@ Normalized values are unchanged from phase 2: log1p of counts per 10,000, where 
 """
 import gzip, numpy as np, pandas as pd, anndata as ad
 MS = "./"
-PCREF = "~/Desktop/cameron lab/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
+PCREF = "raw/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
 SHEETS = [("mock", "mock"), ("30min", "30/0"), ("60min", "60/0"), ("90min", "60/30 guhcl"), ("60+30min", "60/30 medium"), ("60+60min", "60/60 medium")]
 a = ad.read_h5ad(MS + "expt3.h5ad")
 F = pd.read_csv("../qc_floor_option3_20261012/expt3_cells_floor500.csv"); assert (F.obs_name.values == a.obs_names.values).all()

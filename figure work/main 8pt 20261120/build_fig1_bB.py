@@ -20,7 +20,7 @@ from PIL import Image
 from supp8 import ms, page, letter, save, plt, FS_BANNER
 HERE = os.path.dirname(os.path.abspath(__file__))
 md5 = lambda p: hashlib.md5(open(p, "rb").read()).hexdigest()[:12]
-SRC = os.path.join(HERE, "sources", "Figure 1 (placed until 20261120).pdf")
+SRC = ms("sources", "Figure 1 (placed until 20261120).pdf")
 blk = [b for b in fitz.open(SRC)[0].get_text("dict")["blocks"] if b["type"] == 1]
 assert len(blk) == 1 and (blk[0]["width"], blk[0]["height"]) == (1536, 1024)
 IM = np.asarray(Image.open(io.BytesIO(blk[0]["image"])).convert("RGB"))

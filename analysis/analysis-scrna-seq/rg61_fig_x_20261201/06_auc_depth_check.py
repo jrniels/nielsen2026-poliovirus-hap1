@@ -3,7 +3,7 @@
 (binomial, every molecule kept with the same probability) so each matches the host depth of a randomly drawn 6 h stock 1 cell,
 then each of the 69 panel genes' AUC per 1,000 is recomputed. No biology changes, only depth. Input: rg61_per_cell_fig_x.csv.gz
 (the per-cell denominator here is protein-coding host + PV UMIs; the figures' is every molecule, 4% more).
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I -W ignore 06_auc_depth_check.py | tee 06_auc_depth_check.out.txt
+  python3 -I -W ignore 06_auc_depth_check.py | tee 06_auc_depth_check.out.txt
 """
 import numpy as np, pandas as pd
 D = pd.read_csv("rg61_per_cell_fig_x.csv.gz")

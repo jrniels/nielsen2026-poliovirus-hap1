@@ -9,9 +9,9 @@ without a subscript; in E, p values below 0.001 keep the m×10^e form with the e
   C the 184 selected genes: mock expression against their largest log2 fold change
   D every induced and reduced gene's trajectory, median in bold; median Spearman mock to 90 min
   E named genes: peak fold change, cluster, BH-adjusted p for the three fixed effects
-VALUES current/Figure S3/data curated for craig/Figure S3 data.xlsx ('A plotted', 'B plotted', 'C, D plotted', 'E plotted');
+VALUES figures/Figure S3/Figure S3 data.xlsx ('A plotted', 'B plotted', 'C, D plotted', 'E plotted');
 CHECKS A's counts equal the C, D sheet's sets; B's 64,128 comparisons and the 1 reaching the threshold; D's drawn medians and
-        median rho equal the sheet's; E equals figure work/AUC filter direction/data/s3E_named_genes_values_20261026.csv
+        median rho equal the sheet's; E equals inputs/AUC filter direction/data/s3E_named_genes_values_20261026.csv
         (p values exactly; peaks within that file's rounding: HSPA1A printed 1.61 on the placed page, 1.615080 -> 1.62 here).
 OUT Figure S3.{pdf,svg,png} beside this script.
 """
@@ -20,7 +20,7 @@ import numpy as np, pandas as pd
 from matplotlib.lines import Line2D
 from supp8 import ms, page, banner, letter, save, HERE, plt
 
-WB = pd.ExcelFile(ms("current", "Figure S3", "data curated for craig", "Figure S3 data.xlsx"))
+WB = pd.ExcelFile(ms("figures", "Figure S3", "Figure S3 data.xlsx"))
 UP, DN, BOTH = "#1f9fd8", "#e8457a", "#7a7a7a"
 DARK = {UP: "#0e5f86", DN: "#a3174c"}
 ORDER = ["Mock", "30 min", "60 min", "90 min", "60 + 30 min", "60 + 60 min"]
@@ -41,7 +41,7 @@ for s in ("induced", "reduced"):
     assert np.abs(m - med.loc[s, ORDER].values.astype(float)).max() < 1e-6, s
     assert abs(CD[CD.set == s].iloc[:, 14].median() - med.loc[s].iloc[-1]) < 1e-9, s
 RHO = {s: CD[CD.set == s].iloc[:, 14].median() for s in ("induced", "reduced")}
-ev = pd.read_csv(ms("figure work", "AUC filter direction", "data", "s3E_named_genes_values_20261026.csv"))
+ev = pd.read_csv(ms("inputs", "AUC filter direction", "data", "s3E_named_genes_values_20261026.csv"))
 assert list(ev.gene) == list(E.gene)
 # the placed E printed the CSV's peak, rounded twice (3 dp in S3_plus_genes_r2.csv, then 2 dp; worst case 0.0055 off)
 # vs the workbook's full value: HSPA1A's 1.615080 printed as 1.61. Drawn here from the full value, so it reads 1.62.

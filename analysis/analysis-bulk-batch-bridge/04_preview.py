@@ -1,8 +1,8 @@
 """Preview renders of Figure 10 and Figure S6 on the corrected values, drawn by 's own figure script, unedited on disk.
 
-Reads `figure work/bulk RNA-seq/data/fig04_options.py` as it stands, applies the text patches below (each must match
+Reads `data/inputs/bulk RNA-seq/data/fig04_options.py` as it stands, applies the text patches below (each must match
 exactly once, or this stops), and runs it with --set final. 's file and its panels/ folder are not touched.
-  1. outputs go to./preview/ instead of figure work/bulk RNA-seq/panels/
+  1. outputs go to./preview/ instead of data/inputs/bulk RNA-seq/panels/
   2. after the script forms log2(CPM + 1), it subtracts score x loading (library_scores.csv, ruvs_gene_loadings.csv)
   3. its equality check is made against bulk_values_ruvs_corrected.csv instead of fig04_bulk_values.csv
   4. the two placed renders are named "Figure 10 preview - RUVs corrected" and "Figure S6 preview - RUVs corrected"
@@ -15,7 +15,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.expanduser("~/Desktop/cameron lab/manuscript 2026/figure work/bulk RNA-seq/data/fig04_options.py")
+SRC = "raw/manuscript 2026/data/inputs/bulk RNA-seq/data/fig04_options.py"
 PREVIEW = os.path.join(HERE, "preview")
 os.makedirs(PREVIEW, exist_ok=True)
 src = open(SRC, encoding="utf-8").read()

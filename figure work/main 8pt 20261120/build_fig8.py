@@ -25,7 +25,7 @@ from matplotlib.colorbar import ColorbarBase
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "supp 8pt 20261120"))
 from supp8 import ms, save
-ROOT = ms("figure work", "fig6-8 remake")
+ROOT = os.path.join(os.path.dirname(HERE), "fig6-8 remake")
 sys.path.insert(0, ROOT)
 import style  # noqa: E402
 def _bg(fig, on):  # kit: vector/PDF carry no background rectangle (hide patches, never transparent=True); PNG keeps white
@@ -33,15 +33,15 @@ def _bg(fig, on):  # kit: vector/PDF carry no background rectangle (hide patches
     for a in fig.axes: a.patch.set_visible(on)
 
 
-SRC = os.path.join(ROOT, "inputs", "Figure 6-8 source data.xlsx")
+SRC = ms("inputs", "fig6-8 remake", "Figure 6-8 source data.xlsx")
 OUT = os.path.dirname(os.path.abspath(__file__))
 plt.rcParams.update(style.RC)
 plt.rcParams.update({"font.family": "Arial", "font.size": 8, "xtick.labelsize": 8, "ytick.labelsize": 8})   #
 SCALE, FONT_SCALE = 1.0, 8 / 6.5   # reference size for the heatmap family
 
 # ---- heatmap family block: IDENTICAL in fig7_remake.py and fig8_remake.py (only SCALE / FONT_SCALE above differ) ----
-PSV = os.path.join(ROOT, "inputs", "per_sample_values.csv")
-TESTS = os.path.join(ROOT, "inputs", "tests_old_vs_new.csv")
+PSV = ms("inputs", "fig6-8 remake", "per_sample_values.csv")
+TESTS = ms("inputs", "fig6-8 remake", "tests_old_vs_new.csv")
 CELL_W, CELL_H = 0.29 * SCALE, 0.17 * SCALE                       # inches
 GENE_FS, HEAD_FS, STAR_FS, KEY_FS = (f * FONT_SCALE for f in (6.5, 7, 9, 6.5))
 STAR_DY = 0.028 * FONT_SCALE                 # asterisk glyph sits high in its box; nudge down (inches)

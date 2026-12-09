@@ -13,7 +13,7 @@ Figure S7 (was S6 until the 11-20 renumbering, G-232) at 8 pt, with the new numb
   A log2 fold change vs the untreated libraries of the same genotype, 12 genes x 76 libraries (RUVs k = 1 corrected)
   B-G FOS and EGR1, corrected log2(CPM + 1), 0-90 min: WT cells infection +/- serum (B, C); WT cells infection vs
        supernatants (D, E); PVR KO cells (F, G); grey band = the two untreated libraries' range
-VALUES current/Figure S7/data curated for craig/Figure S7 data.xlsx ('raw - counts' for the library design, 'A plotted',
+VALUES figures/Figure S7/Figure S7 data.xlsx ('raw - counts' for the library design, 'A plotted',
         'B-G plotted'). CHECKS A's fold changes equal corrected minus the same-genotype untreated mean; every B-G point
         equals its library's corrected value in 'A plotted'; the 4 incomplete aliquot libraries are the ones not shown.
 OUT Figure S7.{pdf,svg,png} beside this script.
@@ -24,7 +24,7 @@ from matplotlib.lines import Line2D
 from matplotlib.colors import LinearSegmentedColormap
 from supp8 import ms, ms_either, page, banner, letter, save, it, HERE, plt
 
-WB = pd.ExcelFile(ms_either("current", "Figure S7", "data curated for craig", names=("Figure S7 data.xlsx", "Figure S6 data.xlsx")))   #
+WB = pd.ExcelFile(ms_either("figures", "Figure S7", names=("Figure S7 data.xlsx", "Figure S6 data.xlsx")))   #
 PANEL = ["FOS", "FOSB", "JUN", "JUNB", "EGR1", "EGR2", "EGR3", "IER2", "KLF2", "KLF6", "ATF3", "CCN1"]
 meta = WB.parse("raw - counts").set_index("library")[["run", "genotype of the cells sequenced", "condition", "time (min)"]]
 meta.columns = ["run", "geno", "condition", "t"]
@@ -166,7 +166,7 @@ PNUM = {"infection + serum (aliquot a)": "1a", "infection + serum (aliquot b)": 
         "supernatant, infected WT cells": "3", "supernatant, transfection control in WT cells": "5",
         "supernatant, replicon in WT cells": "7", "supernatant, infectious virus in WT cells": "9"}
 import json
-J = {c["lysate"]: {1: 2, 2: 1}.get(c["prep"], c["prep"]) for c in json.load(open(ms("figure work", "fig10-rebuild-data.json")))["cols"]}
+J = {c["lysate"]: {1: 2, 2: 1}.get(c["prep"], c["prep"]) for c in json.load(open(ms("inputs", "fig10-rebuild-data.json")))["cols"]}
 for s_, n_ in PNUM.items():                    # the number follows from the 90-min libraries' Fig 10 lysates ( swap applied)
     libs = set(BG[(BG.series == s_) & (BG["time (min)"] == 90)].library)
     assert libs and all(J[re.sub(r"[bc]$", "", l_)] == int(re.match(r"\d+", n_).group()) for l_ in libs), (s_, libs)

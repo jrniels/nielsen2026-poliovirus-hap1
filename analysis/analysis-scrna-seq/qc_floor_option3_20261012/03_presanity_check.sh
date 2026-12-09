@@ -2,7 +2,7 @@
 # Option 3, step 4: Sanity on one sample (60_30_medium_b) with cells excluded BEFORE Sanity (paper QC + floor), for
 # floors and mad3, to compare with excluding the same cells AFTER Sanity (the all-cells run). 6 threads.
 set -e
-PY=~/Library/jupyterlab-desktop/jlab_server/bin/python3
+PY=python3
 for f in f_g500 f_mad3; do
   mkdir -p presanity/$f
   $PY - "$f" <<'PYEOF'

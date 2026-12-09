@@ -5,14 +5,14 @@
                    'Classes' sheet read, whose values equal fig5_auc_classes.tsv's; at 20%,../fig5_auc_refit_mt20/mt20/.
   6 h 's depth-matched AUC limma (p5): <run>/rg65_6h_auc_limma_depth_matched_all_genes.csv
 Check: check10/ (the 10% TSV + the 10% rerun) reproduces../rg61_fig_x_20261201/rg61_membership_v2_all_auc.csv.
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I 03_membership_v2_mt20.py | tee 03_membership_v2_mt20.out.txt
+  python3 -I 03_membership_v2_mt20.py | tee 03_membership_v2_mt20.out.txt
 """
 import hashlib, os, numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SC = os.path.join(HERE, "..")
 REF = SC + "/rg61_fig_x_20261201/rg61_membership_v2_all_auc.csv"
-F5_10 = "./figure work/fig5 auc refit/fig5_auc_classes.tsv"
+F5_10 = "./data/inputs/fig5 auc refit/fig5_auc_classes.tsv"
 F5_20 = SC + "/fig5_auc_refit_mt20/mt20/fig5_auc_classes.tsv"
 assert hashlib.md5(open(REF, "rb").read()).hexdigest() == "693e11cf7ba3698c9ee03cdd349bf7fa"
 assert hashlib.md5(open(F5_10, "rb").read()).hexdigest() == "28153791be398a1b33d177ab09a1fefd"

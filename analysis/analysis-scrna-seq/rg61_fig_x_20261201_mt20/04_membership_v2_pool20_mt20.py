@@ -4,7 +4,7 @@ Fig 6's pool is Fig 6A's 4 genes + Fig 8 B's lipid rows + Fig 9's 94. 03_members
 25 rows). At 20% collaborator's lipid rule gives 23 rows (../fig6-8_remake_mockfix_mt20/figure_cells_mt20.csv), so this runs
 03's build unchanged on 4 + 23 + 94 = 121 genes. Writes mt20/rg61_membership_v2_all_auc_pool20.csv.
 Check: every gene in both pools has the same row as in mt20/rg61_membership_v2_all_auc.csv.
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I 04_membership_v2_pool20_mt20.py | tee 04_membership_v2_pool20_mt20.out.txt
+  python3 -I 04_membership_v2_pool20_mt20.py | tee 04_membership_v2_pool20_mt20.out.txt
 """
 import csv, hashlib, os, pandas as pd
 

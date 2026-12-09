@@ -11,8 +11,8 @@ var_names_make_unique, MT- genes, scanpy calculate_qc_metrics, no cell filtered.
   python3 stage_mt.py | tee stage_mt.out.txt -> mt_per_cell_expt1_expt3.csv.gz, mt_summary.csv
 """
 import os, numpy as np, pandas as pd, scanpy as sc
-E1 = "~/Desktop/cameron lab/scRNA-seq/seurat markdown & analysis/h5 files to share/expt1 h5 files/"
-E3 = "~/Desktop/cameron lab/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/"
+E1 = "raw/scRNA-seq/seurat markdown & analysis/h5 files to share/expt1 h5 files/"
+E3 = "raw/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/"
 def qc(path):
     a = sc.read_10x_h5(path); a.var_names_make_unique(); a.var["mt"] = a.var_names.str.startswith("MT-")
     sc.pp.calculate_qc_metrics(a, qc_vars=["mt"], percent_top=None, log1p=False, inplace=True)

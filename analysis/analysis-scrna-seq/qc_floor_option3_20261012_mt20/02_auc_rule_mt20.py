@@ -9,7 +9,7 @@ Check: the same code on expt3.h5ad's 17,476 floor500 cells reproduces auc_rule_g
 and every value). Then on expt3_mt20.h5ad (17,718 cells). Writes auc_rule_genes_floor500_mt20.csv (same columns) and
 gene_list_change_mt20.csv.
 
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I 02_auc_rule_mt20.py | tee 02_auc_rule_mt20.out.txt
+  python3 -I 02_auc_rule_mt20.py | tee 02_auc_rule_mt20.out.txt
 """
 import hashlib, os, numpy as np, pandas as pd, anndata as ad
 from scipy.integrate import trapezoid
@@ -17,7 +17,7 @@ from scipy.integrate import trapezoid
 HERE = os.path.dirname(os.path.abspath(__file__))
 MS = "./"
 TEN = os.path.join(HERE, "../qc_floor_option3_20261012/")
-PCREF = "~/Desktop/cameron lab/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
+PCREF = "raw/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
 ORDER = ["mock", "30/0", "60/0", "60/30 guhcl", "60/30 medium", "60/60 medium"]
 NM = ORDER[1:]
 MD5 = {MS + "expt3.h5ad": "605787bc44a23b830239043d9f8b4598",

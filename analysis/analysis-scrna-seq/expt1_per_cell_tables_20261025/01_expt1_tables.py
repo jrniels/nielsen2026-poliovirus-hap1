@@ -11,8 +11,8 @@ Layers: raw counts; normalized = log1p of counts per 10,000 (each cell's total o
 expt1_slim_gene_list.csv, cells_per_condition.csv, README_for_expt1_tables.txt, 01_expt1_tables.out.txt (each with the suffix)."""
 import os, gzip, numpy as np, pandas as pd, scanpy as sc, scipy.sparse as sp
 MT_MAX = float(os.environ.get("MT_MAX", "10")); SUF = "" if MT_MAX == 10 else "_mt%g" % MT_MAX
-E1 = "~/Desktop/cameron lab/scRNA-seq/seurat markdown & analysis/h5 files to share/expt1 h5 files/"
-PCREF = "~/Desktop/cameron lab/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
+E1 = "raw/scRNA-seq/seurat markdown & analysis/h5 files to share/expt1 h5 files/"
+PCREF = "raw/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
 COND = {"PV-UnaG_MOI1_GuHCl": "PV-UnaG_hiMOI_GuHCl_", "PV-UnaG_MOI1_hydantoin": "PV-UnaG_hiMOI_Hyd_", "PV-WT_MOI1_GuHCl": "PV-WT_hiMOI_GuHCl_",
         "PV-WT_MOI1_hydantoin": "PV-WT_hiMOI_Hyd_", "mock_GuHCl": "mock_guhcl_", "mock_hydantoin": "mock_hyd_"}
 pc = set(pd.read_csv(PCREF, nrows=0, low_memory=False).columns.str.strip())

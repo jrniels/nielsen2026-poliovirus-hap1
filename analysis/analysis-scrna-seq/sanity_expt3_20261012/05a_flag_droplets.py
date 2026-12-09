@@ -5,7 +5,7 @@ cell's UMIs; count rule > 100 PV UMIs. Also marks the 18/30 flagged there (expt3
   python3 05a_flag_droplets.py | tee 05a_flag_droplets.out.txt
 """
 import numpy as np, pandas as pd, scanpy as sc
-SRC = "~/Desktop/cameron lab/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/"
+SRC = "raw/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/"
 old = pd.read_csv("../pv_droplet_leverage_20261007/droplets.csv", index_col=0)
 old["key"] = old.sample_id + "|" + old.index
 rows = []

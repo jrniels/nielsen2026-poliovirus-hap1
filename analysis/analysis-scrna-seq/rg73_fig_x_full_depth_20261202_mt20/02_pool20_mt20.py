@@ -4,7 +4,7 @@
 01_per_cell_and_rho_mt20.py's definitions (per_cell, measures, rho, its md5 gates) are executed unchanged up to its 10% check;
 only the panel differs. Writes mt20_pool20/: rg73_per_cell_fig_x_full_depth_v2.csv.gz, rg73_rho_full_depth.csv,
 rg73_rho_full_depth_by_replicate.csv. Check: the panel-independent columns (cells, host UMIs, PV UMIs, PV share) equal mt20/'s.
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I -W ignore 02_pool20_mt20.py | tee 02_pool20_mt20.out.txt
+  python3 -I -W ignore 02_pool20_mt20.py | tee 02_pool20_mt20.out.txt
 """
 import hashlib, os, pandas as pd
 

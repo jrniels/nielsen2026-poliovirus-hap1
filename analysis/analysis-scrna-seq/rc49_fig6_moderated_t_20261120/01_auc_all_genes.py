@@ -3,7 +3,7 @@
 Fig 3's AUC (sorted values, trapezoid, unit spacing) equals sum - (min + max) / 2 exactly, so no sort is needed; checked against
 's eight genes. Expt 3: expt3.h5ad lognorm, >= 500-genes floor, all 12 samples. Expt 1: the 10% normalized tables, hydantoin
 arm (mock_hyd_a/b/c, PV-UnaG_hiMOI_Hyd_A/B/C).
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 01_auc_all_genes.py | tee 01_auc_all_genes.out.txt
+  python3 01_auc_all_genes.py | tee 01_auc_all_genes.out.txt
 """
 import numpy as np
 import pandas as pd

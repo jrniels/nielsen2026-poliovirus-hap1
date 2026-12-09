@@ -9,7 +9,7 @@ plain name, as make_unique does. Then gzips each sample's Sanity output.
 import os, gzip, shutil, glob
 import numpy as np, pandas as pd, scanpy as sc
 
-SRC = "~/Desktop/cameron lab/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/"
+SRC = "raw/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/"
 G143 = pd.read_csv("../r257_fig3_contrast_p_20261012/r257_p_143.csv").gene.tolist(); assert len(G143) == 143
 TT = {"30_0": 30, "60_0": 60, "60_30_guhcl": 90, "60_30_medium": 90, "60_60_medium": 120, "mock": 120}
 parts, pv_rows = [], []

@@ -7,7 +7,7 @@ gives at 20%: 142 genes, ST8SIA5 in and CLK1 out against the 10% list.
 Check: build on the 10% run's Sanity output, cells and list reproduces its sanity_long_142.csv.gz and pv_scale.csv.
 Then gzips this run's Sanity outputs, as the 10% run did.
 
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I 03_long_table_mt20.py | tee 03_long_table_mt20.out.txt
+  python3 -I 03_long_table_mt20.py | tee 03_long_table_mt20.out.txt
 """
 import glob, gzip, hashlib, os, shutil, numpy as np, pandas as pd
 

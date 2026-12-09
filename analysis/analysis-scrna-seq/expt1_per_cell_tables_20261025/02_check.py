@@ -2,7 +2,7 @@
 one column per kept cell (cells_per_condition.csv); for one condition per inhibitor, the raw-count rows of IQGAP1, PV_genome and ACTB summed over
 cells equal the sums recomputed from the h5s with the same QC; normalized rows are log1p(raw / cell total x 1e4) for PV_genome. Output: 02_check.out.txt."""
 import os, gzip, numpy as np, pandas as pd, scanpy as sc, scipy.sparse as sp
-E1 = "~/Desktop/cameron lab/scRNA-seq/seurat markdown & analysis/h5 files to share/expt1 h5 files/"
+E1 = "raw/scRNA-seq/seurat markdown & analysis/h5 files to share/expt1 h5 files/"
 C = pd.read_csv("cells_per_condition.csv"); n = C.groupby("condition", sort=False).kept.sum(); slim = pd.read_csv("expt1_slim_gene_list.csv")
 op = lambda p: gzip.open(p, "rt") if p.endswith(".gz") else open(p)
 ok_all = True

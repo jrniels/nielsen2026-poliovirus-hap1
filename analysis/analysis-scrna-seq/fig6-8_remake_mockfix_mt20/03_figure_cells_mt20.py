@@ -3,7 +3,7 @@
 Fig 8 (build_fig7.py) B rows: collaborator's lipid rule (increased at catalog q < 0.05 in 60, 60+60 or 6 h), from 04_fig7_screen.py
 run in check10/ and mt20/. Fig 9 (build_fig8.py): the 94 genes of sheet 'F8 response genes', catalog family, 60 / 60+60 / 6 h.
 A star = status_new 'tested' and q_new < 0.05, as the builders draw it. Writes figure_cells_mt20.csv.
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I 03_figure_cells_mt20.py | tee 03_figure_cells_mt20.out.txt
+  python3 -I 03_figure_cells_mt20.py | tee 03_figure_cells_mt20.out.txt
 """
 import csv, hashlib, os, openpyxl
 

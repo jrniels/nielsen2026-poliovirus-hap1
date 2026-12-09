@@ -9,7 +9,7 @@ Down-sampled columns: each cell binomially thinned to one common host depth (5th
 `_ds` measures recomputed on the thinned counts; cells below that depth are blank.
 collaborator's measures, per panel: x = UMIs per 10,000 host UMIs; r = x / mean of x over the matched mock's cells (expt 3 mock for the
 early collections, 6 h mock for 6 h); score = sum_g r / sum_g max over all cells of r; fraction = genes with >= 1 UMI / panel size.
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I -W ignore 04_per_cell.py | tee 04_per_cell.out.txt
+  python3 -I -W ignore 04_per_cell.py | tee 04_per_cell.out.txt
 """
 import numpy as np, pandas as pd, anndata as ad, scipy.sparse as sp
 from scipy import stats
@@ -129,7 +129,7 @@ ctx = pd.DataFrame([dict(collection=c, cells=int((D.collection == c).sum()), med
                          rho_pv_vs_host_umis=stats.spearmanr(D.pv_umis[D.collection == c], D.host_umis[D.collection == c]).statistic)
                     for c in ORDER])
 print("\nper collection:\n" + ctx.round(3).to_string(index=False))
-print("\nrho vs PV UMIs (replicates pooled, zeros kept); Craig's values for version 1:")
+print("\nrho vs PV UMIs (replicates pooled, zeros kept); co-author's values for version 1:")
 print(R.round(3).to_string(index=False))
 for v in ("v1", "v2"):
     for m_ in ("score", "fraction"):

@@ -2,8 +2,8 @@
 """: methods facts for S2 from expt 1's own h5 metadata — Cell Ranger version, chemistry, reference — and a check that
 expt 1's reference is expt 3's (same gene features, same order). python3 rc3_expt1_h5_metadata.py | tee rc3_expt1_h5_metadata.out.txt"""
 import os, collections, h5py
-E1 = "~/Desktop/cameron lab/scRNA-seq/seurat markdown & analysis/h5 files to share/expt1 h5 files/"
-E3 = "~/Desktop/cameron lab/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/mock_A/count/sample_filtered_feature_bc_matrix.h5"
+E1 = "raw/scRNA-seq/seurat markdown & analysis/h5 files to share/expt1 h5 files/"
+E3 = "raw/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/mock_A/count/sample_filtered_feature_bc_matrix.h5"
 def read(p):
     with h5py.File(p, "r") as h:
         f = h["matrix/features"]

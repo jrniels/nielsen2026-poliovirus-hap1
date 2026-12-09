@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """: per-condition AUC at < 20% mt, for Fig 3 B-D and S3's alternates. 2026-12-06.
 
-The 20% counterpart of 's `manuscript 2026/figure work/AUC filter direction/data/auc_floor500_per_condition.csv`
+The 20% counterpart of 's `manuscript 2026/data/inputs/AUC filter direction/data/auc_floor500_per_condition.csv`
 (same columns, same row order rule: one row per gene of the list, sorted by name). Genes: the list the AUC rule gives at
 20%, auc_rule_genes_floor500_mt20.csv. Cells: expt3_mt20.h5ad.
 AUC as auc_rule.py: lognorm, per gene and condition sorted, trapezoid; per 1,000 cells = AUC / n x 1,000;
@@ -9,7 +9,7 @@ log2FC = log2((per1000 + 1) / (per1000_mock + 1)).
 Check: the same code on expt3.h5ad's 17,476 floor500 cells with the 10% list reproduces 's 10% table, every
 column. Writes auc_floor500_per_condition_mt20.csv.
 
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I 03_auc_per_condition_mt20.py | tee 03_auc_per_condition_mt20.out.txt
+  python3 -I 03_auc_per_condition_mt20.py | tee 03_auc_per_condition_mt20.out.txt
 """
 import hashlib, os, numpy as np, pandas as pd, anndata as ad
 from scipy.integrate import trapezoid
@@ -17,7 +17,7 @@ from scipy.integrate import trapezoid
 HERE = os.path.dirname(os.path.abspath(__file__))
 MS = "./"
 TEN = os.path.join(HERE, "../qc_floor_option3_20261012/")
-C10 = MS + "figure work/AUC filter direction/data/auc_floor500_per_condition.csv"
+C10 = "data/inputs/AUC filter direction/data/auc_floor500_per_condition.csv"
 ORDER = ["mock", "30/0", "60/0", "60/30 guhcl", "60/30 medium", "60/60 medium"]
 NM = ORDER[1:]
 MD5 = {MS + "expt3.h5ad": "605787bc44a23b830239043d9f8b4598", C10: "3a31e6ddc89fa9aa22419b6f8a7bfb98",
@@ -70,7 +70,7 @@ assert (ref.direction == o10.direction).all()
 num = [c for c in ref.columns if c != "direction"]
 rel = (np.abs(o10[num].values - ref[num].values) / np.maximum(np.abs(ref[num].values), 1)).max()
 assert rel < 1e-5, rel
-print("check: this code at 10%% reproduces Chat C's auc_floor500_per_condition.csv: %d genes, %d columns, max relative "
+print("check: this code at 10%% reproduces the earlier run's auc_floor500_per_condition.csv: %d genes, %d columns, max relative "
       "diff %.1e" % (len(ref), len(ref.columns), rel))
 
 # 20%

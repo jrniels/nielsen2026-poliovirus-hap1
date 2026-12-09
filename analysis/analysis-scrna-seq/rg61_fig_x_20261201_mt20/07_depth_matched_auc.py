@@ -8,13 +8,13 @@ mock_hyd_a, mock_hyd_c, PV-UnaG_hiMOI_Hyd_A-C. log1p CP10k over each cell's tota
 thinning is on that total: every molecule of a cell is kept with probability D / total. Cells below D are dropped (cannot be thinned up).
 D (primary) = the 5th percentile of the 6 h cells' totals; sensitivity at the 1st and 10th. Each depth: 20 thinning draws, AUC averaged.
 Checked first: the unthinned AUC per 1,000 reproduces 's table.
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I -W ignore 07_depth_matched_auc.py | tee 07_depth_matched_auc.out.txt
+  python3 -I -W ignore 07_depth_matched_auc.py | tee 07_depth_matched_auc.out.txt
 """
 import os
 import numpy as np, pandas as pd, scanpy as sc, scipy.sparse as sp
 MT = int(os.environ["MT_MAX"])  #
 
-E1 = "~/Desktop/cameron lab/scRNA-seq/seurat markdown & analysis/h5 files to share/expt1 h5 files/"
+E1 = "raw/scRNA-seq/seurat markdown & analysis/h5 files to share/expt1 h5 files/"
 SC = "./analysis/analysis-scrna-seq/"
 SAMPLES = ["mock_hyd_a", "mock_hyd_c", "PV-UnaG_hiMOI_Hyd_A", "PV-UnaG_hiMOI_Hyd_B", "PV-UnaG_hiMOI_Hyd_C"]
 CELLS = {10: {"mock_hyd_a": 993, "mock_hyd_c": 1451, "PV-UnaG_hiMOI_Hyd_A": 998, "PV-UnaG_hiMOI_Hyd_B": 1270, "PV-UnaG_hiMOI_Hyd_C": 1140},

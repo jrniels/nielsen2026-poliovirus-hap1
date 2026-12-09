@@ -7,9 +7,9 @@ break (was: "0 drawn at 10^-6" in the axis title).
      dashed line = mock's 99th percentile.
   B Genes detected against PV share for the same cells; open circles = PV-dominated (share >= 10%); the >= 500-genes floor
      (dashed) and the 10% line (dotted), with the cells in each quadrant at its top corner.
-SOURCE figure work/scRNA-seq QC/data/supp_scqc_cells.csv (supp_scrnaseq_qc.py --extract)
+SOURCE inputs/scRNA-seq QC/data/supp_scqc_cells.csv (supp_scrnaseq_qc.py --extract)
 CHECKS every cell's PV share and genes detected, mock's 99th percentile and the four quadrant counts equal
-        current/Figure S2/data curated for craig/Figure S2 data.xlsx, sheet 'A, B plotted'.
+        figures/Figure S2/Figure S2 data.xlsx, sheet 'A, B plotted'.
 OUT Figure S2.{pdf,svg,png} beside this script.
 """
 import os
@@ -17,8 +17,8 @@ import numpy as np, pandas as pd
 from matplotlib.lines import Line2D
 from supp8 import ms, page, banner, letter, save, HERE, plt
 
-cells = pd.read_csv(ms("figure work", "scRNA-seq QC", "data", "supp_scqc_cells.csv"))
-WB = pd.read_excel(ms("current", "Figure S2", "data curated for craig", "Figure S2 data.xlsx"), sheet_name="A, B plotted")
+cells = pd.read_csv(ms("inputs", "scRNA-seq QC", "data", "supp_scqc_cells.csv"))
+WB = pd.read_excel(ms("figures", "Figure S2", "Figure S2 data.xlsx"), sheet_name="A, B plotted")
 COND = ["mock", "30/0", "60/0", "60/30 guhcl", "60/30 medium", "60/60 medium"]
 NAME = {"mock": "Mock", "30/0": "30 min", "60/0": "60 min", "60/30 guhcl": "90 min", "60/30 medium": "60 + 30 min",
         "60/60 medium": "60 + 60 min"}

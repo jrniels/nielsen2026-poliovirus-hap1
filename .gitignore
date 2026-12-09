@@ -2,3 +2,11 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+# Build outputs, written beside the scripts or to output/. Inputs live in data/.
+output/
+figure work/**/*.pdf
+figure work/**/*.png
+figure work/**/*.svg
+figure work/**/*.out.txt
+figure work/**/*values.csv
+figure work/**/base/

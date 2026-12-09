@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """: Fig 5's AUC temporal classes at < 20% mt. 2026-12-06.
 
-The 20% counterpart of 's `manuscript 2026/figure work/fig5 auc refit/fig5_auc_refit.py` (11-10), whose method is run
+The 20% counterpart of 's `manuscript 2026/data/inputs/fig5 auc refit/fig5_auc_refit.py` (11-10), whose method is run
 here verbatim: its text from `FLOOR = 10` to the end is executed unchanged (pool: mean AUC per 1,000 cells >= 10 over the
 eight samples; log2(AUC per 1,000 + 1) per replicate; moderated t with the abundance-binned prior, and the constant prior as
 its sensitivity; six contrasts, one global BH; collaborator's class rules, q < 0.05).
@@ -13,7 +13,7 @@ Samples: mock, 60/0, 60/30 medium, 60/60 medium, A and B.
 Check: on expt3.h5ad's 10% floor500 cells this reproduces fig5_auc_classes.tsv and fig5_auc_classes_constant_prior.tsv
 (pool, every class, every printed value). Then expt3_mt20.h5ad. Writes into mt20/ (and the check into check10/).
 
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I 01_fig5_auc_classes_mt20.py | tee 01_fig5_auc_classes_mt20.out.txt
+  python3 -I 01_fig5_auc_classes_mt20.py | tee 01_fig5_auc_classes_mt20.out.txt
 """
 import csv, hashlib, io, math, os, sys, contextlib
 import numpy as np, pandas as pd, anndata as ad, scipy.sparse as sp
@@ -21,10 +21,10 @@ from scipy import special, stats, optimize
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MS = "./"
-F5 = MS + "figure work/fig5 auc refit/"
+F5 = "data/inputs/fig5 auc refit/"
 CRAIG = MS + "Nielsen_Figure10_Analysis/sources/Table_S3_Temporally_Resolved_Genes.csv"
-S3X = MS + "current/Figure S3/data curated for craig/Figure S3 data.xlsx"
-PCREF = "~/Desktop/cameron lab/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
+S3X = "data/figures/Figure S3/Figure S3 data.xlsx"
+PCREF = "raw/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
 SC = os.path.join(HERE, "..")
 MD5 = {MS + "expt3.h5ad": "605787bc44a23b830239043d9f8b4598", F5 + "fig5_auc_refit.py": "e4cbca1ee88a20125555a663ff19806b",
        F5 + "fig5_auc_classes.tsv": "28153791be398a1b33d177ab09a1fefd",

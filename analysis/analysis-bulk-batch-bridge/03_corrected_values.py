@@ -19,10 +19,10 @@ import os
 import numpy as np
 import pandas as pd
 
-MS = os.path.expanduser("~/Desktop/cameron lab/manuscript 2026")
-D = os.path.join(MS, "to Craig/20261027 shared folder/for Craig 20261027 (shared folder)",
+MS = "raw/manuscript 2026"
+D = os.path.join(MS, "to co-author/20261027 shared folder/for co-author 20261027 (shared folder)",
                  "bulk RNA-seq, Plasmidsaurus (raw counts, all 4 orders)", "combined - the manuscript's 80 samples")
-FIG = os.path.join(MS, "figure work/bulk RNA-seq/data/fig04_bulk_values.csv")
+FIG = os.path.join(MS, "data/inputs/bulk RNA-seq/data/fig04_bulk_values.csv")
 M = "final bulk rnaseq expt combined counts matrix"
 PANEL = ["FOS", "FOSB", "JUN", "JUNB", "EGR1", "EGR2", "EGR3", "IER2", "KLF2", "KLF6", "ATF3", "CCN1"]
 

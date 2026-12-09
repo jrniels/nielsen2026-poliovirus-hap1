@@ -4,7 +4,7 @@ values as the placed page): r3: B PV RNA per cell as scaled densities beside A; 
 to right, removals under its arrows, cells per condition as six tiles beneath; D % mitochondrial RNA per cell by replicate,
 one full-width row. Letters follow reading order (was: B flow, C mtRNA, D densities). A is cut from the placed page and inserted at 100% scale, unchanged: its labels are 6.6 pt
 and need enlarging in BioRender by 1.21x (told to author).
-VALUES current/Figure 02/data curated for craig/Figure 2 data.xlsx; CHECKS the flow's counts add up from the barcodes sheet;
+VALUES figures/Figure 02/Figure 2 data.xlsx; CHECKS the flow's counts add up from the barcodes sheet;
         C's 17,476 cells by condition equal B; D is drawn from the sheet's own density table.: D (% mtRNA per cell by condition and replicate) moves to Fig S1 C (build_s1.py); its two incubation rows
         become a table under A's schematic, one row per condition. Fig 2 is A-C. B is taller so the right column ends with the
         table. A's art is author's BioRender, being relabelled (PV addition; GuHCl vs GuHCl-free medium): until the export
@@ -19,9 +19,9 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import FancyBboxPatch
 from supp8 import ms, page, banner, letter, save, insert_panel, plt
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLACED = os.path.join(HERE, "sources", "Figure 2 (placed until 20261120).pdf")   # the old page; A is cut from it
+PLACED = ms("sources", "Figure 2 (placed until 20261120).pdf")   # the old page; A is cut from it
 assert os.path.exists(PLACED)
-WB = pd.ExcelFile(ms("current", "Figure 02", "data curated for craig", "Figure 2 data.xlsx"))
+WB = pd.ExcelFile(ms("figures", "Figure 02", "Figure 2 data.xlsx"))
 COND = ["Mock", "30 min", "60 min", "90 min", "60 + 30 min", "60 + 60 min"]
 CCOL = dict(zip(COND, ["#FCFDBF", "#FE9F6D", "#DE4968", "#8C2981", "#3B0F70", "#000004"]))
 DOT = dict(CCOL, Mock="#c9c47a")                       # pale mock points need a darker tint to show

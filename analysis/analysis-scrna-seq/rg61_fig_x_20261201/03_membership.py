@@ -2,16 +2,16 @@
 """ step 3: the 123 genes of Figs 6A, 7B and 8 -> interval flags, folds and stars, in version 1 (collaborator's design: early AUC,
 6 h pseudobulk) and version 2 (all AUC). Version 1 is checked against collaborator's Table SX and Table X (01_craig_tables.py).
 Sources:
-  early (both versions): current/Figure 05/.../Figure 5 data.xlsx 'Classes' (AUC per 1,000 cells, moderated t, one BH over 71,448 tests)
-  6 h v1: current/Figure 06/.../6 h matched mock - all genes 20261128.xlsx: log2(raw / host size factor + 0.5), Welch, 3 vs 2,
+  early (both versions): data/figures/Figure 05/.../Figure 5 data.xlsx 'Classes' (AUC per 1,000 cells, moderated t, one BH over 71,448 tests)
+  6 h v1: data/figures/Figure 06/.../6 h matched mock - all genes 20261128.xlsx: log2(raw / host size factor + 0.5), Welch, 3 vs 2,
           untested when raw UMIs over the five samples total < 10 (the Figs 6-8 rule), BH over the tested genes
   6 h v2: depth-matched AUC: 07_depth_matched_auc.py -> 08_auc_6h_limma_depth_matched.R -> rg65_6h_auc_limma_depth_matched_all_genes.csv
-The 123: Fig 6A's four curves; Fig 7B's 25 rows as drawn in the placed current/Figure 07/Figure 7.pdf (the 10-27 workbook's
+The 123: Fig 6A's four curves; Fig 7B's 25 rows as drawn in the placed data/figures/Figure 07/Figure 7.pdf (the 10-27 workbook's
 'F7 lipid genes' sheet is an earlier selection: 24 genes, 10 of them not in the placed panel); Fig 8's 94 ('F8 response genes',
 identical to the placed Figure 8).
 Membership: positive fold and q < 0.05 in at least one interval -- 60; both 60+30 and 60+60; 6 h. The middle interval's fold is
 the larger of the two. Stars: q < 0.05 in either direction. Bold: q < 0.05 and fold > 2, unrounded.
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I 03_membership.py | tee 03_membership.out.txt
+  python3 -I 03_membership.py | tee 03_membership.out.txt
 """
 import numpy as np, pandas as pd
 from scipy import stats
@@ -21,20 +21,20 @@ ALIAS = {"CDC50A": "TMEM30A"}                                   # collaborator's
 G6A = ["FOS", "JUN", "EGR1", "IER2"]
 G7B = ["SCD", "GPAM", "LPIN1", "DHCR24", "DHCR7", "FDFT1", "FDPS", "HMGCR", "HMGCS1", "HSD17B7", "IDI1", "LSS", "MSMO1", "MVD",
        "SC5D", "SQLE", "CERS2", "SGMS2", "SPTLC1", "PGS1", "CERT1", "TMEM30A", "INSIG1", "PIK3CA", "PI4KA"]
-G8 = list(pd.read_excel(MS + "current/Figure 08/data curated for craig/Figure 6-8 source data.xlsx", "F8 response genes",
+G8 = list(pd.read_excel("data/figures/Figure 08/Figure 6-8 source data.xlsx", "F8 response genes",
                         header=4).Gene.dropna().unique())
 G8 = [ALIAS.get(g, g) for g in G8]
 P = list(dict.fromkeys(G6A + G7B + G8))
 assert (len(G6A), len(G7B), len(G8), len(P)) == (4, 25, 94, 123), (len(G7B), len(G8), len(P))
 
 # early, both versions
-c = pd.read_excel(MS + "current/Figure 05/data curated for craig/Figure 5 data.xlsx", "Classes").set_index("Gene")
+c = pd.read_excel("data/figures/Figure 05/Figure 5 data.xlsx", "Classes").set_index("Gene")
 E = pd.DataFrame(index=P)
 for k in ["60", "60+30", "60+60"]:
     E["log2fc_" + k] = c["log2 FC %s vs mock" % k].reindex(P); E["q_" + k] = c["q %s vs mock" % k].reindex(P)
 
 # 6 h v1: pseudobulk Welch
-h = pd.read_excel(MS + "current/Figure 06/data curated for craig/6 h matched mock - all genes 20261128.xlsx", "6 h (PV-UnaG)")
+h = pd.read_excel("data/figures/Figure 06/6 h matched mock - all genes 20261128.xlsx", "6 h (PV-UnaG)")
 sf = h[h.gene == "host size factor"].iloc[0]
 h = h[h.gene != "host size factor"].set_index("gene")
 MK, IN = ["mock_hyd_a", "mock_hyd_c"], ["PV-UnaG_hiMOI_Hyd_%s" % x for x in "ABC"]
@@ -48,11 +48,11 @@ pb = pd.DataFrame({"log2fc": lg[[s + " log2" for s in IN]].mean(1) - lg[[s + " l
 pb["p"] = np.nan; pb.loc[tested, "p"] = p
 ok = pb.p.notna(); pb["q"] = np.nan
 pb.loc[ok, "q"] = stats.false_discovery_control(pb.loc[ok, "p"].values, method="bh")
-print("6 h pseudobulk: %d host genes; tested (raw total >= 10) %d, of which Welch p defined %d (Craig: BH across 14,207)"
+print("6 h pseudobulk: %d host genes; tested (raw total >= 10) %d, of which Welch p defined %d (co-author: BH across 14,207)"
       % ((pb.index != "PV_genome").sum(), tested.sum(), ok.sum()))
 assert ok.sum() == 14207
 # cross-check against the Figs 6-8 workbook's own 6 h Welch p values
-tw = pd.read_excel(MS + "current/Figure 07/data curated for craig/Figure 6-8 data - 6 h mock added.xlsx", "Tests")
+tw = pd.read_excel("data/figures/Figure 07/Figure 6-8 data - 6 h mock added.xlsx", "Tests")
 tw = tw[(tw.Comparison == "6 h") & (tw.Family.str.startswith("Figs 7-8")) & tw["p now"].notna()].set_index("Gene")
 d = (np.log10(pb.p.reindex(tw.index)) - np.log10(tw["p now"])).abs()
 print("  check vs 'Figure 6-8 data - 6 h mock added.xlsx' Tests (6 h, %d genes with the same symbol): max |log10 p diff| %.1e" % (d.notna().sum(), d.max()))
@@ -89,7 +89,7 @@ for v, T in ((1, T1), (2, T2)):
 sx = pd.read_csv("craig_table_sx.csv"); sx["gene"] = sx.gene.map(lambda g: ALIAS.get(g, g)); sx = sx.set_index("gene")
 tx = pd.read_csv("craig_table_x.csv"); tx["gene"] = tx.gene.map(lambda g: ALIAS.get(g, g))
 ours = set(T1.index[T1.member]); his = set(sx.index)
-print("\nversion 1 vs Craig: members ours %d, his %d; only ours %s; only his %s" % (len(ours), len(his), sorted(ours - his), sorted(his - ours)))
+print("\nversion 1 vs co-author: members ours %d, his %d; only ours %s; only his %s" % (len(ours), len(his), sorted(ours - his), sorted(his - ours)))
 IVX = {"60": "iv_60", "60+30 and 60+60": "iv_post", "6h": "iv_6h"}
 for iv, col in IVX.items():
     h_ = set(tx.gene[tx.interval == iv]); o_ = set(T1.index[T1[col]])
@@ -106,7 +106,7 @@ for g in sorted(his & set(T1.index)):
             mis.append((g, k, "bold", b, sx.at[g, "bold_" + k]))
 print("  Table SX, 67 genes x 4 columns: %d disagreements (fold beyond 2-dp rounding, star, or bold)" % len(mis))
 for m in mis:
-    print("    %-9s %-6s %-4s ours %s, Craig %s" % m)
+    print("    %-9s %-6s %-4s ours %s, co-author %s" % m)
 
 # version 2 vs version 1
 m1, m2 = set(T1.index[T1.member]), set(T2.index[T2.member])

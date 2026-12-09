@@ -7,7 +7,7 @@ enriched (OR > 1), ranked by p. With so few cells, these are descriptive. Output
 import anndata as ad, numpy as np, pandas as pd
 from scipy.stats import fisher_exact, mannwhitneyu
 MS = "./"
-PCREF = "~/Desktop/cameron lab/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
+PCREF = "raw/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
 a = ad.read_h5ad(MS + "expt3.h5ad"); a = a[(a.obs.n_genes_by_counts >= 500).values]; assert a.n_obs == 17476
 V = list(a.var_names); C = a.layers["counts"].tocsc(); col = lambda g: np.asarray(C[:, V.index(g)].toarray()).ravel()
 IFNL = [g for g in ["IFNL1", "IFNL2", "IFNL3", "IFNL4"] if g in V]; print("IFN-lambda genes in the dataset:", ", ".join(IFNL))

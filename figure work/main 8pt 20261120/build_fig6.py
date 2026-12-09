@@ -31,8 +31,8 @@ from scipy.stats import gaussian_kde
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "supp 8pt 20261120"))
-from supp8 import ms, diss, save
-BASE = ms("figure work", "fig6-8 remake")
+from supp8 import ms, save
+BASE = os.path.join(os.path.dirname(HERE), "fig6-8 remake")
 sys.path.insert(0, BASE)
 sys.dont_write_bytecode = True     # keep fig678/ free of __pycache__
 import style
@@ -41,17 +41,16 @@ def _bg(fig, on):  # kit: vector/PDF carry no background rectangle (hide patches
     for a in fig.axes: a.patch.set_visible(on)
 
 
-SRC = os.path.join(BASE, "inputs", "Figure 6-8 source data.xlsx")
-EXPT3 = diss("analysis", "analysis-scrna-seq", "rg12_per_cell_tables_20261023", "expt3_142genes_per_cell_normalized.xlsx")
-EXPT1 = os.path.join(BASE, "inputs", "expt1_6h_stock1_hydantoin_IEG_lognorm.csv")
-EXPT1M = os.path.join(BASE, "inputs", "expt1_mock_hydantoin_IEG_lognorm.csv")
-PSV = os.path.join(BASE, "inputs", "per_sample_values.csv")
-TESTS = os.path.join(BASE, "inputs", "tests_old_vs_new.csv")
-AUC = diss("analysis", "analysis-scrna-seq", "rc47_fig6_auc_20261120", "rc47_fig6_auc_per1000.csv")          #
-MODT = diss("analysis", "analysis-scrna-seq", "rc49_fig6_moderated_t_20261120", "rc49_fig6_moderated_t.csv")  #
-DM = diss("analysis", "analysis-scrna-seq", "rg61_fig_x_20261201")                                            #
+SRC = ms("inputs", "fig6-8 remake", "Figure 6-8 source data.xlsx")
+EXPT3 = ms("analysis", "analysis-scrna-seq", "rg12_per_cell_tables_20261023", "expt3_142genes_per_cell_normalized.xlsx")
+EXPT1 = ms("inputs", "fig6-8 remake", "expt1_6h_stock1_hydantoin_IEG_lognorm.csv")
+EXPT1M = ms("inputs", "fig6-8 remake", "expt1_mock_hydantoin_IEG_lognorm.csv")
+PSV = ms("inputs", "fig6-8 remake", "per_sample_values.csv")
+TESTS = ms("inputs", "fig6-8 remake", "tests_old_vs_new.csv")
+AUC = ms("analysis", "analysis-scrna-seq", "rc47_fig6_auc_20261120", "rc47_fig6_auc_per1000.csv")          #
+MODT = ms("analysis", "analysis-scrna-seq", "rc49_fig6_moderated_t_20261120", "rc49_fig6_moderated_t.csv")  #
+DM = ms("analysis", "analysis-scrna-seq", "rg61_fig_x_20261201")                                            #
 DM_AUC, DM_TEST = os.path.join(DM, "rg65_auc_per1000_depth_matched_p5.csv"), os.path.join(DM, "rg65_fig6ce_6h_depth_matched_tests.csv")
-DRAFT_SVG = os.path.join(BASE, "inputs", "Figure 6 (Craig draft).svg")
 OUT = HERE
 
 plt.rcParams.update(style.RC)

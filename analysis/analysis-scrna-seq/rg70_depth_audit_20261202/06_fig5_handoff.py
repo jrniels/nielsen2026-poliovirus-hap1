@@ -2,7 +2,7 @@
 """ step 6: Fig 5 and Table S2 on depth-matched AUC (matching A), in the placed 'Classes' layout, for.
 Inputs: step 4's rg70_fig5_model_{unthinned,A}.csv (Fig 5's own model, reproduced exactly on the unthinned AUC), step 2's
 per-sample AUC, and the placed Classes sheet (for the earlier DESeq2 column). Also the numbers Fig 5 B and C print.
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I 06_fig5_handoff.py | tee 06_fig5_handoff.out.txt
+  python3 -I 06_fig5_handoff.py | tee 06_fig5_handoff.out.txt
 """
 import numpy as np, pandas as pd
 

@@ -8,7 +8,7 @@ lognorm rounded to 6 decimals, written with xlsxwriter. Table S1 has no 20% vers
   mt20/ expt3_mt20.h5ad (17,718 cells), the 20% list. Column counts
             must equal the 20% QC counts, and the AUC per 1,000 recomputed from the written values must match
 ../qc_floor_option3_20261012_mt20/auc_floor500_per_condition_mt20.csv
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I 01_workbooks_mt20.py | tee 01_workbooks_mt20.out.txt
+  python3 -I 01_workbooks_mt20.py | tee 01_workbooks_mt20.out.txt
 """
 import hashlib, os, shutil, tempfile, numpy as np, pandas as pd, anndata as ad
 from scipy.integrate import trapezoid
@@ -68,7 +68,7 @@ R10 = ["Per-cell expression, scRNA-seq expt 3; genes as rows, one column per cel
        "the 142 genes selected by the AUC rule on the >= 500-genes floor (141 induced + TTLL9, both directions)",
        "the 17,476 analysed cells (passing QC and >= 500 genes detected); mock 2,932 · 30 min 2,727 · 60 min 2,909 · 90 min 2,790 · 60+30 min 2,633 · 60+60 min 3,485",
        "<sample_id> <barcode>; sample ids give condition and replicate (A/B)",
-       "expt3.h5ad (layers 'counts' and 'lognorm'); Chat Z, rg12_phase1.py", "2026-10-23"]
+       "expt3.h5ad (layers 'counts' and 'lognorm'); the earlier run, rg12_phase1.py", "2026-10-23"]
 W10, _ = build(MS + "expt3.h5ad", F.keep_floor500.values, Q10 + "auc_rule_genes_floor500.csv", "check10", "", R10)
 for layer, out, _f in OUTS:
     ref = pd.read_excel(R12 + out % "", sheet_name=None, index_col=0)
@@ -93,7 +93,7 @@ R20 = ["Per-cell expression, scRNA-seq expt 3, mtRNA threshold < 20% (alternate;
        "the 142 genes the AUC rule selects at < 20% mt on the >= 500-genes floor (induced, up or both); against the < 10% list ST8SIA5 is in and CLK1 out",
        "the 17,718 cells passing QC at < 20% mt and >= 500 genes detected; mock 2,969 · 30 min 2,762 · 60 min 2,937 · 90 min 2,845 · 60+30 min 2,668 · 60+60 min 3,537",
        "<sample_id> <barcode>; sample ids give condition and replicate (A/B)",
-       "expt3_mt20.h5ad (layers 'counts' and 'lognorm'); Chat Z, 01_workbooks_mt20.py (RG12's rg12_phase1.py)", "2026-12-06"]
+       "expt3_mt20.h5ad (layers 'counts' and 'lognorm'); the earlier run, 01_workbooks_mt20.py (RG12's rg12_phase1.py)", "2026-12-06"]
 W20, genes = build(Q20 + "expt3_mt20.h5ad", None, Q20 + "auc_rule_genes_floor500_mt20.csv", "mt20", "_mt20", R20)
 A = pd.read_csv(Q20 + "auc_floor500_per_condition_mt20.csv").set_index("gene")
 expect = {"mock": 2969, "30/0": 2762, "60/0": 2937, "60/30 guhcl": 2845, "60/30 medium": 2668, "60/60 medium": 3537}

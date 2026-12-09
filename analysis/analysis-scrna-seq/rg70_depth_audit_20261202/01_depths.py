@@ -4,13 +4,13 @@ Expt 3: expt3.h5ad 'counts', the 17,476 cells above the 500-gene floor, all 12 s
 Expt 1: the Cell Ranger h5s, total UMIs < 70,000 and mtRNA < 10% ( /): mock_hyd_a, mock_hyd_c, PV-UnaG_hiMOI_Hyd_A-C.
 Two depth measures per cell: host UMIs (the 18,902 protein-coding genes, as) and total molecules (every feature incl. PV_genome,
 the denominator of log1p CP10k and so of the AUC). Ratio = condition median / its own mock's median; <= 1.25 counts as equal enough.
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I -W ignore 01_depths.py | tee 01_depths.out.txt
+  python3 -I -W ignore 01_depths.py | tee 01_depths.out.txt
 """
 import numpy as np, pandas as pd, anndata as ad, scanpy as sc, scipy.sparse as sp
 
 MS = "./"
 SC = "./analysis/analysis-scrna-seq/"
-E1 = "~/Desktop/cameron lab/scRNA-seq/seurat markdown & analysis/h5 files to share/expt1 h5 files/"
+E1 = "raw/scRNA-seq/seurat markdown & analysis/h5 files to share/expt1 h5 files/"
 genes_pc = pd.read_csv(SC + "expt1_per_cell_tables_20261025/expt1_full_raw_counts_mock_hydantoin.csv.gz", usecols=[0]).iloc[:, 0]
 genes_pc = [g for g in genes_pc if g != "PV_genome"]; assert len(genes_pc) == 18902
 

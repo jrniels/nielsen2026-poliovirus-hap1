@@ -11,7 +11,7 @@ Sample names are written in collaborator's scheme (30_0_a... mock_b), which the 
 import os, hashlib
 import scanpy as sc, pandas as pd, numpy as np
 
-SRC = "~/Desktop/cameron lab/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/"
+SRC = "raw/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/"
 SAMPLES = ["30_0_A", "30_0_B", "60_0_A", "60_0_B", "60_30_GuHCl_A", "60_30_GuHCl_B", "60_30_medium_A",
            "60_30_medium_B", "60_60_medium_A", "60_60_medium_B", "mock_A", "mock_B"]
 rows = []

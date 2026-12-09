@@ -8,7 +8,7 @@ import anndata as ad, numpy as np, pandas as pd
 from scipy.stats import rankdata, t as tdist
 from statsmodels.stats.multitest import multipletests
 MS = "./"
-PCREF = "~/Desktop/cameron lab/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
+PCREF = "raw/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
 G142 = "../qc_floor_option3_20261012/auc_rule_genes_floor500.csv"
 F3 = "../r292_time_centering_20261015/fig3_jrn142_floor500_t90_values.csv"
 ORDER = ["mock", "30/0", "60/0", "60/30 guhcl", "60/30 medium", "60/60 medium"]

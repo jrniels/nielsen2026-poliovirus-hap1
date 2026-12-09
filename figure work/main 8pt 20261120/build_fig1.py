@@ -2,7 +2,7 @@
 """Figure 1.
 A author's BioRender drawing, `ms 1a.svg`, trimmed to its drawing and scaled so it is 2.08 in tall (text ~11 pt).
 B author's real images (chip photo, trapped single cells, arrows + label), the PDF export of
-   `figure work/fig1 real images 20261204/Figure 1 B - chip and trapped cells.pptx`, at 100 %.
+   `inputs/fig1 real images 20261204/Figure 1 B - chip and trapped cells.pptx`, at 100 %.
 C author's BioRender drawing, `ms 1c.svg`, at the column width (text ~11 pt).
 A-C are vector, inserted into the PDF after the matplotlib page is saved (as in Figs 2, 3); the vector lacks them.
 D-G PLACEHOLDERS cut from collaborator's single 1536 x 1024 raster (he describes it as conceptual; no numeric source), unedited,
@@ -19,7 +19,7 @@ from PIL import Image
 from supp8 import ms, page, letter, save, plt, FS_BANNER
 HERE = os.path.dirname(os.path.abspath(__file__))
 md5 = lambda p: hashlib.md5(open(p, "rb").read()).hexdigest()[:12]
-SRC = os.path.join(HERE, "sources", "Figure 1 (placed until 20261120).pdf")
+SRC = ms("sources", "Figure 1 (placed until 20261120).pdf")
 blk = [b for b in fitz.open(SRC)[0].get_text("dict")["blocks"] if b["type"] == 1]
 assert len(blk) == 1 and (blk[0]["width"], blk[0]["height"]) == (1536, 1024)
 IM = np.asarray(Image.open(io.BytesIO(blk[0]["image"])).convert("RGB"))
@@ -31,7 +31,7 @@ TITLE = {"A": "Viral infection of a cell population", "B": "Microfluidic trappin
          "G": "Correlation of infection start time between reporters"}
 # A-C sources, gated on the md5 of the file read (a re-saved drawing stops the build until it is looked at)
 ART = {"A": ("ms 1a.svg", "88d62dfd4516"),
-       "B": ("figure work/fig1 real images 20261204/Figure 1 B - chip and trapped cells.pdf", "41ac5e1332b3"),
+       "B": ("inputs/fig1 real images 20261204/Figure 1 B - chip and trapped cells.pdf", "41ac5e1332b3"),
        "C": ("ms 1c.svg", "71e905830ea6")}
 XL, WL = 0.17, 3.41                                        # left column: x, width (in)
 XR, WR, SMAX = 3.75, 3.2, 1.18                             # right column

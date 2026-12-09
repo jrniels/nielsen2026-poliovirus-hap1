@@ -22,25 +22,25 @@ Values (nothing typed in): analysis/analysis-scrna-seq/rg61_fig_x_20261201/ --
 Checks: per-cell score recomputed from the UMIs for every cell equals 's to its 6 significant figures; rho recomputed equals the CSV.
 A is drawn one column per cell. Fraction panels carry display-only vertical jitter within +-1/(2 x panel size)
 (C ii; Fig SX B too, for the same stripes).
-author 12-04 (in chat): B shows graphically that the left plot is a zoom of the right one, instead of the two plot titles: the
+author 12-04 (in discussion): B shows graphically that the left plot is a zoom of the right one, instead of the two plot titles: the
 zoomed range (score 0-0.06) is a grey band on the right plot, the left plot has the same grey ground, and two grey lines join
 them. The right plot's y axis moves to its right side so those lines cross no tick labels; the gap between the plots narrows.
-author 12-05 (in chat): B a little taller, to match C: B's plots now reach from C i's top down to where B's tick labels end
+author 12-05 (in discussion): B a little taller, to match C: B's plots now reach from C i's top down to where B's tick labels end
 level with C ii's (1.70 in tall; was 1.3).
-Gates (supp8.save). Writes beside this script; nothing in current/.
+Gates (supp8.save). Writes beside this script; nothing in figures/.
 """
 import os, sys
 import numpy as np, pandas as pd
 from scipy.stats import spearmanr
 HERE = os.path.dirname(os.path.abspath(__file__)); FW = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(FW, "supp 8pt 20261120"))
-from supp8 import page, banner, letter, save, it, plt, diss
+from supp8 import page, banner, letter, save, it, plt, ms
 from matplotlib.colors import ListedColormap, LinearSegmentedColormap, LogNorm, to_rgb
 from matplotlib.patches import Rectangle, ConnectionPatch
 
-RG = diss("analysis", "analysis-scrna-seq", "rg61_fig_x_20261201")
+RG = ms("analysis", "analysis-scrna-seq", "rg61_fig_x_20261201")
 P = pd.read_csv(os.path.join(RG, "rg61_per_cell_fig_x.csv.gz"))
-RHO = pd.read_csv(diss("analysis", "analysis-scrna-seq", "rg73_fig_x_full_depth_20261202", "rg73_rho_full_depth.csv"))   #
+RHO = pd.read_csv(ms("analysis", "analysis-scrna-seq", "rg73_fig_x_full_depth_20261202", "rg73_rho_full_depth.csv"))   #
 RHO = RHO.rename(columns={"partial_rho_host_umis_held": "partial_rho_host_controlled"})
 TX = pd.read_csv(os.path.join(RG, "craig_table_x.csv"))
 MEM = {v: pd.read_csv(os.path.join(RG, f)) for v, f in (("v1", "rg61_membership_v1_6h_pseudobulk.csv"), ("v2", "rg61_membership_v2_all_auc.csv"))}
@@ -107,7 +107,7 @@ for v in ("v1", "v2"):
             res = lambda u: u - np.polyval(np.polyfit(z, u, 1), z)
             part = np.corrcoef(res(y), res(xpv))[0, 1]
             assert abs(spearmanr(s[meas + "_" + v], s.pv_umis).correlation - a) < 1e-6 and abs(part - b) < 1e-4, (v, c, meas, part, b)
-print("checks: score and genes detected from the UMIs equal Chat Z's for every cell; rho and partial rho (host UMIs held constant), score and fraction vs PV, recomputed equal the CSV, both versions")
+print("checks: score and genes detected from the UMIs equal the earlier run's for every cell; rho and partial rho (host UMIs held constant), score and fraction vs PV, recomputed equal the CSV, both versions")
 
 BINS = [0, 1e-12, 1, 2, 4, 8, np.inf]
 BLAB = ["0", ">0 to <1", "1 to <2", "2 to <4", "4 to <8", "≥8"]

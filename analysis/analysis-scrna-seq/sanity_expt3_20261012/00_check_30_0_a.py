@@ -7,7 +7,7 @@ G = ["FOS", "EGR1", "IER2", "PV_genome", "ACTB", "MALAT1"]
 L = pd.read_csv("sanity_out/30_0_a/log_transcription_quotients.txt" + ("" if __import__("os").path.exists(
     "sanity_out/30_0_a/log_transcription_quotients.txt") else ".gz"), sep="\t", index_col=0)
 L = L[~L.index.duplicated()].loc[G]
-bc = sc.read_10x_h5("~/Desktop/cameron lab/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/30_0_A/count/"
+bc = sc.read_10x_h5("raw/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/30_0_A/count/"
                     "sample_filtered_feature_bc_matrix.h5").obs_names
 S = pd.DataFrame(L.T.values, index=bc, columns=G)
 a = ad.read_h5ad("./expt3.h5ad")

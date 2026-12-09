@@ -4,7 +4,7 @@
    in any condition -> induced / reduced / both). Unthinned must reproduce 141 / 42 / 1 and Table S1's folds.
    B's AUC is on a thinner scale, so its >= 100 gate is not comparable; B is reported for the folds only.
 2. Fig X / Table X early columns: the 123 genes' flags and stars at 60, 60+30, 60+60 from step 4's Fig 5 model.
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I 05_compare_expt3.py | tee 05_compare_expt3.out.txt
+  python3 -I 05_compare_expt3.py | tee 05_compare_expt3.out.txt
 """
 import numpy as np, pandas as pd
 

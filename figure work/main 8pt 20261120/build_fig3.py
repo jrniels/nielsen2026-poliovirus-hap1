@@ -4,7 +4,7 @@ values as the placed page): B log2 fold change vs mock per gene, C peak fold cha
 expressing FOS and JUN, E and F scaled densities (letters D and E swapped 11-20 r3, author; workbook sheets keep D/F). A is cut from the placed page and inserted at 100%,
 unchanged: its smallest labels are 4.1 pt and need enlarging in BioRender (told to author). Log axes read in plain numbers;
 log2 without a subscript.
-VALUES current/Figure 03/data curated for craig/Figure 3 data.xlsx. CHECKS B's fold changes = (AUC per 1,000 cells + 1) / (mock + 1), the pseudocount panel A states;
+VALUES figures/Figure 03/Figure 3 data.xlsx. CHECKS B's fold changes = (AUC per 1,000 cells + 1) / (mock + 1), the pseudocount panel A states;
         C's coordinates = log2 of the sheet's mean, minimum and maximum; E's bars = pooled cells; D/F from the density table.
 OUT Figure 3.{pdf,svg,png}; the vector lacks A (inserted into the PDF afterwards).
 """
@@ -16,8 +16,8 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 from supp8 import ms, page, banner, letter, save, insert_panel, it, plt
 HERE = os.path.dirname(os.path.abspath(__file__))
-PLACED = os.path.join(HERE, "sources", "Figure 3 (placed until 20261120).pdf"); assert os.path.exists(PLACED)
-WB = pd.ExcelFile(ms("current", "Figure 03", "data curated for craig", "Figure 3 data.xlsx"))
+PLACED = ms("sources", "Figure 3 (placed until 20261120).pdf"); assert os.path.exists(PLACED)
+WB = pd.ExcelFile(ms("figures", "Figure 03", "Figure 3 data.xlsx"))
 COND = ["Mock", "30 min", "60 min", "90 min", "60 + 30 min", "60 + 60 min"]
 CCOL = dict(zip(COND, ["#FCFDBF", "#FE9F6D", "#DE4968", "#8C2981", "#3B0F70", "#000004"]))
 LW = dict(zip(COND, [1.0, 1.0, 1.1, 1.2, 1.5, 1.9]))

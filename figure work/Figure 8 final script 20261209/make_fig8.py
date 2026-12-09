@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 8 as placed (current/Figure 08, 12-08).
+"""Figure 8 as placed (figures/Figure 08, 12-08).
 
 Base: base/Figure 8 (build_fig7 output, 12-03).pdf. That build's own script (main 8pt 20261120/build_fig7.py) no longer
 reproduces it on this Mac (function column 1 pt off, one label wraps differently), so the base is kept as a file.
@@ -10,9 +10,9 @@ Run: python3 make_fig8.py Writes: Figure 8.pdf beside this script.
 """
 import os, pymupdf
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "base", "Figure 8 (build_fig7 output, 12-03).pdf")
+SRC = os.path.join((os.environ.get("NIELSEN_DATA") or os.path.join(os.path.dirname(os.path.dirname(HERE)), "data")), "sources", "Figure 8 (build_fig7 output, 12-03).pdf")
 OUT = os.path.join(HERE, "Figure 8.pdf")
-FONTS = {"Arial-BoldMT": "/System/Library/Fonts/Supplemental/Arial Bold.ttf"}
+FONTS = {"Arial-BoldMT": os.environ.get("NIELSEN_FONT_BOLD", "/System/Library/Fonts/Supplemental/Arial Bold.ttf")}
 OLD = "Routes from immediate early proteins to lipid metabolism"
 NEW = "Routes from immediate-early proteins to lipid metabolism"
 

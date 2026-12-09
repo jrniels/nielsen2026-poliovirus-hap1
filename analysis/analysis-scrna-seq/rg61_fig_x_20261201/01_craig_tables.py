@@ -7,7 +7,7 @@ Table X: pdftotext -layout; the three interval columns are fixed character range
 import csv, re, subprocess, zipfile
 import xml.etree.ElementTree as ET
 
-C = "./from Craig and Mohamad/Table_X_and_Fig_X 20261201/"
+C = "./raw/coauthor-files/Table_X_and_Fig_X 20261201/"
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 # ---- Table SX

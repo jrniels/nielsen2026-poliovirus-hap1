@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Figure 5 at 8 pt (author 11-20 15:35: every figure to 8 pt before tonight's cut). 2026-11-20.
-Same content and values as the placed page (figure work/fig5 panels/fig5_panels.py, which this copies for the data; that
+Same content and values as the placed page (inputs/fig5 panels/fig5_panels.py, which this copies for the data; that
 script reproduces the placed PDFs word for word, run first as the positive control). Changes: every text >= 8 pt; page
 7.0 in wide (was 7.38 after a tight crop); box and header subtitles wrapped to two lines; C's x labels angled; log2 without
 a subscript. Two versions as before: 'official' and 'auc' (the AUC variant, not official).

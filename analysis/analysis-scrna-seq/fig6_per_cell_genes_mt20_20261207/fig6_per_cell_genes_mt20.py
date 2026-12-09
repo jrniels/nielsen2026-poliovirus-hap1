@@ -19,6 +19,6 @@ OUT = ["experiment", "collection", "sample", "replicate", "barcode", "host_umis"
        "genes_detected_v2", "fraction_v2", "score_v2"]
 D[OUT + P].to_csv(OUTF, index=False, float_format="%.6g")
 A = pd.read_csv(OUTF); Z = pd.read_csv(SC + "rg73_fig_x_full_depth_20261202_mt20/mt20_pool20/rg73_per_cell_fig_x_full_depth_v2.csv.gz")
-assert A[OUT].equals(Z), "differs from Chat Z's mt20_pool20 per-cell table"
-print("check: %d cells; all %d of Chat Z's columns equal mt20_pool20's exactly; wrote %d gene columns" % (len(A), len(OUT), len(P)))
+assert A[OUT].equals(Z), "differs from the earlier run's mt20_pool20 per-cell table"
+print("check: %d cells; all %d of the earlier run's columns equal mt20_pool20's exactly; wrote %d gene columns" % (len(A), len(OUT), len(P)))
 print(A.collection.value_counts().reindex(ns["ORDER"]).to_dict())

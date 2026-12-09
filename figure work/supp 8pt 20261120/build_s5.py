@@ -7,8 +7,8 @@
   D, E median 90-min response by preparation, all 40 genes (D) and without FOS, EGR1, JUN (E), Fig 10 A's numbers in
         their own column (old S4 C, D; author: numbers stacked, not text-aligned)
 Old S6 B-E and F-ii are cut. Values and checks are the two old builds', unchanged.
-VALUES current/Figure S5/data curated for craig/Figure S5 data.xlsx (old S6's workbook); figure work/bulk RNA-seq QC/data;
-        current/Figure 10 (plotted data, full expression matrix) and figure work/fig10-rebuild-data.json for D, E.
+VALUES figures/Figure S5/Figure S5 data.xlsx (old S6's workbook); inputs/bulk RNA-seq QC/data;
+        figures/Figure 10 (plotted data, full expression matrix) and inputs/fig10-rebuild-data.json for D, E.
 OUT Figure S5.{pdf,svg,png} beside this script.
 """
 import os
@@ -17,8 +17,8 @@ from matplotlib.lines import Line2D
 from supp8 import ms, ms_either, page, banner, letter, save, HERE, plt, it
 import json
 
-WB = pd.ExcelFile(ms_either("current", "Figure S6", "data curated for craig", names=("Figure S6 data.xlsx", "Figure S5 data.xlsx")))   # # old S6's workbook
-QC = ("figure work", "bulk RNA-seq QC", "data")
+WB = pd.ExcelFile(ms_either("figures", "Figure S6", names=("Figure S6 data.xlsx", "Figure S5 data.xlsx")))   # # old S6's workbook
+QC = ("inputs", "bulk RNA-seq QC", "data")
 V = pd.read_csv(ms(*QC, "supp_bulk_qc_values.csv")).set_index("library")
 FV = pd.read_csv(ms(*QC, "s5_F_values_20261028.csv")).set_index("library")
 AB = WB.parse("A, B plotted").set_index("library"); AB.columns = ["run", "geno", "tr", "PC1", "PC2"]
@@ -79,8 +79,8 @@ def pca(ax, X, key, pal, s=16):
             ax.scatter(d.PC1, d.PC2, s=s, marker=mk, facecolors=col if g == "WT" else "white", edgecolors=col, linewidths=1.0)
 
 # ---- D, E values (old S4 C, D; build_s7.py in s7 bulk 20261119, unchanged)
-CUR10 = ("current", "Figure 11", "data curated for craig")      #: Fig 10 -> 11
-D10 = json.load(open(ms("figure work", "fig10-rebuild-data.json"))); P10 = D10["panels"]["nhlbi"]; GENES10 = P10["genes"]
+CUR10 = ("figures", "Figure 11")      #: Fig 10 -> 11
+D10 = json.load(open(ms("inputs", "fig10-rebuild-data.json"))); P10 = D10["panels"]["nhlbi"]; GENES10 = P10["genes"]
 COLS10 = D10["cols"]; OMIT = P10["omitted"]
 for col in COLS10: col["prep"] = {1: 2, 2: 1}.get(col["prep"], col["prep"])   # Fig 10 A swapped 1 and 2 (11-30)
 cm = pd.read_excel(ms_either(*CUR10, "full expression matrix", names=("Figure 11 - full expression matrix, raw and corrected.xlsx", "Figure 10 - full expression matrix, raw and corrected.xlsx")),

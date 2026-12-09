@@ -8,7 +8,7 @@
 Check: build on the 10% run's fits_142.csv and time_model_t90.csv reproduces both 10% files.
 Then 20% against 10%: BH < 0.05 counts per effect, and coefficient agreement on the genes both lists share.
 
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I 05_final_values_mt20.py | tee 05_final_values_mt20.out.txt
+  python3 -I 05_final_values_mt20.py | tee 05_final_values_mt20.out.txt
 """
 import hashlib, os, numpy as np, pandas as pd
 from statsmodels.stats.multitest import multipletests

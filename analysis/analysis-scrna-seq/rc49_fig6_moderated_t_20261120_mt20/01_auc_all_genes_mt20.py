@@ -5,7 +5,7 @@
 ../rc49_fig6_moderated_t_20261120/auc_per1000_all_genes_expt{3,1}.csv
   mt20/ expt3_mt20.h5ad (< 20% mt, < 70,000 UMIs, >= 500 genes, all 12 samples); expt 1 _mt20 hydantoin tables
 Then 's 02_limma.R, copied unchanged, is run inside each folder (it reads and writes in its working directory).
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I 01_auc_all_genes_mt20.py | tee 01_auc_all_genes_mt20.out.txt
+  python3 -I 01_auc_all_genes_mt20.py | tee 01_auc_all_genes_mt20.out.txt
 """
 import hashlib, os, numpy as np, pandas as pd, anndata as ad, scipy.sparse as sp
 

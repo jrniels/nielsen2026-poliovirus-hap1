@@ -9,13 +9,13 @@ log1p, all 36,602 features) agrees to float32 precision; (3) 's 17,718 cells.
 Writes expt3_mt20.h5ad (X = lognorm; layers counts, lognorm; same var as expt3.h5ad), expt3_cells_mt20.csv,
 qc_counts_mt20.csv. Read only on every input.
 
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I 01_expt3_mt20_cells.py | tee 01_expt3_mt20_cells.out.txt
+  python3 -I 01_expt3_mt20_cells.py | tee 01_expt3_mt20_cells.out.txt
 """
 import hashlib, os, numpy as np, pandas as pd, scipy.sparse as sp, anndata as ad, scanpy as sc
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MS = "./"
-SRC = "~/Desktop/cameron lab/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/"
+SRC = "raw/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/"
 TEN = os.path.join(HERE, "../qc_floor_option3_20261012/")
 S = ["30_0_A", "30_0_B", "60_0_A", "60_0_B", "60_30_GuHCl_A", "60_30_GuHCl_B", "60_30_medium_A", "60_30_medium_B",
      "60_60_medium_A", "60_60_medium_B", "mock_A", "mock_B"]

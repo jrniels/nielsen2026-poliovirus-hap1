@@ -6,7 +6,7 @@ expt3_mt20.h5ad (< 20% mt, < 70,000 UMIs, >= 500 genes). Expt 1: the 10-26 _mt20
 Checks: per1000 and the row builders, run on the 10% expt 3 cells, reproduce 's expt 3 rows (to its 4-dp rounding);
 the expt 1 rows at 20% reproduce 's own "mtRNA <= 20%" rows; Fig 3's FOS reproduces at 20%
 (../qc_floor_option3_20261012_mt20/auc_rule_genes_floor500_mt20.csv). Writes rc47_fig6_auc_per1000_mt20.csv.
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I rc47_fig6_auc_mt20.py | tee rc47_fig6_auc_mt20.out.txt
+  python3 -I rc47_fig6_auc_mt20.py | tee rc47_fig6_auc_mt20.out.txt
 """
 import gzip, hashlib, os, numpy as np, pandas as pd, anndata as ad
 from scipy.integrate import trapezoid
@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MS = "./"
 SC = "./analysis/analysis-scrna-seq/"
 E1 = SC + "expt1_per_cell_tables_20261025/expt1_full_normalized_%s%s.csv.gz"
-PSV = MS + "figure work/fig6-8 remake/inputs/per_sample_values.csv"
+PSV = "data/inputs/fig6-8 remake/inputs/per_sample_values.csv"
 RC47 = SC + "rc47_fig6_auc_20261120/rc47_fig6_auc_per1000.csv"
 MD5 = {MS + "expt3.h5ad": "605787bc44a23b830239043d9f8b4598", PSV: "4c9b5304fb8b7a4c60ec57b79832b403",
        RC47: "5d796ae6fbd5e2c442a7be33f67f4805",

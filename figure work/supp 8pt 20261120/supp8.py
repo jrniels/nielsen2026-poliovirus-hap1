@@ -1,25 +1,21 @@
 """Shared style and gates for the supplements rebuilt at 8 pt.
  2026-11-20. Same type scale as Figs 9, 10 and S4: ticks and notes 8, axis labels 8.5, panel titles 9,
 banner 10 bold, panel letters 12 bold. Pages are 7.0 in wide (print size).
-Paths: MS is `manuscript/manuscript 2026`, found from this file; DISS is the `dissertation` folder beside `cameron lab`.
-Set SUPP8_MS / SUPP8_DISS to read the same relative paths from another root (used for builds off the device)."""
+Inputs are read from DATA: the NIELSEN_DATA folder, default `data/` (run builds from the repository root)."""
 import os, re, subprocess
 import numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MS = os.environ.get("SUPP8_MS") or os.path.dirname(os.path.dirname(HERE))
-DISS = os.environ.get("SUPP8_DISS") or os.path.join(os.path.dirname(os.path.dirname(MS)), "dissertation")
+DATA = (os.environ.get("NIELSEN_DATA") or os.path.join(os.path.dirname(os.path.dirname(HERE)), "data"))
 def ms(*p):
-    q = os.path.join(MS, *p); assert os.path.exists(q), q; return q
+    q = os.path.join(DATA, *p); assert os.path.exists(q), q; return q
 def ms_either(*p, names):
     """A curated workbook under its renumbered name or its old one: whichever
     exists. Neither or both stops the build."""
-    hits = [os.path.join(MS, *p, n) for n in names if os.path.exists(os.path.join(MS, *p, n))]
+    hits = [os.path.join(DATA, *p, n) for n in names if os.path.exists(os.path.join(DATA, *p, n))]
     assert len(hits) == 1, ("expected exactly one of", p, names, hits); return hits[0]
-def diss(*p):
-    q = os.path.join(DISS, *p); assert os.path.exists(q), q; return q
 
 W = 7.0
 HMAX = 9.0                      # ASM full-page box 7 x 9 in; author 11-20: every page <= 9 in

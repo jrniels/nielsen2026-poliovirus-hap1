@@ -13,8 +13,8 @@ import anndata as ad, numpy as np, pandas as pd
 from scipy.integrate import trapezoid
 
 MS = "./"
-S1 = MS + "figure work/AUC filter direction/data/"
-PCREF = "~/Desktop/cameron lab/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
+S1 = "data/inputs/AUC filter direction/data/"
+PCREF = "raw/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
 ORDER = ["mock", "30/0", "60/0", "60/30 guhcl", "60/30 medium", "60/60 medium"]
 NM = ORDER[1:]
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Figure 5 as placed (current/Figure 05, 12-08).
+"""Figure 5 as placed (figures/Figure 05, 12-08).
 
 Step 1, base: build_fig5_base.py (an unchanged copy of main 8pt 20261120/build_fig5.py) run in its AUC mode. Its inputs:
   fig5 auc refit/fig5_auc_classes.tsv
-  current/Tables/archive/superseded 20261128/Table S2 - temporally resolved genes.xlsx (the only Table S2 with an
+  figures/Tables/archive/superseded 20261128/Table S2 - temporally resolved genes.xlsx (the only Table S2 with an
   "AUC comparison" sheet; the current Table S2 has none)
   This build reproduces main 8pt 20261120/Figure 5.pdf pixel for pixel (before the 12-08 edit).
 Step 2, edit: the header "Immediate early" -> "Immediate-early" (set in Arial Bold 8 pt, centred on the old header; the
@@ -13,9 +13,9 @@ Run: python3 make_fig5.py Writes: Figure 5.pdf beside this script (base kept in 
 import os, shutil, subprocess, sys, pymupdf
 HERE = os.path.dirname(os.path.abspath(__file__))
 W = os.path.dirname(HERE)  # figure work
-TSV = os.path.join(W, "fig5 auc refit", "fig5_auc_classes.tsv")
-S2 = os.path.join(W, "..", "current", "Tables", "archive", "superseded 20261128", "Table S2 - temporally resolved genes (Craig).xlsx")
-FONT = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
+TSV = os.path.join((os.environ.get("NIELSEN_DATA") or os.path.join(os.path.dirname(os.path.dirname(HERE)), "data")), "inputs", "fig5 auc refit", "fig5_auc_classes.tsv")
+S2 = os.path.join((os.environ.get("NIELSEN_DATA") or os.path.join(os.path.dirname(os.path.dirname(HERE)), "data")), "tables", "Table S2 - temporally resolved genes.xlsx")
+FONT = os.environ.get("NIELSEN_FONT_BOLD", "/System/Library/Fonts/Supplemental/Arial Bold.ttf")
 OLD, NEW = "Immediate early", "Immediate-early"
 
 # step 1: base build

@@ -13,7 +13,7 @@ plt.rcParams.update({"font.family": FONT, "font.size": 8, "axes.spines.top": Fal
                      "pdf.fonttype": 42, "axes.edgecolor": "#555555", "xtick.color": "#555555", "ytick.color": "#555555"})
 INK, GREY, LIGHT, BLUE = "#52514e", "#b9b8b3", "#e1e0d9", "#2a78d6"
 MS = "./"
-PCREF = "~/Desktop/cameron lab/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
+PCREF = "raw/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
 CH = "../pv_correlation_all_pc_20261023/gene_chromosome.tsv"
 G142 = "../qc_floor_option3_20261012/auc_rule_genes_floor500.csv"
 COND = {"mock": ["mock_a", "mock_b"], "60 min": ["60_0_a", "60_0_b"], "60+60 min": ["60_60_medium_a", "60_60_medium_b"]}

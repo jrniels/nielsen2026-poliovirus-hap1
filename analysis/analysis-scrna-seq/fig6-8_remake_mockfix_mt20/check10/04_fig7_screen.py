@@ -38,8 +38,8 @@ def hits(g, col, C):
     return out
 old = {g: hits(g, "q_old", OLDC) for g in pool}; new = {g: hits(g, "q_new", NEWC) for g in pool}
 oldq = [g for g in pool if old[g]]
-print("superset size", len(pool), "| old rule returns", len(oldq), "| equals Craig's 24:", set(oldq) == set(ORIG))
-print("  old extras (not among Craig's 24; FABP7 = all-zero Expt 3, sparse display suppressed):", sorted(set(oldq) - set(ORIG)), "| originals missed:", sorted(set(ORIG) - set(oldq)))
+print("superset size", len(pool), "| old rule returns", len(oldq), "| equals co-author's 24:", set(oldq) == set(ORIG))
+print("  old extras (not among co-author's 24; FABP7 = all-zero Expt 3, sparse display suppressed):", sorted(set(oldq) - set(ORIG)), "| originals missed:", sorted(set(ORIG) - set(oldq)))
 newq = [g for g in pool if new[g]]
 print("new rule returns", len(newq))
 print("  originals lost:", [g for g in ORIG if g not in newq], "== the 9:", sorted(g for g in ORIG if g not in newq) == sorted(DROP))

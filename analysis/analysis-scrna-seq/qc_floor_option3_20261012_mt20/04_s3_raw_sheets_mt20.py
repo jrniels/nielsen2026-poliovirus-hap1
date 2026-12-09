@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """: Fig S3's two raw sheets at < 20% mtRNA. 2026-12-06.
-`current/Figure S3/data curated for craig/Figure S3 data.xlsx` computes every plotted value by formula from two raw sheets:
+`data/figures/Figure S3/Figure S3 data.xlsx` computes every plotted value by formula from two raw sheets:
 'raw - cells per sample' (cells analysed per sample) and 'raw - per-sample sums' (for each of the 18,902 protein-coding genes and
 each of the 12 samples: sum, minimum and maximum of ln(1 + UMIs / total UMIs x 10,000) over the sample's analysed cells).
 Pasting the 20% versions of these two sheets into a copy of the workbook recomputes the 'AUC, all genes', 'A plotted' and
@@ -9,13 +9,13 @@ re-selecting (see the README).
   check10/ expt3.h5ad, floor500 cells: must equal the workbook's two raw sheets (counts exactly; sums to float32 precision)
   mt20/ expt3_mt20.h5ad (17,718 cells). Check: the workbook's own set formula, applied to these sums, gives the 20% rule's
             gene list (auc_rule_genes_floor500_mt20.csv) gene for gene and direction for direction; at 10% it gives the 10% list
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I 04_s3_raw_sheets_mt20.py | tee 04_s3_raw_sheets_mt20.out.txt
+  python3 -I 04_s3_raw_sheets_mt20.py | tee 04_s3_raw_sheets_mt20.out.txt
 """
 import hashlib, os, numpy as np, pandas as pd, anndata as ad, openpyxl
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MS = "./"
-WB = MS + "current/Figure S3/data curated for craig/Figure S3 data.xlsx"
+WB = "data/figures/Figure S3/Figure S3 data.xlsx"
 Q10 = os.path.join(HERE, "..", "qc_floor_option3_20261012") + "/"
 MD5 = {WB: "96d9ee7b67df4a9dc6e8980c22fdda5e", MS + "expt3.h5ad": "605787bc44a23b830239043d9f8b4598",
        Q10 + "expt3_cells_floor500.csv": "2681807742a898b1408ce301639745d6", Q10 + "auc_rule_genes_floor500.csv": "0565f040c4046edc718d8d694a986a16",

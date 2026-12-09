@@ -25,11 +25,11 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MS = "~/Desktop/cameron lab/manuscript 2026"
+MS = "raw/manuscript 2026"
 H5 = os.path.join(MS, "expt3.h5ad")
-S1 = os.path.join(MS, "figure work", "AUC filter direction", "data",
+S1 = os.path.join("data", "inputs", "AUC filter direction", "data",
                   "supp_auc_direction_genes.csv")
-PCREF = "~/Desktop/cameron lab/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
+PCREF = "raw/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
 ORDER = ["mock", "30/0", "60/0", "60/30 guhcl", "60/30 medium", "60/60 medium"]
 NAME = dict(zip(ORDER, ["Mock", "30 min", "60 min", "90 min", "60 + 30 min", "60 + 60 min"]))
 NM = ORDER[1:]

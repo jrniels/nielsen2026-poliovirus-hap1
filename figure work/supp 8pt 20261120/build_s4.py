@@ -12,8 +12,8 @@ Figure S5 (was S4 until the 11-20 renumbering, G-232) at 8 pt, with the new numb
   B serum-free production time course, WT and PVR KO HAP1 at 4 and 8 million cells
   C LDH in the supernatants, beside the stocks and the kit's positive control
   D PV reads per million in every sequenced library
-VALUES current/Figure S5/data curated for craig/Figure S5 data.xlsx ('A, B plotted' wells, floors and means; 'raw - LDH wells';
-        'C plotted'; 'D plotted'), checked against figure work/supernatant viral RNA/data/supp_svr_*.csv.
+VALUES figures/Figure S5/Figure S5 data.xlsx ('A, B plotted' wells, floors and means; 'raw - LDH wells';
+        'C plotted'; 'D plotted'), checked against inputs/supernatant viral RNA/data/supp_svr_*.csv.
 OUT Figure S5.{pdf,svg,png} beside this script.
 """
 import os
@@ -21,8 +21,8 @@ import numpy as np, pandas as pd
 from matplotlib.lines import Line2D
 from supp8 import ms, ms_either, page, banner, letter, save, pow10_yaxis, HERE, plt
 
-WB = pd.ExcelFile(ms_either("current", "Figure S5", "data curated for craig", names=("Figure S5 data.xlsx", "Figure S4 data.xlsx")))   #
-SV = ("figure work", "supernatant viral RNA", "data")
+WB = pd.ExcelFile(ms_either("figures", "Figure S5", names=("Figure S5 data.xlsx", "Figure S4 data.xlsx")))   #
+SV = ("inputs", "supernatant viral RNA", "data")
 ab = WB.parse("A, B plotted", header=None)
 i_curve = ab.index[ab[0].astype(str).eq("plate") & ab[1].astype(str).eq("slope")][0]
 FLOOR = {str(int(ab.iloc[i, 0])): float(ab.iloc[i, 4]) for i in (i_curve + 1, i_curve + 2)}

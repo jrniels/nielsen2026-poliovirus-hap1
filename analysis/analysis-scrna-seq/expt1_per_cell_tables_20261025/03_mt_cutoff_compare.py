@@ -2,7 +2,7 @@
 median viral RNA (PV_genome per 10,000) among the kept cells at each cutoff. Same files and filter as 01. Output: 03_mt_cutoff_compare.out.txt,
 mt_cutoff_comparison.csv."""
 import os, numpy as np, pandas as pd, scanpy as sc, scipy.sparse as sp
-E1 = "~/Desktop/cameron lab/scRNA-seq/seurat markdown & analysis/h5 files to share/expt1 h5 files/"
+E1 = "raw/scRNA-seq/seurat markdown & analysis/h5 files to share/expt1 h5 files/"
 COND = {"PV-UnaG_MOI1_GuHCl": "PV-UnaG_hiMOI_GuHCl_", "PV-UnaG_MOI1_hydantoin": "PV-UnaG_hiMOI_Hyd_", "PV-WT_MOI1_GuHCl": "PV-WT_hiMOI_GuHCl_",
         "PV-WT_MOI1_hydantoin": "PV-WT_hiMOI_Hyd_", "mock_GuHCl": "mock_guhcl_", "mock_hydantoin": "mock_hyd_"}
 rows = []

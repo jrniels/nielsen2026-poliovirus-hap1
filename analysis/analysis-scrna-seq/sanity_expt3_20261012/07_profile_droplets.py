@@ -2,7 +2,7 @@
 """What the 19 share-rule (PV >= 10% of UMIs) cells look like next to every other infected cell: total UMIs, genes detected,
 mitochondrial %, PV share, sample; whether they passed expt3.h5ad's QC; and how far out they sit on the regressor."""
 import numpy as np, pandas as pd, scanpy as sc, anndata as ad
-SRC = "~/Desktop/cameron lab/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/"
+SRC = "raw/scRNA-seq/txg-macos-v1.3.1/per_sample_outs/"
 rows = []
 for s in ["30_0_A", "30_0_B", "60_0_A", "60_0_B", "60_30_GuHCl_A", "60_30_GuHCl_B", "60_30_medium_A", "60_30_medium_B",
           "60_60_medium_A", "60_60_medium_B"]:

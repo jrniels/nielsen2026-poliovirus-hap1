@@ -10,7 +10,7 @@ AUC as supp 01 / auc_rule.py: each gene's cells sorted, trapezoid, unit spacing.
 import numpy as np, pandas as pd, anndata as ad
 from scipy.integrate import trapezoid
 MS = "./"
-PCREF = "~/Desktop/cameron lab/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
+PCREF = "raw/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
 SHOW = ["mock", "30/0", "60/0", "60/30 guhcl"]; INF = SHOW[1:]
 a = ad.read_h5ad(MS + "expt3.h5ad")
 F = pd.read_csv("../qc_floor_option3_20261012/expt3_cells_floor500.csv"); assert (F.obs_name.values == a.obs_names.values).all()
@@ -28,11 +28,11 @@ def rule(mask):
     up, dn = set(A.index[fl & (LN >= 1).any(axis=1)]), set(A.index[fl & (LN <= -1).any(axis=1)])
     return {"up": up, "down": dn, "both": up & dn, "LN": LN, "A": A, "N": N}
 ALL, NOD = rule(floor), rule(floor & ~dbl)
-C = pd.read_csv(MS + "figure work/earliest responding genes/data/fig2_routes_gene_lists_20261021.csv")
+C = pd.read_csv("data/inputs/earliest responding genes/data/fig2_routes_gene_lists_20261021.csv")
 c59 = set(C.gene[C.in_reselect])
 for lab, Rr in (("floored cells", ALL), ("without the 172", NOD)):
     print("%-16s cells/condition %s | induced %d | reduced %d | both %s" % (lab, Rr["N"], len(Rr["up"]), len(Rr["down"]), sorted(Rr["both"]) or "none"))
-print("baseline induced == Chat C's RESELECT 59: %s" % (ALL["up"] == c59))
+print("baseline induced == the earlier run's RESELECT 59: %s" % (ALL["up"] == c59))
 for k, nm in (("up", "induced"), ("down", "reduced")):
     j, l = sorted(NOD[k] - ALL[k]), sorted(ALL[k] - NOD[k])
     print("%s %d -> %d | joins: %s | leaves: %s" % (nm, len(ALL[k]), len(NOD[k]), ", ".join(j) or "none", ", ".join(l) or "none"))

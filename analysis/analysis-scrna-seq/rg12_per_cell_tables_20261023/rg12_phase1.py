@@ -12,7 +12,7 @@ workbook's own values against Table S1 (six-condition version).
 import numpy as np, pandas as pd, anndata as ad
 from scipy.integrate import trapezoid
 MS = "./"
-S1 = MS + "figure work/AUC values table/Table S1 - Fig 2 values (plus, jrn142 six conditions) 20261021_r2.xlsx"
+S1 = "data/inputs/AUC values table/Table S1 - Fig 2 values (plus, jrn142 six conditions) 20261021_r2.xlsx"
 SHEETS = [("mock", "mock"), ("30 min", "30/0"), ("60 min", "60/0"), ("90 min", "60/30 guhcl"), ("60+30 min", "60/30 medium"), ("60+60 min", "60/60 medium")]
 S1NAME = {"mock": "Mock", "30 min": "30 min", "60 min": "60 min", "90 min": "90 min", "60+30 min": "60 + 30 min", "60+60 min": "60 + 60 min"}
 a = ad.read_h5ad(MS + "expt3.h5ad")
@@ -30,7 +30,7 @@ README = pd.DataFrame({"item": ["what", "genes", "cells", "columns", "source", "
               "the 142 genes selected by the AUC rule on the >= 500-genes floor (141 induced + TTLL9, both directions)",
               "the 17,476 analysed cells (passing QC and >= 500 genes detected); mock 2,932 · 30 min 2,727 · 60 min 2,909 · 90 min 2,790 · 60+30 min 2,633 · 60+60 min 3,485",
               "<sample_id> <barcode>; sample ids give condition and replicate (A/B)",
-              "expt3.h5ad (layers 'counts' and 'lognorm'); Chat Z, rg12_phase1.py", "2026-10-23"]})
+              "expt3.h5ad (layers 'counts' and 'lognorm'); the earlier run, rg12_phase1.py", "2026-10-23"]})
 for layer, out, fmt in (("counts", "expt3_142genes_per_cell_raw_counts.xlsx", None), ("lognorm", "expt3_142genes_per_cell_normalized.xlsx", 6)):
     with pd.ExcelWriter(out, engine="xlsxwriter") as W:
         r = README.copy(); r.loc[len(r)] = ["values", "raw UMI counts (integers)" if layer == "counts" else "log1p of counts normalised to 10,000 per cell: the values the AUC is computed on"]

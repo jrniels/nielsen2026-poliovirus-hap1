@@ -11,7 +11,7 @@ Checks: rho and partial rho recomputed here must equal 's rg61_rho_vs_pv.csv (wr
 Adds, for reading the annotation: n, two-sided p for rho and for partial rho (t approximation; ties make it approximate), and the
 same rho and partial rho within each replicate, since the pooled values mix replicates of different depth.
 
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I -W ignore 01_full_depth_rho.py | tee 01_full_depth_rho.out.txt
+  python3 -I -W ignore 01_full_depth_rho.py | tee 01_full_depth_rho.out.txt
 """
 import hashlib
 import numpy as np, pandas as pd

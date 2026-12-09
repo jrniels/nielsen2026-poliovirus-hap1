@@ -18,12 +18,12 @@ import re
 import numpy as np
 import pandas as pd
 
-MS = os.path.expanduser("~/Desktop/cameron lab/manuscript 2026")
-D = os.path.join(MS, "to Craig/20261027 shared folder/for Craig 20261027 (shared folder)",
+MS = "raw/manuscript 2026"
+D = os.path.join(MS, "to co-author/20261027 shared folder/for co-author 20261027 (shared folder)",
                  "bulk RNA-seq, Plasmidsaurus (raw counts, all 4 orders)", "combined - the manuscript's 80 samples")
-FIG = os.path.join(MS, "figure work/bulk RNA-seq/data/fig04_bulk_values.csv")
-R10 = os.path.expanduser("~/Desktop/dissertation/analysis-redteam/r35_z11_axis_scores.csv")
-META = os.path.expanduser("~/Desktop/claude-bulk-rna-seq/sample_metadata.csv")
+FIG = os.path.join(MS, "data/inputs/bulk RNA-seq/data/fig04_bulk_values.csv")
+R10 = "raw/dissertation/analysis-redteam/r35_z11_axis_scores.csv"
+META = "raw/claude-bulk-rna-seq/sample_metadata.csv"
 M = "final bulk rnaseq expt combined counts matrix"
 PANEL = ["FOS", "FOSB", "JUN", "JUNB", "EGR1", "EGR2", "EGR3", "IER2", "KLF2", "KLF6", "ATF3", "CCN1"]
 MINCOUNT = 20                                               # expressed = at least this many reads in all 80 libraries
@@ -165,7 +165,7 @@ for g in ("run 1", "run 2 untreated", "run 2 treated"):
 br = [s for v in G.values() for s in v]
 print("   the 20 aliquot libraries span %+.2f to %+.2f of that range" % (Wu[br].min(), Wu[br].max()))
 r10 = pd.read_csv(R10, index_col=0)["score"].reindex(S)
-print("   r with R10's axis score (Chat D, built from within-series blocks): %.3f" % np.corrcoef(W, r10)[0, 1])
+print("   r with R10's axis score (the earlier run, built from within-series blocks): %.3f" % np.corrcoef(W, r10)[0, 1])
 meta = pd.read_csv(META).set_index("sample_id")["W_1"].reindex(S)
 print("   r with the retired W_1: all 80 %.3f; within run 2 %.3f"
       % (np.corrcoef(W, meta)[0, 1], np.corrcoef(W[run == "QL68PM"], meta[run == "QL68PM"])[0, 1]))

@@ -6,13 +6,13 @@ The 6 h cells carry about a third of the 6 h mock's molecules (step 1), so the 6
 be averaged over draws without smoothing its distribution); the summaries below are means over 20 draws, with D at p1/p10 too.
 Mock and 60 (expt 3, depths within 1%) are left as placed.
 Checked first: the unthinned 6 h values reproduce the placed 'Fig 6A cells' sheet.
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I -W ignore 03_fig6a_matched.py | tee 03_fig6a_matched.out.txt
+  python3 -I -W ignore 03_fig6a_matched.py | tee 03_fig6a_matched.out.txt
 """
 import numpy as np, pandas as pd, scanpy as sc, scipy.sparse as sp, openpyxl
 
-E1 = "~/Desktop/cameron lab/scRNA-seq/seurat markdown & analysis/h5 files to share/expt1 h5 files/"
-WB = ("~/Library/CloudStorage/OneDrive2-UniversityofNorthCarolinaatChapelHill/Nielsen 2026 current figures/"
-      "Figure 06/data curated for craig/Figure 6-8 data - 6 h mock added.xlsx")
+E1 = "raw/scRNA-seq/seurat markdown & analysis/h5 files to share/expt1 h5 files/"
+WB = ("placed/"
+      "Figure 06/Figure 6-8 data - 6 h mock added.xlsx")
 G = ["FOS", "JUN", "EGR1", "IER2"]
 CELLS = {"mock_hyd_a": 993, "mock_hyd_c": 1451, "PV-UnaG_hiMOI_Hyd_A": 998, "PV-UnaG_hiMOI_Hyd_B": 1270, "PV-UnaG_hiMOI_Hyd_C": 1140}
 COND = lambda s: "6 h mock" if s.startswith("mock") else "6 h"

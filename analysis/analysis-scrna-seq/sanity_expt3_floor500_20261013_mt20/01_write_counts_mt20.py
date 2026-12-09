@@ -6,7 +6,7 @@ macOS Sanity build needs). Column labels keep each cell's index in the Cell Rang
 Checks: the same code with < 10% rewrites the 10% run's mock_b and 30_0_a tables byte for byte; each kept column's
 sum equals the cell's UMI total from the h5; 17,718 cells in all, matching../qc_floor_option3_20261012_mt20/.
 
-  ~/Library/jupyterlab-desktop/jlab_server/bin/python3 -I 01_write_counts_mt20.py | tee 01_write_counts_mt20.out.txt
+  python3 -I 01_write_counts_mt20.py | tee 01_write_counts_mt20.out.txt
 """
 import hashlib, io, os, pandas as pd
 

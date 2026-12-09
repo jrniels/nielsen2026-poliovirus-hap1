@@ -10,8 +10,8 @@ import gzip, numpy as np, pandas as pd, anndata as ad
 
 MS = "./"
 RG12 = "../rg12_per_cell_tables_20261023/"
-PCREF = "~/Desktop/cameron lab/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
-S1 = MS + "figure work/AUC values table/Table S1 - Fig 2 values (plus, jrn142 six conditions) 20261021_r2.xlsx"
+PCREF = "raw/fos 2025/paper figures/drafts/every cell x every protein coding gene.csv"
+S1 = "data/inputs/AUC values table/Table S1 - Fig 2 values (plus, jrn142 six conditions) 20261021_r2.xlsx"
 SHEETS = [("mock", "mock", "Mock"), ("30 min", "30/0", "30 min"), ("60 min", "60/0", "60 min"), ("90 min", "60/30 guhcl", "90 min"),
           ("60+30 min", "60/30 medium", "60 + 30 min"), ("60+60 min", "60/60 medium", "60 + 60 min")]
 a = ad.read_h5ad(MS + "expt3.h5ad")

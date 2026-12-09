@@ -4,7 +4,7 @@ the placed page). A: tree, fixed-effect coefficients and log10 BH-adjusted p for
 BH < 0.01; author 11-20 16:08, option 3) in row-order groups, one bracket each, since 142 names cannot be 8 pt. B: coefficient against p.
 C: log2 FC vs mock for FOS, EGR1, IER2. D: cluster means (SD) and cluster profiles (mean, 25th-75th percentile).
 One effect order throughout (PV-stock exposure, viral RNA/cell, time); the placed A put time first.
-VALUES current/Figure 04/data curated for craig/Figure 4 data.xlsx.
+VALUES figures/Figure 04/Figure 4 data.xlsx.
 CHECKS complete linkage on the three coefficients reproduces the sheet's row order and 4 clusters; BH recomputes from the
         raw p; log2 FC = log2((AUC + 1)/(mock + 1)); D's means, SDs and percentiles recompute from the per-gene values.
 OUT Figure 4.{pdf,svg,png}.
@@ -17,7 +17,7 @@ from matplotlib.lines import Line2D
 from scipy.cluster.hierarchy import linkage
 from supp8 import ms, page, banner, letter, save, it, plt
 HERE = os.path.dirname(os.path.abspath(__file__))
-WB = pd.ExcelFile(ms("current", "Figure 04", "data curated for craig", "Figure 4 data.xlsx"))
+WB = pd.ExcelFile(ms("figures", "Figure 04", "Figure 4 data.xlsx"))
 A = WB.parse("A, B plotted").set_index("gene")
 RAW = WB.parse("raw - model outputs").set_index("gene").reindex(A.index)
 CD = WB.parse("C, D plotted")

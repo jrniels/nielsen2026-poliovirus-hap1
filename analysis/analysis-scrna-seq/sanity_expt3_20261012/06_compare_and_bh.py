@@ -6,7 +6,7 @@ disk)? (b): BH per effect across the 143 on each plotted coefficient's own test.
 import numpy as np, pandas as pd
 from scipy.stats import spearmanr
 from statsmodels.stats.multitest import multipletests
-F3 = "./figure work/mixed effects/data/"
+F3 = "./data/inputs/mixed effects/data/"
 R = pd.read_csv("fits_143.csv").set_index("gene")
 C = pd.read_csv(F3 + "jrn142 heatmap - fixed effects.csv").set_index("gene")
 P = pd.read_csv(F3 + "jrn142 heatmap - pvalues.csv").set_index("gene")

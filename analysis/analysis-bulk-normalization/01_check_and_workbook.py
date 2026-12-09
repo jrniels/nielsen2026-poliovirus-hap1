@@ -1,7 +1,7 @@
 """: how the bulk RNA-seq figure's values come from the counts collaborator already has, checked, and a workbook that shows it.
 
 Figure 5 (bulk RNA-seq FOS and EGR1 time courses) and Figure S6 (expanded bulk) are drawn by
-figure work/bulk RNA-seq/data/fig04_options.py --set final, which plots log2(CPM + 1) from the provider's CPM matrix and
+data/inputs/bulk RNA-seq/data/fig04_options.py --set final, which plots log2(CPM + 1) from the provider's CPM matrix and
 asserts it equals data/fig04_bulk_values.csv (written by fig04_bulk.py). This script:
   1. checks that the counts and library sizes in the 27 Oct shared-folder package are the files the figure reads (md5);
   2. finds the CPM denominator: the provider's CPM = count / library_size_all_genes x 1e6 (not the kept-gene total);
@@ -21,12 +21,12 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MS = os.path.expanduser("~/Desktop/cameron lab/manuscript 2026")
-PROV = os.path.join(MS, "to Craig/20261027 shared folder/for Craig 20261027 (shared folder)",
+MS = "raw/manuscript 2026"
+PROV = os.path.join(MS, "to co-author/20261027 shared folder/for co-author 20261027 (shared folder)",
                     "bulk RNA-seq, Plasmidsaurus (raw counts, all 4 orders)")
 CRAIG = os.path.join(PROV, "combined - the manuscript's 80 samples")
-PKG = os.path.expanduser("~/Desktop/claude-bulk-rna-seq/BARC_review_package_2/data")
-FIG = os.path.join(MS, "figure work/bulk RNA-seq/data")
+PKG = "raw/review-package/data"
+FIG = os.path.join(MS, "data/inputs/bulk RNA-seq/data")
 M = "final bulk rnaseq expt combined counts matrix"
 PANEL = ["FOS", "FOSB", "JUN", "JUNB", "EGR1", "EGR2", "EGR3", "IER2", "KLF2", "KLF6", "ATF3", "CCN1"]
 OUT = "Figure 5 bulk values from counts.xlsx"
@@ -189,7 +189,7 @@ readme = [
     "    run elsewhere unchanged; fig04_options.py --set final draws Figures 5 and S6).",
 ]
 
-with open(os.path.join(HERE, "README for Craig.txt"), "w") as fh:
+with open(os.path.join(HERE, "README for co-author.txt"), "w") as fh:
     fh.write("\n".join(readme) + "\n")
 wb = xlsxwriter.Workbook(os.path.join(HERE, OUT))
 B = wb.add_format({"bold": True, "text_wrap": True, "valign": "top"})

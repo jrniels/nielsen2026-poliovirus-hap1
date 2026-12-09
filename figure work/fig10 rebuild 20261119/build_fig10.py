@@ -7,7 +7,7 @@ replicon / infectious virus;,), never the library IDs' internal names.
 r3: no leading zeros; A's two tables built alike (bold group title, then column names); the PCA's
 outlines are smoothed ovals that bend round 11 WT (blob; r4, author 22:06: "points should not be enclosed in two...
 i prefer the bean option"); every point inside its own outline and outside the other's (checked). No ellipse round the
-supernatant points can leave 11 WT out (radius 1.01 on the smallest one); --ellipses still draws that version; the old C-D now live in S7 (figure work/s7 bulk 20261119/build_s7.py).
+supernatant points can leave 11 WT out (radius 1.01 on the smallest one); --ellipses still draws that version; the old C-D now live in S7 (inputs/s7 bulk 20261119/build_s7.py).
 /: new preparation names (A, C's key), numbers bold beside names, a vertical bar left of
 the recipient columns; B's and C's standalone numbers stay regular.
 r2: groups renamed -- "stock treatment" (01, 11) and "PV + serum (ref.)" (02); preparation numbers between
@@ -25,9 +25,9 @@ right, everything enlarged rather than new content added.
      collaborator's 11-19 version is not clustered: its rows are alphabetical (build_ieg_figures.py: genes=sorted(R.index))
      and its columns in preparation order.
   C PCA of the same 40 x 18 matrix: lysates as points, genes centred, not scaled (one unit, log2)
-Values: current/Figure 10/data curated for craig/full expression matrix/..., sheet 'corrected log2(CPM+1)'. Response =
+Values: figures/Figure 10/full expression matrix/..., sheet 'corrected log2(CPM+1)'. Response =
 mean of a lysate's sequencing copies minus the mean of the two untreated libraries of the same recipient genotype.
-Check, before drawing: every response equals figure work/fig10-rebuild-data.json (the 11-10 Figure 10's values) to
+Check, before drawing: every response equals inputs/fig10-rebuild-data.json (the 11-10 Figure 10's values) to
 1e-9. Gates after drawing: every vector font size >= 8 pt; no internal construct name in the vector; no ink at the page edge;
 the two traced PCA boundaries do not overlap.
 Writes Figure 10 rebuild.{pdf,svg,png} and Figure 10 rebuild - values.csv (B's matrix in drawn order, the PCA scores
@@ -46,13 +46,13 @@ from scipy.spatial import ConvexHull
 from adjustText import adjust_text
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MS = os.path.dirname(os.path.dirname(HERE))
-_MD = os.path.join(MS, "current", "Figure 11", "data curated for craig", "full expression matrix")   #: renumbered name or the old one
+MS = (os.environ.get("NIELSEN_DATA") or os.path.join(os.path.dirname(os.path.dirname(HERE)), "data"))
+_MD = os.path.join(MS, "figures", "Figure 11", "full expression matrix")   #: renumbered name or the old one
 _MH = [os.path.join(_MD, n) for n in ("Figure 11 - full expression matrix, raw and corrected.xlsx",
                                       "Figure 10 - full expression matrix, raw and corrected.xlsx") if os.path.exists(os.path.join(_MD, n))]
 assert len(_MH) == 1, _MH
 MAT = _MH[0]
-JS = os.path.join(MS, "figure work", "fig10-rebuild-data.json")
+JS = os.path.join(MS, "inputs", "fig10-rebuild-data.json")
 plt.rcParams.update({
     "font.family": "Arial", "font.size": 8, "axes.labelsize": 8.5, "xtick.labelsize": 8, "ytick.labelsize": 8,
     "legend.fontsize": 8, "axes.linewidth": 0.7, "xtick.major.width": 0.7, "ytick.major.width": 0.7,

@@ -2,7 +2,7 @@
 """ step 1: how closely do Fig 3's drawn values (jrn142 tables; run not on disk) match collaborator's 04-30 run?"""
 import numpy as np, pandas as pd
 from scipy.stats import spearmanr
-F3 = "./figure work/mixed effects/data/"
+F3 = "./data/inputs/mixed effects/data/"
 B = pd.read_csv("./pv_single_cell-main/analysis/"
                 "processed_chunks_genes_complete_data_expt3_2025-04-30.csv").set_index("gene")
 C = pd.read_csv(F3 + "jrn142 heatmap - fixed effects.csv").set_index("gene")
