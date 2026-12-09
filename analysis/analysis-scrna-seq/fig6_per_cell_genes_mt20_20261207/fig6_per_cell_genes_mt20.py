@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Fig 6 A at < 20% mtRNA needs per-cell UMIs for each panel gene; 's mt20 per-cell tables carry only the
-summary columns. This runs 's per_cell from fig_x_full_depth_20261202_mt20/01_per_cell_and_rho_mt20.py,
+"""Fig 6 A at < 20% mtRNA needs per-cell UMIs for each panel gene; the co-author's mt20 per-cell tables carry only the
+summary columns. This runs the co-author's per_cell from fig_x_full_depth_20261202_mt20/01_per_cell_and_rho_mt20.py,
 unchanged (its text is executed), on the 20% gene pool's v2 panel (64 genes, as 02_pool20_mt20.py), and writes the same table
 plus one column of raw UMIs per panel gene. 2026-12-07.
 Check: every column wrote (cells, host and PV UMIs, PV share, genes detected, fraction, score) equals
@@ -11,7 +11,7 @@ SC, H5, OUTF = sys.argv[1].rstrip("/") + "/", sys.argv[2], sys.argv[3]
 src = open(SC + "fig_x_full_depth_20261202_mt20/01_per_cell_and_rho_mt20.py").read()
 a, b = src.index("ORDER = ["), src.index("\ndef pspear")
 ns = {"np": np, "pd": pd, "ad": ad, "sp": sp, "SC": SC}
-exec(compile(src[a:b], "per_cell", "exec"), ns)              # ORDER, S3, REF, per_cell: 's text, unchanged
+exec(compile(src[a:b], "per_cell", "exec"), ns)              # ORDER, S3, REF, per_cell: the co-author's text, unchanged
 v = pd.read_csv(SC + "fig_x_20261201_mt20/mt20/membership_v2_all_auc_pool20.csv", index_col=0)
 P = list(v.index[v.member]); assert len(P) == 64
 D = ns["per_cell"](H5, None, "_mt20", P)

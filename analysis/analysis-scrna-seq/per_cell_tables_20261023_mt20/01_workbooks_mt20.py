@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-""": 's two per-cell workbooks at < 20% mtRNA. 2026-12-06.
+""": the co-author's two per-cell workbooks at < 20% mtRNA. 2026-12-06.
 Today's Fig 7 A (build_fig6.py) reads its Expt 3 cells (FOS, JUN, EGR1, IER2; mock and 60 min) from
-../per_cell_tables_20261023/expt3_142genes_per_cell_normalized.xlsx. The workbook code is 's phase1.py, unchanged:
+../per_cell_tables_20261023/expt3_142genes_per_cell_normalized.xlsx. The workbook code is the co-author's phase1.py, unchanged:
 one sheet per condition, genes as rows (alphabetical), one column per cell labelled "<sample_id> <barcode>", counts as integers,
 lognorm rounded to 6 decimals, written with xlsxwriter. Table S1 has no 20% version, so the S1 checks become the checks below.
-  check10/ expt3.h5ad, floor500 cells, the 10% list: every data sheet must equal 's workbooks cell for cell
+  check10/ expt3.h5ad, floor500 cells, the 10% list: every data sheet must equal the co-author's workbooks cell for cell
   mt20/ expt3_mt20.h5ad (17,718 cells), the 20% list. Column counts
             must equal the 20% QC counts, and the AUC per 1,000 recomputed from the written values must match
 ../qc_floor_option3_20261012_mt20/auc_floor500_per_condition_mt20.csv
@@ -62,7 +62,7 @@ def build(h5ad, keep, glist, run, suffix, readme_rows):
     return written, genes
 
 
-# check at 10%: 's README rows verbatim, so only the data sheets are compared (the README sheet is the same text)
+# check at 10%: the co-author's README rows verbatim, so only the data sheets are compared (the README sheet is the same text)
 F = pd.read_csv(Q10 + "expt3_cells_floor500.csv")
 R10 = ["Per-cell expression, scRNA-seq expt 3; genes as rows, one column per cell, one sheet per condition",
        "the 142 genes selected by the AUC rule on the >= 500-genes floor (141 induced + TTLL9, both directions)",

@@ -5,7 +5,7 @@ QC as the paper's except the mt cut: < 70,000 UMIs, >= 500 genes detected, and <
 Ranger's sample-filtered h5s (Gene Expression features only), because the 242 added cells are not in expt3.h5ad.
 Checks: (1) the h5s at < 10% give expt3.h5ad's 17,517 cells exactly, and with the floor the 17,476 of
 expt3_cells_floor500.csv; (2) for every cell in expt3.h5ad, counts are identical and lognorm (normalize_total 1e4 +
-log1p, all 36,602 features) agrees to float32 precision; (3) 's 17,718 cells.
+log1p, all 36,602 features) agrees to float32 precision; (3) the co-author's 17,718 cells.
 Writes expt3_mt20.h5ad (X = lognorm; layers counts, lognorm; same var as expt3.h5ad), expt3_cells_mt20.csv,
 qc_counts_mt20.csv. Read only on every input.
 
@@ -109,7 +109,7 @@ for c in ("total_counts", "n_genes_by_counts", "pct_counts_mt"):
 print("check 2: the %d expt3.h5ad cells kept here: counts identical, lognorm max |diff| %.1e, obs QC columns equal"
       % (len(mine), dl))
 
-# check 3: 's count
+# check 3: the co-author's count
 assert b.n_obs == 17718, b.n_obs
 print("check 3: %d cells at < 20%% mt (expected 17,718); %d of them are the 10%% floor500 cells, %d added"
       % (b.n_obs, obs.in_10pct_floor500.sum(), (~obs.in_10pct_floor500).sum()))

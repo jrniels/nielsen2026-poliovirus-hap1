@@ -1,7 +1,7 @@
 # copy, made by 00_make_scripts.py from../fig_x_20261201/02_auc_6h_limma.R (md5 5100e1d8cb669c7ed8f0a43aea3abdfc)
 # step 2 (version 2, all AUC): 6 h stock 1 (PV-UnaG_hiMOI_Hyd_A-C) vs the matched 6 h mock (mock_hyd_a + mock_hyd_c) on
 # per-sample log2(AUC per 1,000 cells + 1), limma eBayes(trend = TRUE) as, but BH across ALL detected genes ( corrected
-# over the shown genes only). Input: 's per-sample AUC table (10% mtRNA cells). PV_genome is left out of the fit.
+# over the shown genes only). Input: the co-author's per-sample AUC table (10% mtRNA cells). PV_genome is left out of the fit.
 # Primary detection = 's (AUC per 1,000 >= 5 in >= 2 samples). Sensitivity = Fig 5's rule (mean AUC per 1,000 >= 10).
 # /usr/local/bin/Rscript 02_auc_6h_limma.R | tee 02_auc_6h_limma.out.txt
 suppressPackageStartupMessages(library(limma))

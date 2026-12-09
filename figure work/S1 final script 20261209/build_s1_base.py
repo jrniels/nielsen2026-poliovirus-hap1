@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Figure S1 at 8 pt with its banner (S1 keeps its number). 2026-11-20, author: every supplement before
-tonight's narration. Same panels, words and values as the placed S1 (compose_rg19 -> reletter -> rg28 banners); redrawn in one
+"""Figure S1 at 8 pt with its banner (S1 keeps its number). 2026-11-20: every supplement before
+the 11-20 change. Same panels, words and values as the placed S1 (compose_ref -> reletter -> banners); redrawn in one
 page so nothing is scaled after drawing. Layout changes only where 8 pt text needed the room:
   A, E replicate letters under each column and the condition once under each pair (was: rotated sample names)
-  B, C pooled median and % of cells above 10% in a labelled strip above each plot (r2; was: rows under the conditions)
+  B, C pooled median and % of cells above 10% in a labelled strip above each plot (was: rows under the conditions)
   r2: A's key without parentheses and "doublet count" beside the count row; B's title shortened and the
         panel taller; old C and D interleaved as one panel C (each condition: GuHCl, then hydantoin), replicates lowercase;
         old E is D, its bar labelled "24,610 cell barcodes" horizontally.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Option 3 with the >= 500-genes floor: the numbers that change downstream if it is adopted dataset-wide.
 (a) the two share-rule cells it keeps; (b) Fig 3 BH over the resulting list (142: the 143 less LAMA3); (c) Scrublet counts
-on the new base; (d) 's bound (Scrublet-flagged cells excluded) re-run on the new base."""
+on the new base; (d) the co-author's bound (Scrublet-flagged cells excluded) re-run on the new base."""
 import sys, numpy as np, pandas as pd
 from statsmodels.stats.multitest import multipletests
 Q = pd.read_csv("cells_qc.csv.gz")

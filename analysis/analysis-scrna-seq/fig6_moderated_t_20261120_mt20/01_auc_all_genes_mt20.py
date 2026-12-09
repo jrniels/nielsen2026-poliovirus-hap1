@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """: step 1 at < 20% mt, for today's Fig 7 C-E stars ('s "Fig 6" is Fig 7 since). 
-2026-12-06. Per-sample AUC per 1,000 cells for every gene, 's auc verbatim (sum - (min + max) / 2, float64).
-  check10/ the same code on 's inputs (expt3.h5ad floor500 cells; expt 1 10% hydantoin tables): must reproduce
+2026-12-06. Per-sample AUC per 1,000 cells for every gene, the co-author's auc verbatim (sum - (min + max) / 2, float64).
+  check10/ the same code on the co-author's inputs (expt3.h5ad floor500 cells; expt 1 10% hydantoin tables): must reproduce
 ../fig6_moderated_t_20261120/auc_per1000_all_genes_expt{3,1}.csv
   mt20/ expt3_mt20.h5ad (< 20% mt, < 70,000 UMIs, >= 500 genes, all 12 samples); expt 1 _mt20 hydantoin tables
-Then 's 02_limma.R, copied unchanged, is run inside each folder (it reads and writes in its working directory).
+Then the co-author's 02_limma.R, copied unchanged, is run inside each folder (it reads and writes in its working directory).
   python3 -I 01_auc_all_genes_mt20.py | tee 01_auc_all_genes_mt20.out.txt
 """
 import hashlib, os, numpy as np, pandas as pd, anndata as ad, scipy.sparse as sp
@@ -39,7 +39,7 @@ def expt3(path, keep):
     return pd.DataFrame(E, index=a.var_names), N
 
 
-def expt1(suffix):  # 's streaming read
+def expt1(suffix):  # the co-author's streaming read
     E, N = {}, {}
     for name in ("mock_hydantoin", "PV-UnaG_MOI1_hydantoin"):
         path = SC + "expt1_per_cell_tables_20261025/expt1_full_normalized_%s%s.csv.gz" % (name, suffix)

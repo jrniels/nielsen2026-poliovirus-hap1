@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-""": 's per-sample AUC per 1,000 cells at < 20% mt, for today's Fig 7 C-E ( renumbering: 's
+""": the co-author's per-sample AUC per 1,000 cells at < 20% mt, for today's Fig 7 C-E ( renumbering: 's
 "Fig 6" is Fig 7; `build_fig6.py` writes Figure 7). 2026-12-06.
 Same genes, samples, AUC and fold-change columns as../fig6_auc_20261120/. Expt 3:
 expt3_mt20.h5ad (< 20% mt, < 70,000 UMIs, >= 500 genes). Expt 1: the 10-26 _mt20 normalized tables, hydantoin arm.
-Checks: per1000 and the row builders, run on the 10% expt 3 cells, reproduce 's expt 3 rows (to its 4-dp rounding);
-the expt 1 rows at 20% reproduce 's own "mtRNA <= 20%" rows; Fig 3's FOS reproduces at 20%
+Checks: per1000 and the row builders, run on the 10% expt 3 cells, reproduce the co-author's expt 3 rows (to its 4-dp rounding);
+the expt 1 rows at 20% reproduce the co-author's own "mtRNA <= 20%" rows; Fig 3's FOS reproduces at 20%
 (../qc_floor_option3_20261012_mt20/auc_rule_genes_floor500_mt20.csv). Writes fig6_auc_per1000_mt20.csv.
   python3 -I fig6_auc_mt20.py | tee fig6_auc_mt20.out.txt
 """
@@ -78,7 +78,7 @@ def read_e1(name, suffix, genes):  # 's, verbatim
     return {s: M[lab == s] for s in dict.fromkeys(lab)}
 
 
-def expt1_rows(cut, suffix):  # 's loop body
+def expt1_rows(cut, suffix):  # the co-author's loop body
     rows = []
     s1 = S[S.experiment == "Expt1"]
     mock = read_e1("mock_hydantoin", suffix, GENES); inf = read_e1("PV-UnaG_MOI1_hydantoin", suffix, GENES)
@@ -103,7 +103,7 @@ def agree(mine, cell_filter):
     for c in ("experiment", "condition", "sample", "gene", "cells"):
         assert (ref[c].astype(str).values == m[c].astype(str).values).all(), c
     d = np.abs(ref[COLS].values - m[COLS].values).max()
-    assert d < 2e-4, d   # one unit in 's 4th decimal ('s expt 3 ran in float32)
+    assert d < 2e-4, d   # one unit in the co-author's 4th decimal (the co-author's expt 3 ran in float32)
     return d
 
 

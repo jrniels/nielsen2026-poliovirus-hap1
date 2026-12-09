@@ -4,7 +4,7 @@ build_fig6.py (today's Fig 7) reads, for panel A, inputs/expt1_6h_stock1_hydanto
 inputs/expt1_mock_hydantoin_IEG_lognorm.csv: the FOS, JUN, EGR1 and IER2 rows of the 10-25 normalized tables
 (../expt1_per_cell_tables_20261025/expt1_full_normalized_{PV-UnaG_MOI1_hydantoin,mock_hydantoin}.csv.gz), lines copied as written.
 This copies the same lines from the 10% tables into check10/ and from the _mt20 tables into mt20/.
-Check: check10/'s two files equal the reference run's inputs byte for byte.
+Check: check10/ the co-author's two files equal the reference run's inputs byte for byte.
   /opt/homebrew/bin/python3 -I 04_fig7a_ieg_mt20.py | tee 04_fig7a_ieg_mt20.out.txt
 """
 import gzip, hashlib, os

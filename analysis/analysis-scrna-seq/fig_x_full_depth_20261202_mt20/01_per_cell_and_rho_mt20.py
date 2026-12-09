@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """: Fig 6 A-C and S4 (Fig X and Fig SX before) at < 20% mtRNA: the version 2 per-cell table at full
-depth and 's rho. 2026-12-06.
-Per-cell table: 's 04_per_cell.py for version 2 only, without the down-sampled columns retired (co-author, 12-02: full
+depth and the co-author's rho. 2026-12-06.
+Per-cell table: the co-author's 04_per_cell.py for version 2 only, without the down-sampled columns retired (co-author, 12-02: full
 depth). Host UMIs = the 18,902 protein-coding genes; PV UMIs = PV_genome; co-author's score and fraction on the v2 panel, each
 collection against its matched mock (expt 3 mock for the early collections, the 6 h mock for 6 h); measures verbatim.
-rho: 's 01_full_depth_rho.py, v2 rows (pspear, p_of and the per-collection and per-replicate loops verbatim), taken,
+rho: the co-author's 01_full_depth_rho.py, v2 rows (pspear, p_of and the per-collection and per-replicate loops verbatim), taken,
 as took it, on the per-cell CSV as written (scores to 6 significant figures).
   check10/ expt3.h5ad counts on the floor500 cells; expt 1 10% raw tables; the 10% v2 panel (67): must reproduce 's
             per-cell file (every column) and its v2 rows of rho_full_depth.csv and _by_replicate.csv
@@ -103,7 +103,7 @@ def p_of(r, n, k):  # 's, verbatim
     return 2 * stats.t.sf(abs(r) * np.sqrt(df / (1 - r ** 2)), df)
 
 
-def rho(D):  # 's loop, v2 only
+def rho(D):  # the co-author's loop, v2 only
     rows, reps = [], []
     v = "v2"
     for c in ORDER:

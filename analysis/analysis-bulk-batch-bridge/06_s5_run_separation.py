@@ -1,7 +1,7 @@
 """Does the RUVs k = 1 correction remove the run separation in Figure S5's PCA (S5 A, B; )?
 
 Two views, the second independent of the first:
-  1 S5's own PCA space: 's s5_F_values_20261028.csv (S5 A, B scores before and after the correction, re-estimated in S5's
+  1 S5's own PCA space: the co-author's s5_F_values_20261028.csv (S5 A, B scores before and after the correction, re-estimated in S5's
      matrix: protein-coding, filterByExpr, TMM, log2(CPM + 1)). Read as given; not recomputed here.
   2 This folder's matrix: log2(CPM + 1) of the 8,483 expressed genes, centred, SVD, before and after score x loading.
 For each: eta squared (share of a PC's variance explained by a factor) for run, genotype of the cells, treatment and time; and the
@@ -54,7 +54,7 @@ def report(name, P0, P1):
               % (label, np.median(cross) / np.median(allpairs), np.max(cross) / np.median(allpairs)))
 
 
-# 1 S5's own space, 's values
+# 1 S5's own space, the co-author's values
 f = pd.read_csv(S5F).set_index("library").loc[S]
 report("1  S5's PCA (the earlier run's s5_F_values_20261028.csv): PC1 %.1f%% -> %.1f%% of variance after"
        % (np.nan, f.var_PC1_after_pct.iloc[0]) if False else

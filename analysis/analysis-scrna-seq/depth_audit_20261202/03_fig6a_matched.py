@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ step 3: Fig 6A, the scaled per-cell distributions of FOS, JUN, EGR1 and IER2 in Mock, 60, 6 h mock and 6 h.
 The 6 h cells carry about a third of the 6 h mock's molecules (step 1), so the 6 h mock-vs-6 h comparison is depth-matched with
-'s thinning: every molecule of a 6 h or 6 h-mock cell kept with probability D / its total, D = 1,252 (the 5th percentile of the
+the co-author's thinning: every molecule of a 6 h or 6 h-mock cell kept with probability D / its total, D = 1,252 (the 5th percentile of the
 6 h cells' totals, as / Fig 6 C-E); cells below D dropped. The per-cell values for are ONE draw (a cell's value cannot
 be averaged over draws without smoothing its distribution); the summaries below are means over 20 draws, with D at p1/p10 too.
 Mock and 60 (expt 3, depths within 1%) are left as placed.

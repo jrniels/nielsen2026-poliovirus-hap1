@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Figure S2 at 8 pt with its banner (S2 keeps its number). 2026-11-20 (author: every supplement before
-tonight's narration). Same panels, words and values as the placed S2. One change to reach 8 pt: the log axes' labels were
+the earlier version). Same panels, words and values as the placed S2. One change to reach 8 pt: the log axes' labels were
 10^n with 6 pt superscripts; they are now decimals, and the cells with no PV UMI sit on a tick labelled 0 below an axis
 break (was: "0 drawn at 10^-6" in the axis title).
   A PV share of each cell's UMIs by condition (17,517 cells that passed the mtRNA and total-count filter); bar = median;

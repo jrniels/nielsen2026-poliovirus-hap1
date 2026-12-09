@@ -14,8 +14,8 @@ Figure 6 remake (panels A-F), from the curated source data, per author's notes o
 C-E values: per-sample log2(AUC per 1,000 cells + 1) minus the mean of the experiment's own mock samples (Fig 3's
 AUC; column log2fc_vs_mean_of_own_mock_samples; expt 1 at mtRNA <= 10%). Asterisks: limma moderated t, q < 0.05
 (BH over the genes shown). Replicates: expt 3 = independently infected aliquots of one cell suspension; expt 1 = three
-6 h samples vs mock_hyd_a + mock_hyd_c. Nothing is recomputed here. Bars = mean of the plotted samples (== logFC).: expt 1 now on 's depth-matched AUC (p5: 1,252 molecules per cell, mean of 20 draws); its
-points are log2(AUC + 1) minus the mock mean, its stars 's moderated t (q < 0.05), bars == log2fc.
+6 h samples vs mock_hyd_a + mock_hyd_c. Nothing is recomputed here. Bars = mean of the plotted samples (== logFC).: expt 1 now on the co-author's depth-matched AUC (p5: 1,252 molecules per cell, mean of 20 draws); its
+points are log2(AUC + 1) minus the mock mean, its stars the co-author's moderated t (q < 0.05), bars == log2fc.
 Regulatory evidence from the source workbook.
 Run: python3 fig6_remake.py (paths are relative to this file's parent folder, fig678/)
 """
@@ -103,9 +103,9 @@ with open(MODT) as fh:
         c = r["comparison"].split(" vs ")[0]
         if r["gene"] in CF_GENES and c in ORDER:
             qnew[(r["gene"], c)] = float(r["q_bh_over_shown"]); modt[(r["gene"], c)] = float(r["logFC"])
-#: expt 1 (6 h mock, 6 h) on 's depth-matched AUC (every 6 h
+#: expt 1 (6 h mock, 6 h) on the co-author's depth-matched AUC (every 6 h
 # and 6 h mock cell thinned to 1,252 molecules, the 6 h cells' 5th percentile; mean of 20 draws). Expt 3 is unchanged (its
-# depths already agree). Points = log2(AUC + 1) minus the mean over mock_hyd_a and mock_hyd_c; stars = 's moderated t at p5.
+# depths already agree). Points = log2(AUC + 1) minus the mean over mock_hyd_a and mock_hyd_c; stars = the co-author's moderated t at p5.
 import pandas as _pd
 _A = _pd.read_csv(DM_AUC, index_col=0); _T = _pd.read_csv(DM_TEST); _T = _T[_T.depth == "p5"].set_index("gene")
 _L = np.log2(_A.loc[CF_GENES] + 1); _mm = _L[["mock_hyd_a", "mock_hyd_c"]].mean(axis=1)

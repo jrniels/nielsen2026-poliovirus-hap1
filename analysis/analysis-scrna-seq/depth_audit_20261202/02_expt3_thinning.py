@@ -6,11 +6,11 @@ per cell ln(1 + UMIs / total UMIs x 10,000) over all features, then per sample s
 Two matchings and one control, each the mean of 20 thinning draws (every molecule kept with probability p):
   A median-matched: p = (the shallowest sample's median total) / (this sample's median total), per sample; all cells kept.
      Removes the between-sample depth gap and nothing else (p = 0.86-1.00).
-  B common D ('s method): every cell thinned to D = the 5th percentile of the shallowest condition's totals (30 min);
+  B common D (the co-author's method): every cell thinned to D = the 5th percentile of the shallowest condition's totals (30 min);
      cells below D dropped. Removes all depth variation, at the cost of two thirds of every cell's molecules.
   C control, NOT matched: every sample thinned by the same p (A's smallest, 0.866), so the depth gap stays and only the
      information A discards is lost. If C moves calls as A does, A's changes are thinning noise, not depth.
-Checked first: the unthinned per-sample sums reproduce 's expt 3 AUC table and the Fig S3 workbook's sums.
+Checked first: the unthinned per-sample sums reproduce the co-author's expt 3 AUC table and the Fig S3 workbook's sums.
   python3 -I -W ignore 02_expt3_thinning.py | tee 02_expt3_thinning.out.txt
 """
 import numpy as np, pandas as pd, anndata as ad, scipy.sparse as sp, time

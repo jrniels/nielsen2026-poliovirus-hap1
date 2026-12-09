@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-""": 's doublet check for the "−" gene list. scRNA-seq expt 3.
+""": the co-author's doublet check for the "−" gene list. scRNA-seq expt 3.
 Cells: the >= 500-genes floor (17,476;../qc_floor_option3_20261012/expt3_cells_floor500.csv), with and without the 172 Scrublet-flagged.
 Rule on FOUR conditions — mock, 30/0, 60/0, 60/30 guhcl (mock, 30, 60, 90 min; GuHCl-removed conditions dropped), as 's
 fig2_BD_routes.py RESELECT: raw AUC >= 100 in any of the four; log2((AUC per 1,000 + 1)/(mock + 1)) >= 1 (induced) or <= -1 (reduced) in

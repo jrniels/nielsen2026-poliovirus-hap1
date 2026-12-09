@@ -3,7 +3,7 @@
 Fig 3's method, as in ifn_prr.py and auc_rule_genes_floor500.csv: per gene, sort the per-cell lognorm values, trapezoid
 AUC, divide by cells x 1,000; log2 fold change with +1 against the experiment's own mock. Fig 3's FOS is reproduced first and
 the script stops if it does not match. Per 1,000 cells, so RS136's cell-count term (a raw-AUC fold change carries
-log2(n_inf/n_mock)) cannot arise. Samples are the ones 's per_sample_values.csv lists for these genes.
+log2(n_inf/n_mock)) cannot arise. Samples are the ones the co-author's per_sample_values.csv lists for these genes.
 Expt 3: manuscript expt3.h5ad, lognorm layer, >= 500-genes floor. Expt 1: expt1_per_cell_tables_20261025 normalized tables
 (log1p CP10k), hydantoin arm; 10% mtRNA cutoff (the notebook's primary) and 20% (its variant), labelled per row.
   python3 fig6_auc.py | tee fig6_auc.out.txt -> fig6_auc_per1000.csv

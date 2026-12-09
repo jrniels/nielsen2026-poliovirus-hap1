@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """: Fig 6's membership (version 2, co-author's choice;) at < 20% mtRNA. 2026-12-06.
-'s 03_membership.py, version 2 only, with table copied verbatim. The 123 genes (Figs 6A, 7B, 8) are the 10% file's rows.
+the co-author's 03_membership.py, version 2 only, with table copied verbatim. The 123 genes (Figs 6A, 7B, 8) are the 10% file's rows.
   early intervals Fig 5's AUC refit: lfc_*_vs_mock and q_*_vs_mock (moderated t, one BH over all tests). At 10% that is the
                    'Classes' sheet read, whose values equal fig5_auc_classes.tsv's; at 20%,../fig5_auc_refit_mt20/mt20/.
-  6 h 's depth-matched AUC limma (p5): <run>/6h_auc_limma_depth_matched_all_genes.csv
+  6 h the co-author's depth-matched AUC limma (p5): <run>/6h_auc_limma_depth_matched_all_genes.csv
 Check: check10/ (the 10% TSV + the 10% rerun) reproduces../fig_x_20261201/membership_v2_all_auc.csv.
   python3 -I 03_membership_v2_mt20.py | tee 03_membership_v2_mt20.out.txt
 """

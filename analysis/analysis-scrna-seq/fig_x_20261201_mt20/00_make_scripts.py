@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-""": 's three steps at a chosen mtRNA cutoff. 2026-12-06.
+""": the co-author's three steps at a chosen mtRNA cutoff. 2026-12-06.
 Writes 07_depth_matched_auc.py, 02_auc_6h_limma.R and 08_auc_6h_limma_depth_matched.R here, each a copy of
 ../fig_x_20261201/'s script (md5-gated) with only the substitutions below, each asserted to occur exactly once:
   07 the mt cut `mt < 10` reads MT_MAX from the environment; CELLS holds the expected cells at 10% ('s) and at 20% (the
       10-26 _mt20 tables' cells_per_condition_mt20.csv); the table it checks against is REF_EXPT1_TABLE from the environment.
-  02 its input, 's per-sample AUC table, is REF_EXPT1_TABLE from the environment.
+  02 its input, the co-author's per-sample AUC table, is REF_EXPT1_TABLE from the environment.
   08 unchanged.
-Run each in check10/ (MT_MAX=10, 's own table: must reproduce the 10% outputs) and in mt20/ (MT_MAX=20, the 20% table).
+Run each in check10/ (MT_MAX=10, the co-author's own table: must reproduce the 10% outputs) and in mt20/ (MT_MAX=20, the 20% table).
   /opt/homebrew/bin/python3 -I 00_make_scripts.py
 """
 import hashlib, os
