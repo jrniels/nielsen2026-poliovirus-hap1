@@ -1,0 +1,11 @@
+numpy
+pandas
+scipy
+matplotlib
+statsmodels
+anndata
+scanpy
+openpyxl
+xlsxwriter
+pillow
+pymupdf
