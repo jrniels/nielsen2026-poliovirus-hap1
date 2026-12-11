@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Figure 1 with B reverted (G-300, 2026-12-08; author: "keep my new 1a and 1c but revert the 1b... to what [it] was").
-A and C stay author's BioRender drawings; B goes back to the raster cut from co-author's page, as it was before 12-05.
+A and C stay author's BioRender drawings; B goes back to the raster cut from source's page, as it was before 12-05.
 A author's BioRender drawing, `ms 1a.svg`, trimmed to its drawing and scaled so it is 2.08 in tall (text ~11 pt).
-B PLACEHOLDER cut from co-author's raster, as A-G were before 12-05, enlarged up to 1.28x.
+B PLACEHOLDER cut from source's raster, as A-G were before 12-05, enlarged up to 1.28x.
    Its internal text stays raster and partly below 8 pt, as D-G do.
 C author's BioRender drawing, `ms 1c.svg`, at the column width (text ~11 pt).
 A-C are vector, inserted into the PDF after the matplotlib page is saved (as in Figs 2, 3); the vector lacks them.
-D-G PLACEHOLDERS cut from co-author's single 1536 x 1024 raster (he describes it as conceptual; no numeric source), unedited,
+D-G PLACEHOLDERS cut from source's single 1536 x 1024 raster (he describes it as conceptual; no numeric source), unedited,
    enlarged up to 1.18x, y axes aligned (12-04). Letters and panel titles are set in Arial.
 SOURCE sources/Figure 1 (placed until 20261120).pdf (D-G); ms 1a.svg, ms 1c.svg, the B PDF (A-C; md5-gated).
 NEEDS rsvg-convert (vector -> PDF, text kept as Arial), pymupdf.

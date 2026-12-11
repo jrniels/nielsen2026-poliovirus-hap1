@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-""" step 5 : co-author counts 1,878 genes up at 60 min and 1,353 up at both later times; Figure 5 data.xlsx gives
+""" step 5 : source counts 1,878 genes up at 60 min and 1,353 up at both later times; Figure 5 data.xlsx gives
 1,867 and 1,348. His appendix PDF encodes interval by colour, so its three lists are read from the PDF's text colours
 (pdftohtml -xml) and compared gene by gene with ours, after his page-47 symbol map (RNA-seq symbol -> current HGNC symbol).
   python3 -I -W ignore 05_appendix_counts.py | tee 05_appendix_counts.out.txt
@@ -29,7 +29,7 @@ for pg in re.split(r'<page number="', x)[1:]:
     for c, t in txt:
         if c in COL and re.fullmatch(r"[A-Z0-9][A-Za-z0-9\-\.]*(\s+[A-Z0-9][A-Za-z0-9\-\.]*)*", t):
             his[COL[c]].update(t.split())
-print("co-author's appendix: 60 %d | 60+30 and 60+60 %d | 6 h %d | any %d | page-47 symbol pairs %d" % (
+print("source's appendix: 60 %d | 60+30 and 60+60 %d | 6 h %d | any %d | page-47 symbol pairs %d" % (
       len(his["60"]), len(his["60+30 and 60+60"]), len(his["6h"]), len(set().union(*his.values())), len(m47)))
 to_hgnc = dict(m47)
 inv47 = {v: k for k, v in to_hgnc.items()}
@@ -46,12 +46,12 @@ for k in ours:
     o = {to_hgnc.get(g, g) for g in ours[k]}
     o_pc = {to_hgnc.get(g, g) for g in ours[k] if g in pcg}
     only_his, only_ours = sorted(his[k] - o_pc), sorted(o_pc - his[k])
-    print("\n%s: ours %d (protein-coding %d), co-author %d | only co-author %d, only ours %d" % (k, len(ours[k]), len(o_pc), len(his[k]),
+    print("\n%s: ours %d (protein-coding %d), source %d | only source %d, only ours %d" % (k, len(ours[k]), len(o_pc), len(his[k]),
           len(only_his), len(only_ours)))
     inv = {v: kk for kk, v in to_hgnc.items()}
     for g in only_his[:40]:
         s = inv.get(g, g); q = {kk: c.at[s, "q %s vs mock" % kk] if s in c.index else np.nan for kk in ("60", "60+30", "60+60")}
-        print("   only co-author %-10s in Classes: %s; q 60 %.4g, 60+30 %.4g, 60+60 %.4g; protein-coding in our list: %s" % (
+        print("   only source %-10s in Classes: %s; q 60 %.4g, 60+30 %.4g, 60+60 %.4g; protein-coding in our list: %s" % (
               g, s in c.index, q["60"], q["60+30"], q["60+60"], s in pcg))
     for g in only_ours[:40]:
         print("   only ours  %s" % g)

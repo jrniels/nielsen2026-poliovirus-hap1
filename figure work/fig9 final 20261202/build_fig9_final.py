@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 9, final (co-author via ). 2026-12-02.
+"""Figure 9, final (source via ). 2026-12-02.
 
 A-D from the A-H page (inputs/fig9 two versions 20261201/build_fig9_AH.py), E-F from the placed A-F page
 (inputs/fig9 rebuild 20261119/build_fig9.py); A-F's C, D (PV-UnaG, PV-miRFP) and A-H's G, H are dropped.

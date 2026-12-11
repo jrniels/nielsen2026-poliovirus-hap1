@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-""" step 1: how closely do Fig 3's drawn values (tables from the earlier run; run not on disk) match co-author's 04-30 run?"""
+""" step 1: how closely do Fig 3's drawn values (tables from the earlier run; run not on disk) match source's 04-30 run?"""
 import numpy as np, pandas as pd
 from scipy.stats import spearmanr
 F3 = "./data/inputs/mixed effects/data/"

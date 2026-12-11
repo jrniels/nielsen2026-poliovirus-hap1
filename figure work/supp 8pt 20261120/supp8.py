@@ -132,7 +132,7 @@ def pow10_yaxis(fig, ax, exps, pad_pt=3.5):
 def insert_panel(stem, src_pdf, clip_in, at_in, H, src_page_w=None):
     """Place a vector panel cut from another PDF (clip, inches) at 100% scale with its top-left at at_in (inches), into
     stem.pdf; then re-render stem.png from the result (300 dpi) and re-check the page edge. Used for artwork we cannot
-    redraw (BioRender, a co-author's figure). Its text is not ours, so the vector gate above does not cover it."""
+    redraw (BioRender, a source's figure). Its text is not ours, so the vector gate above does not cover it."""
     import pymupdf as fz
     from PIL import Image
     I = 72.0

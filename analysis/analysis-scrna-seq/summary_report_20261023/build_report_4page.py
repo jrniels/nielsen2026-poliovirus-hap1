@@ -1,4 +1,4 @@
-"""Four-page report for co-author (p4 added 10-23: IQGAP1 checks and the lipid genes; sources../iqgap1_check_20261023/). Earlier: three-page report p1 per-gene variance + SCTransform comparison (~80% panels), p2 viral-RNA correlation
+"""Four-page report for source (p4 added 10-23: IQGAP1 checks and the lipid genes; sources../iqgap1_check_20261023/). Earlier: three-page report p1 per-gene variance + SCTransform comparison (~80% panels), p2 viral-RNA correlation
 (~80% panels), p3 leads not yet tested (~60% panels, ~40% text). US Letter. Every number is computed here from the analysis folders'
 CSVs and expt3.h5ad; literature on p3 is from PubMed (DOIs printed). Output: expt3_variance_viral_rna_report_4pages.pdf + p1-p4 PNGs."""
 import re, textwrap, numpy as np, pandas as pd, anndata as ad, matplotlib, matplotlib.ticker
@@ -96,7 +96,7 @@ bullets(T, L, 4.06, ["• Infection does not broadly change how variable genes a
                      "• The 142 induced genes become slightly more variable at 60 min (typically %s, p %.2g, %d genes); not significantly at 60+60 min (%s). Labelled: "
                      "> 2-fold changes." % (fr(r60), p60, n60, fr(r6060)), "• Faint genes in A were seen in too few cells: their variance is unknown, not low."], 1.18, 6.0)
 # C: SCTransform
-letter(T, L, 6.45, "C", "The same samples analysed with SCTransform, the method co-author had in mind (v2, Seurat 5's default)")
+letter(T, L, 6.45, "C", "The same samples analysed with SCTransform, the method source had in mind (v2, Seurat 5's default)")
 axC = A(0.85, 6.90, 1.45, 1.60)
 mC = S["mock sct_rv"].notna().values & O["mock informative both reps"].values; xs, ys = S.loc[mC, "mock sct_rv"].values, O.loc[mC, "mock variance"].values
 axC.scatter(xs[~i142[mC]], ys[~i142[mC]], s=1, c=GREY, lw=0, rasterized=True); axC.scatter(xs[i142[mC]], ys[i142[mC]], s=6, c=BLUE, lw=0)

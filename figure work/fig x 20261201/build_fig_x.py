@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
 """Fig X and Fig SX, version 1 (6 h pseudobulk) and version 2 (all AUC) .
- 2026-12-01. co-author's mock-ups (from co-author and co-author/Table_X_and_Fig_X 20261201/) in house style at >= 8 pt.
+ 2026-12-01. source's mock-ups (from source and source/Table_X_and_Fig_X 20261201/) in house style at >= 8 pt.
 
 Fig X A panel genes x cells, binned UMIs per 10,000 host UMIs; cells ordered within each replicate by panel genes
-           detected (most at left); genes by Table X's function groups. Two blocks, as co-author's.
+           detected (most at left); genes by Table X's function groups. Two blocks, as source's.
         B panel score per cell by collection (median bar): near zero, and the full range.
-        C 6 h cells against captured PV RNA: i score (every cell); ii fraction of the panel detected, on the co-author's down-sampled
+        C 6 h cells against captured PV RNA: i score (every cell); ii fraction of the panel detected, on the source's down-sampled
            values (each cell thinned to 840 host UMIs) per. Layout A-C chosen by author (12-01).
 Fig SX A score against PV RNA, every collection; B fraction detected against PV RNA, down-sampled. Spearman rho
         printed (B: on the down-sampled values).
-Added to co-author's design: the 6 h mock cells (993 + 1,451), from the co-author's per-cell table.: v2 only, plain names (Figure X, Figure SX). C and Fig SX at full depth, every cell, coloured by
+Added to source's design: the 6 h mock cells (993 + 1,451), from the source's per-cell table.: v2 only, plain names (Figure X, Figure SX). C and Fig SX at full depth, every cell, coloured by
 host UMIs (log scale), with rho and partial rho.
-(Superseded: the co-author's down-sampled fraction panels.)
+(Superseded: the source's down-sampled fraction panels.)
 // (12-02): PV axis labels every decade, to the next decade above the largest value plotted, with a 0 tick only
-where a plotted cell has zero PV RNA; Fig SX drops the 6 h mock (five collections); rho from the co-author's full-depth table.
+where a plotted cell has zero PV RNA; Fig SX drops the 6 h mock (five collections); rho from the source's full-depth table.
 v2 is depth-matched at 6 h: 67 genes. The first, unmatched v2 is superseded.
 Values (nothing typed in): analysis/analysis-scrna-seq/fig_x_20261201/ --
   membership_v{1,2}_*.csv (panel = member genes), per_cell_fig_x.csv.gz (UMIs, host UMIs, PV UMIs, score),
   rho_vs_pv.csv (rho). Gene groups: source_table_x.csv; v2's two new genes placed as in Fig 8's groups
-  (APAF1, BCL2L11, MLKL cell death; TNFAIP3 inflammation) -- the co-author's assignment, flagged for author.
-Checks: per-cell score recomputed from the UMIs for every cell equals the co-author's to its 6 significant figures; rho recomputed equals the CSV.
+  (APAF1, BCL2L11, MLKL cell death; TNFAIP3 inflammation) -- the source's assignment, flagged for author.
+Checks: per-cell score recomputed from the UMIs for every cell equals the source's to its 6 significant figures; rho recomputed equals the CSV.
 A is drawn one column per cell. Fraction panels carry display-only vertical jitter within +-1/(2 x panel size)
 (C ii; Fig SX B too, for the same stripes).
 Change: B shows graphically that the left plot is a zoom of the right one, instead of the two plot titles: the
@@ -76,7 +76,7 @@ GROUPS = ["Immediate early response", "Sterol synthesis and feedback", "Other li
           "Redox defense and heat shock", "DNA damage and cell cycle arrest", "Cell death and susceptibility", "Autophagy",
           "Ion transport"]
 GRP = dict(zip(TX.gene, TX.group)); GRP.update({"BCL2L11": "Cell death and susceptibility", "APAF1": "Cell death and susceptibility", "MLKL": "Cell death and susceptibility",
-            "TNFAIP3": "Interferon and inflammation"})        # not in co-author's table: Fig 8's groups
+            "TNFAIP3": "Interferon and inflammation"})        # not in source's table: Fig 8's groups
 IEG = ["FOS", "JUN", "EGR1", "IER2"]
 
 def panel(v):
@@ -86,7 +86,7 @@ def panel(v):
     genes = sorted(shown, key=key)
     return genes, shown
 
-# ---- checks: the co-author's per-cell score from the UMIs (score = sum_g r_g / sum_g max r_g; r = UMIs per 10,000 host UMIs over
+# ---- checks: the source's per-cell score from the UMIs (score = sum_g r_g / sum_g max r_g; r = UMIs per 10,000 host UMIs over
 # the matched mock's mean); rho from the CSV
 for v in ("v1", "v2"):
     genes, _ = panel(v)
@@ -272,7 +272,7 @@ def fig_sx(v):
     (display jitter,, drawn in the same order as before so the jitter is unchanged); one row per collection, named once
     at the left; rho and partial rho inside each panel, at the first spot along the top with no points under it (checked; 2 of the 3,408 6 h cells fall on that panel's label and are drawn over it); PV RNA axis labelled
     on the bottom row only; one colour bar. Every cell at full depth, coloured by host UMIs (log scale); rho and partial
-    rho (host UMIs held constant) from the co-author's full-depth table. Same scales and 0 tick as the / page."""
+    rho (host UMIs held constant) from the source's full-depth table. Same scales and 0 tick as the / page."""
     genes, _ = panel(v); n = len(genes)
     H = 8.8
     fig, ax_in = page(H)

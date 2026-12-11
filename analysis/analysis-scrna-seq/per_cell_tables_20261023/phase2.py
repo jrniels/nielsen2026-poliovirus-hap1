@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-""" phase 2 (on hand, in case co-author asks): all 36,602 features of expt3.h5ad (36,601 genes + PV_genome), genes as rows, one column per
+""" phase 2 (on hand, in case source asks): all 36,602 features of expt3.h5ad (36,601 genes + PV_genome), genes as rows, one column per
 analysed cell, one gzip-compressed CSV per condition and layer (raw counts; normalized lognorm). Same 17,476 cells and column labels as phase 1.
   python3 phase2.py | tee phase2.out.txt (decompress: gunzip -k <file>.csv.gz)
 """

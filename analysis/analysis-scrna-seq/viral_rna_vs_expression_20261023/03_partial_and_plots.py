@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """, part 2: (a) per-gene x condition correlation of gene vs PV (Sanity) after removing log total UMIs from both (within each sample, then the
-median across the condition's samples), added to the summary; (b) FOS and EGR1 drafts in co-author's forms. Sanity's value for a zero-count cell is
+median across the condition's samples), added to the summary; (b) FOS and EGR1 drafts in source's forms. Sanity's value for a zero-count cell is
 set by the cell's total UMIs (Spearman -1.000 within every sample; 01d_cellsize_check.out.txt), so zero-count cells are drawn apart (grey).
   python3 03_partial_and_plots.py | tee 03_partial_and_plots.out.txt -> gene_condition_summary.csv (+ partial), {FOS,EGR1}.{png,pdf}
 """
@@ -27,7 +27,7 @@ x = S[S.condition == "all infected"].set_index("gene")
 print("all infected: within-sample rho after removing cell size (median of 10 samples); raw pooled rho for comparison")
 for g, r in x.sort_values("spearman_rho_cellsize_adjusted_within_sample").iterrows():
     print("  %-10s adjusted %+.3f | pooled raw %+.3f | Fig 3 %+.3f" % (g, r.spearman_rho_cellsize_adjusted_within_sample, r.spearman_rho, r.fig3_viral_rna_coef))
-# plots: co-author's side-by-side, mock | 60 min | 60+60 min; x = PV (log2 of its transcription quotient), y = gene log2 fold change vs the mock mean
+# plots: source's side-by-side, mock | 60 min | 60+60 min; x = PV (log2 of its transcription quotient), y = gene log2 fold change vs the mock mean
 BLUE, GREY = "#2a78d6", "#b9b8b3"
 for g in ("FOS", "EGR1"):
     mm = D.loc[D.condition == "mock", g + "_sanity"].mean()
@@ -47,6 +47,6 @@ for g in ("FOS", "EGR1"):
         ax2.hist(yv[z], bins=bins, color=GREY, label="0 UMI"); ax2.hist(yv[~z], bins=bins, color=BLUE, alpha=0.85, label="≥ 1 UMI")
         ax2.set_xlabel("%s, log$_2$ fold change vs mock mean" % g); ax2.set_ylabel("cells" if j == 0 else "")
     axes[0, 2].legend(frameon=False, fontsize=7, markerscale=3, loc="upper right")
-    fig.suptitle("%s against viral RNA per cell, Sanity values (draft for co-author; grey = cells with no %s UMI, placed by cell size)" % (g, g), fontsize=8)
+    fig.suptitle("%s against viral RNA per cell, Sanity values (draft for source; grey = cells with no %s UMI, placed by cell size)" % (g, g), fontsize=8)
     fig.tight_layout(); fig.savefig("%s.png" % g, dpi=200); fig.savefig("%s.pdf" % g); plt.close(fig)
     print("wrote %s.{png,pdf}" % g)

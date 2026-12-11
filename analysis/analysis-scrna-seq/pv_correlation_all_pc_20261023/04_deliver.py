@@ -1,4 +1,4 @@
-"""co-author's deliverable (depth-held correlation, ): workbook + two figures from 01 (plain) and 03 (depth held).
+"""source's deliverable (depth-held correlation, ): workbook + two figures from 01 (plain) and 03 (depth held).
 Chromosome per gene: gene_chromosome.tsv (protein-coding genes of../ref/genome.primary.gtf; PAR genes carry chrX;chrY).
 X-linked check: Fisher's exact test of chrX share among depth-held BH < 0.05 genes, positive and negative, against all genes tested.
 Outputs: expt3_viral_rna_correlation_all_protein_coding.xlsx, pv_correlation_volcano.{png,pdf}, pv_correlation_replicates.{png,pdf}."""

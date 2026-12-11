@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Fig 7 qualifier screen. Usage: python3 04_fig7_screen.py <Metabolic Gene_Set_Membership.csv>
  under the re-referenced 6 h test.
-co-author's rule: a gene from the 155-gene lipid candidate pool is shown if increased (mean log2 difference > 0) at catalog
+source's rule: a gene from the 155-gene lipid candidate pool is shown if increased (mean log2 difference > 0) at catalog
 q < 0.05 in any displayed comparison (60, 60+60, 6 h). The pool CSV is not on disk, so the screen runs on a superset:
-every catalog gene in co-author's lipid modules L01-L11 and T07-T12, the five lipid regulators of, and the
-phosphoinositide block of the catalog (PIK3CA onward). Old rule run first as a check: it must return co-author's 24."""
+every catalog gene in source's lipid modules L01-L11 and T07-T12, the five lipid regulators of, and the
+phosphoinositide block of the catalog (PIK3CA onward). Old rule run first as a check: it must return source's 24."""
 import importlib.util, csv, collections, re, sys, numpy as np, pandas as pd, openpyxl, warnings
 warnings.filterwarnings("ignore")
 import os
@@ -38,8 +38,8 @@ def hits(g, col, C):
     return out
 old = {g: hits(g, "q_old", OLDC) for g in pool}; new = {g: hits(g, "q_new", NEWC) for g in pool}
 oldq = [g for g in pool if old[g]]
-print("superset size", len(pool), "| old rule returns", len(oldq), "| equals co-author's 24:", set(oldq) == set(ORIG))
-print("  old extras (not among co-author's 24; FABP7 = all-zero Expt 3, sparse display suppressed):", sorted(set(oldq) - set(ORIG)), "| originals missed:", sorted(set(ORIG) - set(oldq)))
+print("superset size", len(pool), "| old rule returns", len(oldq), "| equals source's 24:", set(oldq) == set(ORIG))
+print("  old extras (not among source's 24; FABP7 = all-zero Expt 3, sparse display suppressed):", sorted(set(oldq) - set(ORIG)), "| originals missed:", sorted(set(ORIG) - set(oldq)))
 newq = [g for g in pool if new[g]]
 print("new rule returns", len(newq))
 print("  originals lost:", [g for g in ORIG if g not in newq], "== the 9:", sorted(g for g in ORIG if g not in newq) == sorted(DROP))

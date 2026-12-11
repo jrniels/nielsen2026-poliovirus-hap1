@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-""": per-cell workbooks for any gene list, in the form co-author opened for the 142 (../per_cell_tables_20261023/phase1.py):
+""": per-cell workbooks for any gene list, in the form source opened for the 142 (../per_cell_tables_20261023/phase1.py):
 genes as rows, one column per cell ("<sample_id> <barcode>"), one sheet per condition, raw counts and normalized as two workbooks.
 Same 17,476 cells and values as the per-cell CSVs. Excel-sized: refuses more than 500 genes (500 x 3,485 cells is ~1.7 M cells a sheet).
   python 02_gene_workbook.py NAME GENE [GENE...] or python 02_gene_workbook.py NAME --file genes.txt

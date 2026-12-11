@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ step 1: per-sample AUC per 1,000 cells for every gene, the input to the moderated t (02_limma.R).
 Fig 3's AUC (sorted values, trapezoid, unit spacing) equals sum - (min + max) / 2 exactly, so no sort is needed; checked against
-the co-author's eight genes. Expt 3: expt3.h5ad lognorm, >= 500-genes floor, all 12 samples. Expt 1: the 10% normalized tables, hydantoin
+the source's eight genes. Expt 3: expt3.h5ad lognorm, >= 500-genes floor, all 12 samples. Expt 1: the 10% normalized tables, hydantoin
 arm (mock_hyd_a/b/c, PV-UnaG_hiMOI_Hyd_A/B/C).
   python3 01_auc_all_genes.py | tee 01_auc_all_genes.out.txt
 """

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-""" step 4: the per-cell table for Fig X A-C and Fig SX, co-author's two per-cell measures, their Spearman rho against PV RNA,
+""" step 4: the per-cell table for Fig X A-C and Fig SX, source's two per-cell measures, their Spearman rho against PV RNA,
 and the depth check .
 Cells: expt 3 (expt3.h5ad 'counts', >= 500-genes floor) Mock, 60, 60+30, 60+60, two replicates each; expt 1 (10% mtRNA tables)
 6 h stock 1 (PV-UnaG_hiMOI_Hyd_A-C) and, new, the 6 h mock (mock_hyd_a + mock_hyd_c; mock_hyd_b's 81 cells excluded as everywhere).
-Host UMIs = the 18,902 protein-coding genes (the rows of the per-cell tables co-author was sent); PV UMIs = PV_genome.
+Host UMIs = the 18,902 protein-coding genes (the rows of the per-cell tables source was sent); PV UMIs = PV_genome.
 Genes: union of version 1's and version 2's members (03_membership.py), as RNA-seq symbols (CDC50A is TMEM30A).
 Down-sampled columns: each cell binomially thinned to one common host depth (5th percentile of the 6 h cells),
 `_ds` measures recomputed on the thinned counts; cells below that depth are blank.
-co-author's measures, per panel: x = UMIs per 10,000 host UMIs; r = x / mean of x over the matched mock's cells (expt 3 mock for the
+source's measures, per panel: x = UMIs per 10,000 host UMIs; r = x / mean of x over the matched mock's cells (expt 3 mock for the
 early collections, 6 h mock for 6 h); score = sum_g r / sum_g max over all cells of r; fraction = genes with >= 1 UMI / panel size.
   python3 -I -W ignore 04_per_cell.py | tee 04_per_cell.out.txt
 """
@@ -129,7 +129,7 @@ ctx = pd.DataFrame([dict(collection=c, cells=int((D.collection == c).sum()), med
                          rho_pv_vs_host_umis=stats.spearmanr(D.pv_umis[D.collection == c], D.host_umis[D.collection == c]).statistic)
                     for c in ORDER])
 print("\nper collection:\n" + ctx.round(3).to_string(index=False))
-print("\nrho vs PV UMIs (replicates pooled, zeros kept); co-author's values for version 1:")
+print("\nrho vs PV UMIs (replicates pooled, zeros kept); source's values for version 1:")
 print(R.round(3).to_string(index=False))
 for v in ("v1", "v2"):
     for m_ in ("score", "fraction"):

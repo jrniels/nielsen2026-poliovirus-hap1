@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-""" exact refit, step a: PV-dominated droplets among the cells Sanity was run on (every Cell Ranger cell; co-author's
+""" exact refit, step a: PV-dominated droplets among the cells Sanity was run on (every Cell Ranger cell; source's
 pipeline applies no QC). Same two rules as pv_droplet_leverage_20261007/01_extract.py: share rule PV >= 10% of the
 cell's UMIs; count rule > 100 PV UMIs. Also marks the 18/30 flagged there (expt3.h5ad, after QC).
   python3 05a_flag_droplets.py | tee 05a_flag_droplets.out.txt

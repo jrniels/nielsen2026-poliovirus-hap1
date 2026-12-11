@@ -1,4 +1,4 @@
-"""SCTransform comparison, step 3: what co-author's planned method (SCTransform, residual variance per gene) gives on the same samples, against
+"""SCTransform comparison, step 3: what source's planned method (SCTransform, residual variance per gene) gives on the same samples, against
 Sanity's variance. Per condition: mean of the two samples' residual_variance (05). Genes: protein-coding, modelled by SCTransform in both
 samples. Outputs: sct_vs_sanity.csv, 06_sct_compare.out.txt."""
 import numpy as np, pandas as pd

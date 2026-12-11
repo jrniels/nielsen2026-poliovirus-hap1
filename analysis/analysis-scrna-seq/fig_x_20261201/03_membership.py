@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-""" step 3: the 123 genes of Figs 6A, 7B and 8 -> interval flags, folds and stars, in version 1 (co-author's design: early AUC,
-6 h pseudobulk) and version 2 (all AUC). Version 1 is checked against co-author's Table SX and Table X (01_source_tables.py).
+""" step 3: the 123 genes of Figs 6A, 7B and 8 -> interval flags, folds and stars, in version 1 (source's design: early AUC,
+6 h pseudobulk) and version 2 (all AUC). Version 1 is checked against source's Table SX and Table X (01_source_tables.py).
 Sources:
   early (both versions): data/figures/Figure 05/.../Figure 5 data.xlsx 'Classes' (AUC per 1,000 cells, moderated t, one BH over 71,448 tests)
   6 h v1: data/figures/Figure 06/.../6 h matched mock - all genes 20261128.xlsx: log2(raw / host size factor + 0.5), Welch, 3 vs 2,
@@ -17,7 +17,7 @@ import numpy as np, pandas as pd
 from scipy import stats
 
 MS = "./"
-ALIAS = {"CDC50A": "TMEM30A"}                                   # co-author's / Fig 8 name -> RNA-seq symbol
+ALIAS = {"CDC50A": "TMEM30A"}                                   # source's / Fig 8 name -> RNA-seq symbol
 G6A = ["FOS", "JUN", "EGR1", "IER2"]
 G7B = ["SCD", "GPAM", "LPIN1", "DHCR24", "DHCR7", "FDFT1", "FDPS", "HMGCR", "HMGCS1", "HSD17B7", "IDI1", "LSS", "MSMO1", "MVD",
        "SC5D", "SQLE", "CERS2", "SGMS2", "SPTLC1", "PGS1", "CERT1", "TMEM30A", "INSIG1", "PIK3CA", "PI4KA"]
@@ -85,7 +85,7 @@ for v, T in ((1, T1), (2, T2)):
     print("version %d: members %d of 123 | 60: %d | 60+30 and 60+60: %d | 6 h: %d | >2-fold & significant in any column: %d"
           % (v, T.member.sum(), T.iv_60.sum(), T.iv_post.sum(), T.iv_6h.sum(), T.loc[T.member, [c for c in T if c.startswith("bold_")]].any(axis=1).sum()))
 
-# compare version 1 with co-author
+# compare version 1 with source
 sx = pd.read_csv("source_table_sx.csv"); sx["gene"] = sx.gene.map(lambda g: ALIAS.get(g, g)); sx = sx.set_index("gene")
 tx = pd.read_csv("source_table_x.csv"); tx["gene"] = tx.gene.map(lambda g: ALIAS.get(g, g))
 ours = set(T1.index[T1.member]); his = set(sx.index)
@@ -106,7 +106,7 @@ for g in sorted(his & set(T1.index)):
             mis.append((g, k, "bold", b, sx.at[g, "bold_" + k]))
 print("  Table SX, 67 genes x 4 columns: %d disagreements (fold beyond 2-dp rounding, star, or bold)" % len(mis))
 for m in mis:
-    print("    %-9s %-6s %-4s ours %s, co-author %s" % m)
+    print("    %-9s %-6s %-4s ours %s, source %s" % m)
 
 # version 2 vs version 1
 m1, m2 = set(T1.index[T1.member]), set(T2.index[T2.member])

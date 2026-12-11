@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ phase 2, protein-coding version. As phase2.py, but rows are
-the 18,902 protein-coding genes (the definition used in every expt 3 analysis: the gene columns of co-author's "every cell x every protein coding
+the 18,902 protein-coding genes (the definition used in every expt 3 analysis: the gene columns of source's "every cell x every protein coding
 gene.csv" that are in expt3.h5ad), in h5ad order, plus PV_genome (viral RNA) as the last row. Same 17,476 cells, column labels and layers.
 Normalized values are unchanged from phase 2: log1p of counts per 10,000, where each cell's total counts all its molecules.
   python3 phase2_pcg.py | tee phase2_pcg.out.txt

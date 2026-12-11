@@ -1,4 +1,4 @@
-""": how the bulk RNA-seq figure's values come from the counts co-author already has, checked, and a workbook that shows it.
+""": how the bulk RNA-seq figure's values come from the counts source already has, checked, and a workbook that shows it.
 
 Figure 5 (bulk RNA-seq FOS and EGR1 time courses) and Figure S6 (expanded bulk) are drawn by
 data/inputs/bulk RNA-seq/data/fig04_options.py --set final, which plots log2(CPM + 1) from the provider's CPM matrix and
@@ -8,7 +8,7 @@ asserts it equals data/fig04_bulk_values.csv (written by fig04_bulk.py). This sc
   3. runs fig5_values_from_counts.py on the package copy and asserts it reproduces fig04_bulk_values.csv;
   4. sizes the three things that could bend the curves: the +1, viral reads in the denominator (run 1 only), and
      library-size scaling against DESeq2's median-of-ratios size factors;
-  5. writes the workbook for co-author (live Excel formulas with cached values) and reads it back.
+  5. writes the workbook for source (live Excel formulas with cached values) and reads it back.
 Libraries: the manuscript's 80, batch JXW36Q (22; "sequencing run 1") and QL68PM 1-58 ("run 2"). No random steps.
   python3 01_check_and_workbook.py | tee 01_check_and_workbook.out.txt
 """

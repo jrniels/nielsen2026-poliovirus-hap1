@@ -1,7 +1,7 @@
 #!/bin/bash
 #, Sanity at < 20% mt, step 2. 2026-12-06. Same binary and settings as
 #../sanity_expt3_floor500_20261013/02_run_sanity.sh: Sanity v1.1.2 (macOS binary, git blob c51a4849…, sha256 fd41fea8…),
-# default settings as co-author ran it (-f, -d only), 8 threads (output byte-identical across thread counts; tested 2026-10-12).
+# default settings as source ran it (-f, -d only), 8 threads (output byte-identical across thread counts; tested 2026-10-12).
 # The binary is called by its absolute path:../tools is a link left stale by the 11-04 move.
 # Skips samples already done. Usage: bash 02_run_sanity_mt20.sh | tee -a 02_run_sanity_mt20.out.txt
 set -e

@@ -4,7 +4,7 @@
 The 20% counterpart of 's `manuscript 2026/data/inputs/fig5 auc refit/fig5_auc_refit.py` (11-10), whose method is run
 here verbatim: its text from `FLOOR = 10` to the end is executed unchanged (pool: mean AUC per 1,000 cells >= 10 over the
 eight samples; log2(AUC per 1,000 + 1) per replicate; moderated t with the abundance-binned prior, and the constant prior as
-its sensitivity; six contrasts, one global BH; co-author's class rules, q < 0.05).
+its sensitivity; six contrasts, one global BH; source's class rules, q < 0.05).
 Only the input differs: instead of reading the per-sample sums, minima and maxima from `Figure S3 data.xlsx` (its headers
 changed with the 12-06 US spelling), each gene's raw AUC per sample is computed from the cells as the refit defines it,
 sum - (min + max) / 2 of lognorm over the sample's analysed cells (= the sorted trapezoid), for the workbook's genes: the

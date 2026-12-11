@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-""" step 1: co-author's Table SX (docx) and Table X (PDF) as CSVs, so his numbers can be compared with ours by script.
+""" step 1: source's Table SX (docx) and Table X (PDF) as CSVs, so his numbers can be compared with ours by script.
 Table SX: every gene row -> four folds, star (q < 0.05 either direction) and bold (significant and > 2-fold) per column.
 Table X: pdftotext -layout; the three interval columns are fixed character ranges on the page.
   /opt/homebrew/bin/python3 -I 01_source_tables.py | tee 01_source_tables.out.txt

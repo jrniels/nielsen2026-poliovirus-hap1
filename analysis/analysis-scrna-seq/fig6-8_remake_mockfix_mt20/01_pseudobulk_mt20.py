@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-""": the host pseudobulks and co-author's size factors behind the Figs 7-9 tests ('s `data/inputs/fig6-8
+""": the host pseudobulks and source's size factors behind the Figs 7-9 tests ('s `data/inputs/fig6-8
 remake/mockfix/`, 11-10; its "Figs 6-8" are Figs 7-9 since), at < 20% mtRNA. 2026-12-06.
 the reference run's 01_pseudobulk.py read per-cell raw tables from an upload path; here the same sums come from this Mac's sources:
   expt 3: the counts layer, per sample, of the 18,902 protein-coding genes (the expt 1 tables' rows, PV_genome left out):
           check10 = expt3.h5ad's floor500 cells (the cells of the per-cell tables, which the reference run summed); mt20 = expt3_mt20.h5ad
   expt 1: the 10-26 raw tables, three hydantoin conditions (10%, or the _mt20 files)
-Size factors: the reference run's code, verbatim from `X = np.column_stack` to the end (co-author's median of ratios: reference = genes positive
+Size factors: the reference run's code, verbatim from `X = np.column_stack` to the end (source's median of ratios: reference = genes positive
 in all 14 original samples, rescaled to geometric mean 1 over the 14; the Expt 1 mocks scaled to that reference). At 20% the
-reference and factors are recomputed the same way from the 20% sums, so co-author's published factors are a check at 10% only.
+reference and factors are recomputed the same way from the 20% sums, so source's published factors are a check at 10% only.
 Writes <run>/pseudobulk.npz and <run>/size_factors.json for the reference run's 02_reproduce_tests.py and 03_mockfix.py (copied unchanged).
-Check (check10): every sum equals the reference run's pseudobulk.npz, the factors equal the reference run's size_factors.json and co-author's 14.
+Check (check10): every sum equals the reference run's pseudobulk.npz, the factors equal the reference run's size_factors.json and source's 14.
   python3 -I 01_pseudobulk_mt20.py | tee 01_pseudobulk_mt20.out.txt
 """
 import gzip, csv, hashlib, json, os, sys, numpy as np, pandas as pd, anndata as ad, scipy.sparse as sp
@@ -74,7 +74,7 @@ assert (mine.values == ref.values).all(), "pseudobulk sums differ from the refer
 j0 = json.load(open(MF + "size_factors.json")); j1 = json.load(open(os.path.join(HERE, "check10", "size_factors.json")))
 d = max(abs(j1["size_factors"][k] - v) / v for k, v in j0["size_factors"].items() if v)
 assert d < 1e-12 and j1["n_cells"] == j0["n_cells"] and j1["reference_genes"] == j0["reference_genes"], d
-print("check: all 17 x 18,902 sums equal the reference run's pseudobulk.npz; size factors equal the reference run's (max relative %.0e) and co-author's 14 "
+print("check: all 17 x 18,902 sums equal the reference run's pseudobulk.npz; size factors equal the reference run's (max relative %.0e) and source's 14 "
       "(%.0e); reference genes %d" % (d, j1["max_rel_dev_vs_source"], j1["reference_genes"]))
 print("mt20:")
 pb20, nc20, _ = build("mt20", SC + "qc_floor_option3_20261012_mt20/expt3_mt20.h5ad", None, "_mt20")

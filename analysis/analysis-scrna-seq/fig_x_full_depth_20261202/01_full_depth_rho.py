@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """.
 
-Per collection, including the 6 h mock: Spearman rho of co-author's score and of fraction detected against PV RNA (PV_genome UMIs),
+Per collection, including the 6 h mock: Spearman rho of source's score and of fraction detected against PV RNA (PV_genome UMIs),
 and the rank-based partial rho of each with host UMIs held constant. Every cell, full depth: the `_ds` columns are not read.
 
 Input (read only):../fig_x_20261201/per_cell_fig_x.csv.gz ( step 4; 17,811 cells).
-  host_umis = UMIs over the 18,902 protein-coding genes; pv_umis = PV_genome UMIs; score_v2, fraction_v2 = co-author's measures on
-  the v2 panel (67 genes), as defined in the co-author's 04_per_cell.py.
-Checks: rho and partial rho recomputed here must equal the co-author's rho_vs_pv.csv (written by a different script) to its 4 dp.
+  host_umis = UMIs over the 18,902 protein-coding genes; pv_umis = PV_genome UMIs; score_v2, fraction_v2 = source's measures on
+  the v2 panel (67 genes), as defined in the source's 04_per_cell.py.
+Checks: rho and partial rho recomputed here must equal the source's rho_vs_pv.csv (written by a different script) to its 4 dp.
 Adds, for reading the annotation: n, two-sided p for rho and for partial rho (t approximation; ties make it approximate), and the
 same rho and partial rho within each replicate, since the pooled values mix replicates of different depth.
 
@@ -66,7 +66,7 @@ for v in ("v2", "v1"):
                              partial_within_replicates_min=min(w[3] for w in within), partial_within_replicates_max=max(w[3] for w in within)))
 R, P = pd.DataFrame(rows), pd.DataFrame(reps)
 
-# Check against the co-author's own values (a separate script, same cells, unrounded inputs) to its 4 dp.
+# Check against the source's own values (a separate script, same cells, unrounded inputs) to its 4 dp.
 old = pd.read_csv(RHO).set_index(["version", "collection", "measure"])
 chk = R.set_index(["version", "collection", "measure"]).join(old[["rho", "partial_rho_host_controlled", "cells"]], rsuffix="_ref")
 d_rho = (chk.rho - chk.rho_ref).abs().max(); d_prt = (chk.partial_rho_host_umis_held - chk.partial_rho_host_controlled).abs().max()
@@ -92,7 +92,7 @@ for c in ORDER:
     h = D.host_umis[D.collection == c]
     print("  %-8s %6d  [%d, %d]" % (c, h.median(), h.min(), h.max()))
 
-# Pages print rho to 3 dp. Formatting the co-author's 4-dp CSV to 3 dp rounds twice; list where that changes the printed digit.
+# Pages print rho to 3 dp. Formatting the source's 4-dp CSV to 3 dp rounds twice; list where that changes the printed digit.
 print("\ndouble rounding (the reference's 4-dp value printed to 3 dp vs the full-precision value), v2:")
 hit = 0
 for r in R[R.version == "v2"].itertuples():

@@ -6,7 +6,7 @@ The 20% counterpart of 's `manuscript 2026/data/inputs/AUC filter direction/data
 20%, auc_rule_genes_floor500_mt20.csv. Cells: expt3_mt20.h5ad.
 AUC as auc_rule.py: lognorm, per gene and condition sorted, trapezoid; per 1,000 cells = AUC / n x 1,000;
 log2FC = log2((per1000 + 1) / (per1000_mock + 1)).
-Check: the same code on expt3.h5ad's 17,476 floor500 cells with the 10% list reproduces the co-author's 10% table, every
+Check: the same code on expt3.h5ad's 17,476 floor500 cells with the 10% list reproduces the source's 10% table, every
 column. Writes auc_floor500_per_condition_mt20.csv.
 
   python3 -I 03_auc_per_condition_mt20.py | tee 03_auc_per_condition_mt20.out.txt
@@ -61,7 +61,7 @@ def per_condition(path, mask, genelist):
     return out, N
 
 
-# check: 10% cells and list against the co-author's table
+# check: 10% cells and list against the source's table
 F = pd.read_csv(TEN + "expt3_cells_floor500.csv")
 o10, n10 = per_condition(MS + "expt3.h5ad", F.keep_floor500.values, pd.read_csv(TEN + "auc_rule_genes_floor500.csv"))
 ref = pd.read_csv(C10, index_col=0)

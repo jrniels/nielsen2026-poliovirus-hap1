@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-""" step 4a: copy the placed values that steps 4-5 compare against out of co-author's shared workbooks (read only) into CSVs here.
+""" step 4a: copy the placed values that steps 4-5 compare against out of source's shared workbooks (read only) into CSVs here.
 Fig 5 'Classes' (11,908 tested genes, q values and classes) and Table S1 'fold changes' (the 142 genes of Fig 3).
   python3 -I 04a_export_placed.py | tee 04a_export_placed.out.txt
 """

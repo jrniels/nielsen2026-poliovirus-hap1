@@ -154,7 +154,7 @@ def draw_colorbar_key(fig, ax, W, H, x, y, lim):
 
 
 # ---- Figure 8 specifics ----------------------------------------------------------------------------------
-# major-group colours as in the co-author's draft (local; not in style.py)
+# major-group colours as in the source's draft (local; not in style.py)
 GROUP_COL = {"Antiviral and inflammation": "#447b9d", "Stress": "#8770a3", "Cell death and autophagy": "#b96965"}
 # one-line function text per response group, verbatim from the draft's panel A (wrapped lines joined);
 # spelled-out Greek letters are converted to symbols at drawing time (greek)

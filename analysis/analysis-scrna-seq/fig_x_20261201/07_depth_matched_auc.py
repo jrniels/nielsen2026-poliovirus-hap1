@@ -6,7 +6,7 @@ Cells and normalisation as / the expt 1 tables: Cell Ranger h5s (expt1 h5 files 
 mock_hyd_a, mock_hyd_c, PV-UnaG_hiMOI_Hyd_A-C. log1p CP10k over each cell's total over ALL molecules (every gene + PV_genome), so the
 thinning is on that total: every molecule of a cell is kept with probability D / total. Cells below D are dropped (cannot be thinned up).
 D (primary) = the 5th percentile of the 6 h cells' totals; sensitivity at the 1st and 10th. Each depth: 20 thinning draws, AUC averaged.
-Checked first: the unthinned AUC per 1,000 reproduces the co-author's table.
+Checked first: the unthinned AUC per 1,000 reproduces the source's table.
   python3 -I -W ignore 07_depth_matched_auc.py | tee 07_depth_matched_auc.out.txt
 """
 import numpy as np, pandas as pd, scanpy as sc, scipy.sparse as sp

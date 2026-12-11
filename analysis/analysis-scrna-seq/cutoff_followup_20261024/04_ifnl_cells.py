@@ -1,5 +1,5 @@
 """only a handful of expt 3 cells have any IFN-lambda transcript. What else is going on in them?
-Cells: the 17,476 analysed (floor-500), as in the tables co-author has. IFN-lambda = IFNL1-4 (those in the dataset). Per IFNL+ cell: condition,
+Cells: the 17,476 analysed (floor-500), as in the tables source has. IFN-lambda = IFNL1-4 (those in the dataset). Per IFNL+ cell: condition,
 sample, IFNL UMIs, viral RNA, total UMIs, genes, % mt, Scrublet doublet flag, low-X flag (../iqgap1_check_20261023/low_x_flags.csv.gz), and a
 panel of innate-immune genes. Comparison: each IFNL+ cell against 50 cells of the same condition closest in total UMIs (depth-matched
 controls): per protein-coding gene, % detected in IFNL+ cells vs controls, Fisher's exact test; genes detected in >= 3 IFNL+ cells and

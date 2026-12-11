@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GATE 2: reproduce co-author's Welch tests and BH q values (target family: 3 contrasts; catalog family: 6 contrasts)
+"""GATE 2: reproduce source's Welch tests and BH q values (target family: 3 contrasts; catalog family: 6 contrasts)
 from the rebuilt pseudobulks, before any change. Families and his q values from 'Figure 6-8 source data.xlsx'."""
 import json, numpy as np, openpyxl, collections
 from scipy import stats
@@ -50,8 +50,8 @@ if __name__ == "__main__":
     TGT = [("60", "mock"), ("60+60", "mock"), ("6h_s1", "mock")]
     CAT = [("60", "mock"), ("60+30", "mock"), ("60+60", "mock"), ("6h_s1", "mock"), ("6h_s2", "mock"), ("6h_s2", "6h_s1")]
     rt, qt, kt = family(fam["target"], TGT); rc_, qc, kc = family(fam["catalog"], CAT)
-    print("finite tests: target", len(kt), "(co-author 534); catalog", len(kc), "(co-author 3,089)")
-    # compare with co-author's primary 6 h q (Late AB sheet) and his displayed q (F6/F7/F8 sheets)
+    print("finite tests: target", len(kt), "(source 534); catalog", len(kc), "(source 3,089)")
+    # compare with source's primary 6 h q (Late AB sheet) and his displayed q (F6/F7/F8 sheets)
     dev = []
     for (f, g), q0 in primq.items():
         if q0 is None: continue

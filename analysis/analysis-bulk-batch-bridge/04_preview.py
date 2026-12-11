@@ -1,7 +1,7 @@
-"""Preview renders of Figure 10 and Figure S6 on the corrected values, drawn by the co-author's own figure script, unedited on disk.
+"""Preview renders of Figure 10 and Figure S6 on the corrected values, drawn by the source's own figure script, unedited on disk.
 
 Reads `data/inputs/bulk RNA-seq/data/fig04_options.py` as it stands, applies the text patches below (each must match
-exactly once, or this stops), and runs it with --set final. the co-author's file and its panels/ folder are not touched.
+exactly once, or this stops), and runs it with --set final. the source's file and its panels/ folder are not touched.
   1. outputs go to./preview/ instead of data/inputs/bulk RNA-seq/panels/
   2. after the script forms log2(CPM + 1), it subtracts score x loading (library_scores.csv, ruvs_gene_loadings.csv)
   3. its equality check is made against bulk_values_ruvs_corrected.csv instead of fig04_bulk_values.csv

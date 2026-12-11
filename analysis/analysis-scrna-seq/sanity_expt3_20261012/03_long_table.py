@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sanity rerun, step 3: the long table for the genes Fig 3 fits, as co-author's notebook builds it (cells 8-11):
+"""Sanity rerun, step 3: the long table for the genes Fig 3 fits, as source's notebook builds it (cells 8-11):
 log transcription quotients per cell, PV_genome's own value as a per-cell column, total_time by sample.
 Adds each cell's barcode (h5 order = Sanity column order) so droplets can be matched to expt3.h5ad.
 Genes: the 143 (fig3_contrast_p_20261012/p_143.csv). Duplicate gene names: the first occurrence keeps the

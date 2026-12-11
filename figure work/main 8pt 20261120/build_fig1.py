@@ -5,7 +5,7 @@ B author's real images (chip photo, trapped single cells, arrows + label), the P
    `inputs/fig1 real images 20261204/Figure 1 B - chip and trapped cells.pptx`, at 100 %.
 C author's BioRender drawing, `ms 1c.svg`, at the column width (text ~11 pt).
 A-C are vector, inserted into the PDF after the matplotlib page is saved (as in Figs 2, 3); the vector lacks them.
-D-G PLACEHOLDERS cut from co-author's single 1536 x 1024 raster (he describes it as conceptual; no numeric source), unedited,
+D-G PLACEHOLDERS cut from source's single 1536 x 1024 raster (he describes it as conceptual; no numeric source), unedited,
    enlarged up to 1.18x, y axes aligned (12-04). Letters and panel titles are set in Arial.
 SOURCE sources/Figure 1 (placed until 20261120).pdf (D-G); ms 1a.svg, ms 1c.svg, the B PDF (A-C; md5-gated).
 NEEDS rsvg-convert (vector -> PDF, text kept as Arial), pymupdf.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ variant: Fig 6 membership (version 2) at < 20% mtRNA on the 20% gene pool. 2026-12-06.
 Fig 6's pool is Fig 6A's 4 genes + Fig 8 B's lipid rows + Fig 9's 94. 03_membership_v2_mt20.py keeps the 10% pool (Fig 8 B's
-25 rows). At 20% co-author's lipid rule gives 23 rows (../fig6-8_remake_mockfix_mt20/figure_cells_mt20.csv), so this runs
+25 rows). At 20% source's lipid rule gives 23 rows (../fig6-8_remake_mockfix_mt20/figure_cells_mt20.csv), so this runs
 03's build unchanged on 4 + 23 + 94 = 121 genes. Writes mt20/membership_v2_all_auc_pool20.csv.
 Check: every gene in both pools has the same row as in mt20/membership_v2_all_auc.csv.
   python3 -I 04_membership_v2_pool20_mt20.py | tee 04_membership_v2_pool20_mt20.out.txt

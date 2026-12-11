@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Sanity rerun, step 1: one gene x cell count table per expt 3 sample, as co-author's save_counts writes it, with author's 2026-08-05 fix:
+"""Sanity rerun, step 1: one gene x cell count table per expt 3 sample, as source's save_counts writes it, with author's 2026-08-05 fix:
 index_label="GeneID", without which Sanity silently drops each sample's first cell (figure_notes.md).
-Tab-separated: the v1.1.2 macOS binary reads 0 cells from a comma-separated file (tested 2026-10-12); co-author ran
+Tab-separated: the v1.1.2 macOS binary reads 0 cells from a comma-separated file (tested 2026-10-12); source ran
 the Linux binary on CSV. The separator changes no value.
 
 Input: the Cell Ranger multi per-sample filtered matrices author's 08-05 reconstruction used
-(scRNA-seq/txg-macos-v1.3.1/per_sample_outs/<SAMPLE>/count/sample_filtered_feature_bc_matrix.h5). No cell QC, as co-author's.
-Sample names are written in co-author's scheme (30_0_a... mock_b), which the Rmd's treatment parsing expects.
+(scRNA-seq/txg-macos-v1.3.1/per_sample_outs/<SAMPLE>/count/sample_filtered_feature_bc_matrix.h5). No cell QC, as source's.
+Sample names are written in source's scheme (30_0_a... mock_b), which the Rmd's treatment parsing expects.
 """
 import os, hashlib
 import scanpy as sc, pandas as pd, numpy as np

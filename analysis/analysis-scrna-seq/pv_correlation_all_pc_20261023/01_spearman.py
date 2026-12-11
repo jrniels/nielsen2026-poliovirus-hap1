@@ -1,4 +1,4 @@
-"""co-author (via author, 10-23): per-cell correlation of every protein-coding gene with viral RNA (PV_genome), scRNA-seq expt 3, the 17,476
+"""source (via author, 10-23): per-cell correlation of every protein-coding gene with viral RNA (PV_genome), scRNA-seq expt 3, the 17,476
 floor-500 cells. Values: lognorm layer of expt3.h5ad (log1p of counts per 10,000; Sanity is kept to Fig 3's models, ). Viral RNA is
 <= 0.2% of any cell's UMIs (99th percentile 0.14-0.17% in infected conditions), so it does not distort the per-10,000 normalisation.
 Per condition (mock = control: PV detected in 13% of mock cells, ambient) and per sample: Spearman rho of gene vs PV_genome (average ranks

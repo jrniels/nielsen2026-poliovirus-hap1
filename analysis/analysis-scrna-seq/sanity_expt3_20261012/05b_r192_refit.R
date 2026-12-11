@@ -1,5 +1,5 @@
 # exact refit: expression ~ PV_genome + (1 | sample) on infected cells, per gene, for the 143, on Sanity values
-# (the published model, Rmd l. 291/308) -- all infected cells; without the share-rule droplets (19 = the co-author's 18 + 1 that
+# (the published model, Rmd l. 291/308) -- all infected cells; without the share-rule droplets (19 = the source's 18 + 1 that
 # QC had removed); without the >100-UMI droplets (31 = 30 + 1). lmerTest t-test on the slope, which equals afex's
 # P_val_PVgen for this one-predictor model (fig3_contrast_p_20261012/02_afex_vs_lme4_coding.out.txt).
 # Rscript 05b_refit.R 2>&1 | tee 05b_refit.out.txt

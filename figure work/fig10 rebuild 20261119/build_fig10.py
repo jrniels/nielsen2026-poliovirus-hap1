@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 10 rebuilt for co-author's review . 2026-11-19.
+"""Figure 10 rebuilt for source's review . 2026-11-19.
 
 author, 11-19: one page -- A, clustered B and a PCA; the old C-D (median responses) move to a supplement
 (build_fig10_cd_supplement.py). Text >= 8 pt at print size. Construct names are ours (transfection control /
@@ -22,7 +22,7 @@ right, everything enlarged rather than new content added.
      because among the supernatants the column tree mostly follows noise (preparation_distance_check.py: any two
      supernatant lysates differ by a median 1.7x the noise-only distance; stock vs supernatant 2.9x). Recipient strip.
      r6: the gene tree moved to the left, beside the gene names.
-     co-author's 11-19 version is not clustered: its rows are alphabetical (build_ieg_figures.py: genes=sorted(R.index))
+     source's 11-19 version is not clustered: its rows are alphabetical (build_ieg_figures.py: genes=sorted(R.index))
      and its columns in preparation order.
   C PCA of the same 40 x 18 matrix: lysates as points, genes centred, not scaled (one unit, log2)
 Values: figures/Figure 10/full expression matrix/..., sheet 'corrected log2(CPM+1)'. Response =
@@ -68,7 +68,7 @@ LIM = 3.0
 REF, STOCK, SUPE = "PV + serum (ref.)", "stock treatment", "supernatant transfer"
 # preparation number -> (group, name, made in); our construct names
 #: new names; 11 is not in author's list and keeps its label
-PREP = {1: (REF, "PV-WT, MOI = 1 (+ serum)", "HeLa"),       # 1 and 2 swapped (co-author via ): + serum is 1
+PREP = {1: (REF, "PV-WT, MOI = 1 (+ serum)", "HeLa"),       # 1 and 2 swapped (source via ): + serum is 1
         2: (STOCK, "PV-WT, MOI = 1", "HeLa"),
         11: (STOCK, "HeLa mock virus stock", "HeLa"),           # 20:25 (was "mock virus stock (untreated-cell lysate)")
         3: (SUPE, "PV-WT, MOI = 10", "WT"), 4: (SUPE, "PV-WT, MOI = 10", "PVR KO"),

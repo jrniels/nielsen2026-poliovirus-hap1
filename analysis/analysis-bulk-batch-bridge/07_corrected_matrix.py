@@ -1,4 +1,4 @@
-"""The corrected full matrix for co-author.
+"""The corrected full matrix for source.
 
 Genes: the 13,568 host genes with at least one read in every one of the 80 libraries. That set holds all 12 figure genes.
 Genes with a zero anywhere are left out: their log2(CPM + 1) sits at the floor, and subtracting score x loading there gives
